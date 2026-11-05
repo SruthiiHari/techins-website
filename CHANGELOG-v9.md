@@ -1,0 +1,11 @@
+# TECHINS v9 — refinement pass
+- Scroll: Back/Forward restores the saved position per history entry; #hash targets scroll after render (`usePageTop` in lib/hooks.ts). Curtain does not touch scroll.
+- Spacing: one rhythm system in `src/styles/v9.css` (--sec-y, --gap, --gutter). Conflicting hero/section/sector/flow/ecosystem rules removed from index.css and v8.css.
+- Decorative eyebrows / section-index labels removed from all pages.
+- Hero fits the first viewport (svh-based sizing); What is TECHINS? top-aligned.
+- Ecosystem: 3-column grid with no overlap, staggered directional entrances (SYSTINS ↖, RESINS ↗, INNOVINS ↘, EDUTINS ↙), stacked on mobile.
+- Sector hero: `SectorOrbit` slow CSS orbit (56s, no pointer input, upright labels, reduced-motion safe). Sector icon/emoji removed.
+- Sector Why sections and About use the six real photos (public/images/*).
+- Insights: designed empty state; hero heading "Ideas, research and work from TECHINS."
+- Program in-card CTAs read "Enquire about …" (contact prefilled); homepage cards/featured go to /edutins#<program>.
+- Contact form / backend untouched.

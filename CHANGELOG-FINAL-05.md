@@ -1,0 +1,21 @@
+# TECHINS FINAL-05 (from TECHINS-FINAL-04)
+
+## IMPLEMENTED
+- **Sector media (exact mapping, supplied files):** EDUTINS = supplied video (`public/media/sectors/edutins.mp4`), INNOVINS / RESINS / SYSTINS = the supplied INNOVINS / RESINS / SYSTINS images. Poster for the video extracted from the video itself (`edutins-poster.jpg`). Source images are unchanged.
+- **Video:** the unused audio track was removed with a lossless stream copy (no re-encode, faststart added; 1.13 MB to 1.08 MB). Rendered as background media only: `autoPlay muted loop playsInline`, no `controls`, `disablePictureInPicture`, `disableRemotePlayback`, `tabIndex=-1`, `pointer-events: none`, native control pseudo-elements hidden. Poster shows first and the video fades in on `canplay`.
+- **Loading:** the video element exists only on `/edutins`, and only at 900px+ without reduced motion or Save-Data. Otherwise (mobile, reduced motion, Save-Data) the poster image is used and the video is never requested. One media element per page, never repeated per section.
+- **Left-to-right treatment:** new `SectorMedia` component. One full-bleed layer behind the hero that extends beyond it and fades into the page colour. Three backdrop-blur layers (3px, 9px, 22px) each revealed by its own gradient mask give sharp left, soft centre, strongly diffused right, with no hard edge. A readability veil (lighter behind the title, stronger behind the orbit) uses the theme background colour. Orbit, title and cards sit above the layer and are not blurred. Stacked layouts (under 1000px) run the same idea top (sharp) to bottom (diffused).
+- **Sector hero layout:** title and subtitle top-left; the orange orbit is centred in its own right-hand column (1000px and up), so labels cannot pass under the title. Stacks below 1000px. Orbit motion (54s), hover (scale 1.25, glow) and orange styling are unchanged.
+- **Sector wrapper:** `.sector-page` was opaque and would have hidden the media; it is now transparent on sector pages.
+- **Cleanup:** removed unused `@supabase/supabase-js` from `package.json` and pruned its now-unreachable entries from `package-lock.json` (checked by dependency reachability; no source file imported it). Defined the missing `--bg-rgb` theme variable.
+- **Source-level regression search (no conflicts found):** no Insights nav or page (only the `/insights` redirect to `/courses`), no old empty-state or "No published outputs" text, no old collaboration panel, no sector grey hero description, no video `controls`, exactly one set of two homepage rings, route table maps each sector path to its own `sectorId`, no cursive font references. Intro timeline ends at about 2.95s.
+- **Not touched:** homepage, About, Courses, forms, Contact, Join, `backend/Code.gs`, `.env.example`.
+
+## NOT TESTED
+- `npm run typecheck`, `npm run lint`, `npm run build`, `npm run dev`: NOT RUN. The npm registry returns 403 here, so dependencies cannot be installed. Please run all three locally. `npm install` will also rewrite the lockfile slightly after the Supabase removal.
+- Real app in a browser: NOT RUN. Only the sector page was rendered (esbuild server render with router/GSAP/icons stubbed) in headless Chromium, all four sectors, light and dark, at 320, 375, 768, 1024, 1440px: no horizontal overflow, images load, orbit on the right, title clear of the orbit at 1024px and up. Screenshots reviewed: INNOVINS light 1440, EDUTINS dark 375.
+- EDUTINS video playback was NOT verified (headless Chromium here has no H.264 support). Check autoplay, muted, loop and the fade-in from poster in a real browser. The video is stored portrait (rotation tag) and is cropped with `object-fit: cover`; adjust `position` in `SectorMedia.tsx` if the framing is wrong.
+- GSAP animations (cards, Collaborate, orbit fade-in) were stubbed in the render, not run. Orbit labels from the two rings can briefly overlap in a single frame; this was not changed.
+- Not rendered this pass: 430px and 1920px, the homepage, About, Courses, forms, intro, marquee and counters. They are as in FINAL-04 and were not re-verified.
+- Contact backend, attachment upload and the Google Sheet/Drive/email path: NOT TESTED.
+- The theme layers were not consolidated; the sector section in `v10.css` was rewritten in place, older layers remain.

@@ -1,0 +1,2108 @@
+﻿/* =========================================================
+   TECHINS — final client revision (loaded last)
+   Palette tokens, light/dark theme, ambient background,
+   intro, hero rings, rounded cards, About / sector / contact.
+   ========================================================= */
+:root {
+  --accent: #FA9A02; --accent-rgb: 250,154,2; --accent-ink: #A85A00;
+  --dark: #0C120C; --dark-rgb: 12,18,12;
+  --grey: #B7B7B7; --grey-rgb: 183,183,183;
+  --bg-rgb: 251,251,249; --bg: #fbfbf9; --bg-soft: #f3f3f0; --surface: #ffffff;
+  --text: #0C120C; --muted: #5c625c; --line: rgba(12,18,12,.13);
+  --deep: var(--dark); --ink: var(--dark); --blue: var(--accent); --blue-bright: var(--accent);
+  --gold: var(--accent); --gold-light: var(--accent);
+  --r-card: 18px; --r-sm: 14px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg-rgb: 12,18,12; --bg: #0C120C; --bg-soft: #111811; --surface: #151d15;
+  --text: #f1f1ec; --muted: #B7B7B7; --line: rgba(183,183,183,.2);
+  --deep: #182118; --ink: #182118; --accent-ink: var(--accent);
+  color-scheme: dark;
+}
+html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, box-shadow .6s ease, fill .6s ease !important;
+}
+body { background: var(--bg); color: var(--text); }
+:root[data-theme="dark"] .site-nav { background: rgba(12,18,12,.78); }
+:root[data-theme="dark"] .mobile-menu { background: var(--bg); }
+:root[data-theme="dark"] .orbit-label, :root[data-theme="dark"] .ecosystem-core { background: var(--surface); }
+:root[data-theme="dark"] .button--blue, .button--light { color: var(--dark); }
+.button--blue { color: var(--dark); }
+.button--light { background: var(--accent); }
+.button--blue:hover { background: var(--text); color: var(--bg); }
+.button--outline:hover { background: var(--text); color: var(--bg); }
+
+/* ---- Ambient background ---- */
+.site-shell { position: relative; }
+.ambient { inset: 0; overflow: hidden; pointer-events: none; position: fixed; z-index: 0; }
+.ambient__light, .ambient__constellation { inset: 0; position: absolute; }
+.ambient__constellation { height: 100%; width: 100%; opacity: 0; transition: opacity .6s ease; }
+.ambient__light i { background: radial-gradient(circle, rgba(var(--accent-rgb),.16), transparent 68%); border-radius: 50%; display: block; filter: blur(6px); height: 340px; opacity: .55; position: absolute; width: 340px; animation: lightDrift 46s ease-in-out infinite alternate; }
+.ambient__light i:nth-child(1) { left: 8%; top: 12%; }
+.ambient__light i:nth-child(2) { left: 62%; top: 6%; animation-duration: 58s; height: 260px; width: 260px; }
+.ambient__light i:nth-child(3) { left: 78%; top: 52%; animation-duration: 52s; animation-delay: -12s; }
+.ambient__light i:nth-child(4) { left: 24%; top: 64%; animation-duration: 64s; height: 300px; width: 300px; }
+.ambient__light i:nth-child(5) { left: 48%; top: 38%; animation-duration: 70s; height: 200px; width: 200px; opacity: .35; }
+@keyframes lightDrift { from { transform: translate3d(-3vw, -2vh, 0); } to { transform: translate3d(4vw, 5vh, 0); } }
+:root[data-theme="dark"] .ambient__light { display: none; }
+:root[data-theme="dark"] .ambient__constellation { opacity: 1; }
+.page-frame, .site-footer { position: relative; z-index: 1; }
+.statement-section, .ecosystem-section, .ecosystem-section--white, .how-section, .work-section, .audience-section, .about-block,
+.sector-block, .about-hero, .sector-hero, .hero-section, .contact-body, .page-hero, .insights-section { background: transparent; }
+.site-nav, .mobile-menu { z-index: 40; }
+
+/* ---- Navigation logo + theme toggle ---- */
+.brand-lockup { height: 52px; width: 152px; flex: none; }
+@media (max-width: 780px) { .brand-lockup { height: 46px; width: 132px; } }
+.site-nav { align-items: center; }
+.theme-toggle { align-items: center; background: transparent; border: 1px solid var(--line); border-radius: 50%; color: var(--text); cursor: pointer; display: inline-flex; flex: none; height: 34px; justify-content: center; margin-left: 14px; transition: border-color .25s, color .25s; width: 34px; }
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); color: var(--accent); }
+.menu-toggle { margin-left: 8px; }
+@media (min-width: 781px) { .desktop-nav { margin-left: auto; } }
+@media (max-width: 780px) { .theme-toggle { margin-left: auto; } }
+
+/* ---- Intro ---- */
+.intro-screen { align-items: center; background: var(--bg); display: flex; inset: 0; justify-content: center; overflow: hidden; position: fixed; z-index: 100; animation: none !important; }
+.intro-content { align-items: center; animation: none !important; display: flex; flex-direction: column; gap: clamp(14px, 2.4vw, 26px); position: relative; z-index: 2; }
+.intro-logo { height: clamp(96px, 16vw, 150px); opacity: 0; width: clamp(96px, 16vw, 150px); object-fit: contain; will-change: transform, opacity; }
+.intro-word { color: var(--text); font-size: clamp(30px, 6.4vw, 78px); line-height: 1.1; margin-right: -.18em; opacity: 0; }
+.intro-mist { inset: 0; pointer-events: none; position: absolute; z-index: 1; }
+.intro-mist i { background: radial-gradient(ellipse, rgba(88,124,176,.26), rgba(88,124,176,0) 66%); border-radius: 50%; filter: blur(22px); height: 26vmin; left: 50%; opacity: 0; position: absolute; top: 58%; width: 54vmin; transform: translate(-50%, -50%); }
+.intro-mist i:nth-child(2) { left: 44%; top: 62%; width: 40vmin; height: 20vmin; }
+.intro-mist i:nth-child(3) { left: 57%; top: 55%; width: 44vmin; height: 18vmin; }
+.intro-skip { color: var(--muted); z-index: 3; }
+.intro-skip:hover { color: var(--accent); }
+.intro-grid, .intro-halo, .intro-light-sweep, .intro-glow { display: none; }
+
+/* ---- Hero: descender fix + four orbits ---- */
+.hero-title { line-height: 1; overflow: visible; padding-bottom: 0; }
+.hero-title-line { overflow: hidden; padding-bottom: .2em; margin-bottom: -.14em; }
+.hero-title em { color: var(--accent); }
+.hero-visual-field { overflow: visible; }
+.h-arm { inset: 0; position: absolute; transform: rotate(var(--a)); }
+.h-marker { left: 50%; position: absolute; top: 0; transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); }
+.h-marker__in { align-items: center; animation: hSpinRev var(--dur) linear infinite; background: var(--surface); border: 1px solid var(--accent); border-radius: 999px; box-shadow: 0 6px 20px rgba(var(--dark-rgb),.12); color: var(--text); display: inline-flex; font: 600 clamp(8px, .8vw, 11px) var(--ui-font); gap: 6px; letter-spacing: .1em; padding: 6px 12px 6px 9px; white-space: nowrap; }
+.h-marker__in::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; width: 6px; }
+@keyframes hSpin { to { transform: rotate(360deg); } } @keyframes hSpinRev { to { transform: rotate(-360deg); } }
+@media (max-width: 860px) { .h-marker__in { font-size: 7px; padding: 4px 8px 4px 6px; } .hero-visual-field { width: min(74vw, 34svh, 360px); } }
+
+
+/* ---- Rounded cards ---- */
+.sector-node, .work-card, .audience-card, .vm-card, .focus-card, .what-card, .program-card, .about-box,
+.sector-trio__box, .insight-empty, .contact-info, .contact-form-wrap { border-radius: var(--r-card); }
+.domain-list li, .chip-list li { border-radius: var(--r-sm); }
+.founder-photo { border-radius: var(--r-card); } .founder-photo::after { border-radius: calc(var(--r-card) - 4px); }
+.audience-card, .work-card, .vm-card { background: var(--surface); }
+.sector-node__title { font-size: clamp(16px, 1.4vw, 20px); }
+
+/* ---- Ecosystem core + connectors ---- */
+.ecosystem-map { isolation: isolate; }
+.eco-lines { grid-area: 1 / 1 / -1 / -1; height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; z-index: 0; }
+.eco-path { fill: none; stroke: rgba(var(--accent-rgb),.45); stroke-dasharray: 1; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.eco-pulse { fill: none; opacity: 0; stroke: var(--accent); stroke-dasharray: .07 .93; stroke-linecap: round; stroke-width: 2.6; vector-effect: non-scaling-stroke; animation: ecoPulse 4.2s linear infinite; }
+@keyframes ecoPulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+.sector-node, .ecosystem-core { z-index: 1; }
+.ecosystem-core img { height: clamp(52px, 5.4vw, 76px); object-fit: contain; width: auto; margin: 0 auto 6px; }
+.ecosystem-core span { color: var(--text); }
+.ecosystem-core small { display: none; }
+@media (max-width: 1000px) { .eco-lines { display: none; } }
+
+/* ---- Flow: plain (no numbers), tighter, equal spacing ---- */
+.flow--plain .flow__step { padding-top: 18px; }
+.flow--plain .flow__step strong { font-size: clamp(16px, 1.4vw, 20px); }
+.flow { margin-top: 16px; }
+.how-section .section-heading { margin-bottom: 8px; }
+.cycle-block { margin-top: clamp(24px, 3vw, 40px); }
+.work-card h3, .featured-layout h2 { overflow-wrap: anywhere; line-height: 1.15; }
+.featured-layout .light-heading { padding-bottom: .12em; }
+.feature-section--single .mask-line { padding-bottom: .12em; }
+
+/* ---- About: two-box composition ---- */
+.about-hero { padding-bottom: clamp(24px, 3vw, 40px); }
+.about-boxes { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.about-box { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(var(--dark-rgb),.06); padding: clamp(26px, 3.4vw, 52px); }
+.about-box h1, .about-box h2 { font: 500 clamp(30px, 4.2vw, 60px)/1.08 "Playfair Display", serif; letter-spacing: -.02em; margin: 0 0 20px; }
+.about-box h1 { white-space: nowrap; }
+.about-box--why { grid-column: 1 / span 8; border-top: 3px solid var(--accent); }
+.about-box--who { grid-column: 5 / span 8; }
+@media (max-width: 1100px) { .about-box h1 { white-space: normal; } }
+@media (max-width: 800px) { .about-box--why, .about-box--who { grid-column: 1 / -1; } }
+.about-philosophy { padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(16px, 2vw, 28px); }
+.about-philosophy__lines { display: grid; gap: 4px; }
+.philosophy-line { color: var(--text); font: 500 clamp(30px, 5.4vw, 76px)/1.08 "Playfair Display", serif; letter-spacing: -.03em; margin: 0; }
+.philosophy-line em { color: var(--accent); }
+.about-vm { padding-top: 0; }
+.founder-layout { align-items: start; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); }
+.founder-copy { padding-left: clamp(0px, 3vw, 48px); }
+.founder-copy .page-h2 { white-space: nowrap; font-size: clamp(30px, 4.2vw, 64px); }
+.founder-copy .mask-line { display: inline-block; }
+@media (max-width: 899px) { .founder-layout { grid-template-columns: minmax(0, 1fr); } .founder-copy { padding-left: 0; } .founder-copy .page-h2 { white-space: normal; } }
+.focus-areas { margin-top: clamp(40px, 5vw, 72px); }
+.focus-areas__title { margin: 0 0 clamp(20px, 2.4vw, 32px); position: relative; }
+
+/* ---- Sector pages (one template for EDUTINS / RESINS / INNOVINS / SYSTINS) ---- */
+/* Hero: wordmark + subtitle top-left; the orange orbit is centred on the page. Stacks on small screens. */
+.sector-hero { align-items: center; display: grid; gap: clamp(16px, 3vw, 48px); grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(8px, 1.6vw, 20px); position: relative; z-index: 1; }
+.sector-hero__copy { justify-self: start; max-width: 100%; min-width: 0; padding-top: clamp(4px, 1.5vw, 24px); position: relative; z-index: 2; }
+.sector-hero__visual { justify-self: center; min-width: 0; padding: clamp(8px, 2vw, 28px); width: 100%; }
+.sector-hero .sector-wordmark { color: var(--accent); font: 700 clamp(30px, 4.6vw, 64px)/1 var(--ui-font); letter-spacing: .12em; margin: 0 0 10px; }
+.sector-subtitle { color: var(--accent-ink); font: 500 clamp(18px, 2vw, 28px)/1.2 "Playfair Display", serif; margin: 0; }
+/* Wide: title top-left, orbit centred in the right-hand column (own column, so labels never pass under the title) */
+@media (min-width: 1000px) {
+  .sector-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: clamp(520px, 62svh, 700px); }
+  .sector-hero__copy { align-self: start; }
+}
+
+/* ---- Sector media (V8): LEFT = media (~52% of hero width), RIGHT = crisp orbit. One layer per sector page. ----
+   Key changes from V7:
+   - NO vertical bottom fade/mask: media stays fully visible top to bottom of the hero.
+   - Media frame starts below the heading text area (top offset = nav-h + copy zone height).
+   - Blur is light and directional (horizontal only): sharp left → moderate right edge → background.
+   - Veil covers only the very right tail where media meets background; no top-left wash. */
+.sector-env { isolation: isolate; overflow-x: clip; position: relative; --sm-copy: clamp(190px, 36svh, 340px); }
+.sector-env > .sector-page, .sector-env > .sector-page.page-content { background: transparent; position: relative; z-index: 1; }
+/* No mask-image: media remains fully visible to the bottom of the hero area. */
+.sector-media {
+  height: calc(var(--nav-h) + clamp(540px, 72svh, 800px)); left: 0; pointer-events: none; position: absolute; right: 0; top: 0; user-select: none; z-index: 0;
+}
+/* Frame: 52% wide. Starts below the heading zone (top offset pushes it past the nav + copy area).
+   --copy-offset: rough height of nav + sector heading copy block, so media begins below the heading text. */
+.sector-media__frame {
+  left: 0; position: absolute; bottom: 0; width: 52%;
+  top: calc(var(--nav-h) + clamp(72px, 13svh, 130px));
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, rgba(0,0,0,.70) 76%, rgba(0,0,0,.30) 90%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0%, #000 60%, rgba(0,0,0,.70) 76%, rgba(0,0,0,.30) 90%, transparent 100%);
+}
+.sector-media__el { display: block; height: 100%; inset: 0; object-fit: cover; pointer-events: none; position: absolute; width: 100%; }
+.sector-media__video { opacity: 0; transition: opacity .6s ease; }
+.sector-media__video.is-playing { opacity: 1; }
+.sector-media video::-webkit-media-controls, .sector-media video::-webkit-media-controls-enclosure, .sector-media video::-webkit-media-controls-panel { display: none !important; }
+/* Blur layers: light horizontal-only effect. Left side stays fully sharp.
+   --1: barely-there (right 35% of frame)  --2: subtle (right 20%)  --3: moderate (right 10% edge only) */
+.sector-media__blur { inset: 0; pointer-events: none; position: absolute; }
+.sector-media__blur--1 { backdrop-filter: blur(2px);  -webkit-backdrop-filter: blur(2px);  -webkit-mask-image: linear-gradient(90deg, transparent 60%, #000 80%); mask-image: linear-gradient(90deg, transparent 60%, #000 80%); }
+.sector-media__blur--2 { backdrop-filter: blur(6px);  -webkit-backdrop-filter: blur(6px);  -webkit-mask-image: linear-gradient(90deg, transparent 76%, #000 92%); mask-image: linear-gradient(90deg, transparent 76%, #000 92%); }
+.sector-media__blur--3 { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(90deg, transparent 88%, #000 100%); mask-image: linear-gradient(90deg, transparent 88%, #000 100%); }
+/* Veil: only the right tail — blends the very edge of the frame into the page background.
+   No top-left wash (heading is above the frame now). */
+.sector-media__veil {
+  background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .18) 78%, rgba(var(--bg-rgb), .50) 100%);
+  inset: 0; position: absolute;
+}
+:root[data-theme="dark"] .sector-media__veil {
+  background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .24) 78%, rgba(var(--bg-rgb), .58) 100%);
+}
+/* Stacked layouts (tablet / phone): media as a full-width band below the heading.
+   Top offset keeps heading clear; NO vertical bottom fade. */
+@media (max-width: 999px) {
+  .sector-hero__copy { min-height: var(--sm-copy); }
+  .sector-media { height: calc(var(--nav-h) + clamp(24px, 4vw, 56px) + var(--sm-copy) + 44px); }
+  .sector-media__frame {
+    width: 100%;
+    top: calc(var(--nav-h) + clamp(24px, 4vw, 56px) + var(--sm-copy));
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.40) 86%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.40) 86%, transparent 100%);
+  }
+  .sector-media__blur--1 { -webkit-mask-image: linear-gradient(90deg, transparent 60%, #000 80%); mask-image: linear-gradient(90deg, transparent 60%, #000 80%); }
+  .sector-media__blur--2 { -webkit-mask-image: linear-gradient(90deg, transparent 76%, #000 92%); mask-image: linear-gradient(90deg, transparent 76%, #000 92%); }
+  .sector-media__blur--3 { -webkit-mask-image: linear-gradient(90deg, transparent 88%, #000 100%); mask-image: linear-gradient(90deg, transparent 88%, #000 100%); }
+  .sector-media__veil, :root[data-theme="dark"] .sector-media__veil {
+    background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .20) 80%, rgba(var(--bg-rgb), .52) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sector-media__video { display: none; } }
+
+/* Orbit: all-orange accent, same slow motion */
+.sector-orbit { --t: 54s; width: min(100%, 620px); }
+.sector-orbit__core { background: var(--accent); border: 0; box-shadow: 0 0 0 8px rgba(var(--accent-rgb),.18), 0 18px 50px rgba(var(--accent-rgb),.35); color: var(--dark); }
+.sector-orbit__core small { color: rgba(12,18,12,.82); }
+.sector-orbit__ring--outer { border: 1.5px solid rgba(var(--accent-rgb),.6); }
+.sector-orbit__ring--inner { border: 1.5px solid rgba(var(--accent-rgb),.95); }
+.sector-orbit__glow { background: radial-gradient(circle, rgba(var(--accent-rgb),.22), transparent 68%); }
+.orbit-track--inner { animation-direction: reverse; }
+.orbit-track--inner .orbit-label { animation-direction: normal; }
+.orbit-label { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent-ink); cursor: default; font-weight: 700; opacity: .95; pointer-events: auto; transition: scale .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .3s ease; }
+.orbit-label:hover, .orbit-label:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.16), 0 0 26px rgba(var(--accent-rgb),.55); font-weight: 800; opacity: 1; scale: 1.25; z-index: 5; }
+
+/* Section rhythm: headings sit close to the content below them; no alternating bands */
+.sector-page .sector-block { background: transparent; padding-top: clamp(10px, 1.6vw, 20px); padding-bottom: clamp(10px, 1.6vw, 20px); }
+/* Section headings (Domains / Programs / Work / Research / Innovation / Technology): one orange, refined style that always sits above its content. */
+.sector-page .block-subtitle { color: var(--accent); display: block; font: 700 clamp(19px, 1.9vw, 27px)/1.15 var(--ui-font); letter-spacing: .16em; margin: 0 0 clamp(16px, 1.8vw, 24px); position: relative; text-transform: uppercase; z-index: 3; }
+.sector-page .sector-domains, .sector-page .sector-programs, .sector-page .sector-work { padding-top: clamp(4px, .8vw, 10px); }
+
+/* Three primary cards + program cards */
+.sector-trio { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.sector-trio__box { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(var(--dark-rgb),.05); padding: clamp(20px, 2.2vw, 30px); }
+.sector-trio__box h2 { color: var(--text); font: 500 clamp(20px, 1.9vw, 26px)/1.2 "Playfair Display", serif; margin: 0 0 14px; }
+.sector-trio__box h2::after { background: var(--accent); content: ""; display: block; height: 2px; margin-top: 12px; width: 36px; }
+.sector-trio__box p, .sector-trio__box li { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.sector-trio__box .sector-trio__lead { color: var(--text); font-weight: 500; }
+.sector-trio__box ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.sector-trio__box li { padding-left: 18px; position: relative; }
+.sector-trio__box li::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; left: 0; position: absolute; top: .62em; width: 6px; }
+.sector-trio__box li strong { color: var(--text); }
+@media (max-width: 1000px) { .sector-trio { grid-template-columns: minmax(0, 1fr); } }
+.program-cards--compact .program-card { padding: clamp(18px, 2vw, 26px); }
+.program-cards--compact .program-card p { font-size: 15px; }
+/* Hover: slight lift + scale + orange edge. Uses the individual `translate`/`scale` properties so it never fights GSAP's `transform` entrance. */
+.sector-page .sector-trio__box, .sector-page .program-card, .sector-page .work-item { position: relative; transition: translate .3s ease, scale .3s ease, border-color .3s ease, box-shadow .3s ease; z-index: 1; }
+.sector-page .sector-trio__box:hover, .sector-page .program-card:hover, .sector-page .work-item:hover { border-color: var(--accent); box-shadow: 0 22px 48px rgba(var(--dark-rgb),.14), 0 0 0 1px rgba(var(--accent-rgb),.6), 0 10px 30px rgba(var(--accent-rgb),.2); scale: 1.015; translate: 0 -6px; transform: none; z-index: 2; }
+/* Card CTAs / status chips: always bottom-left of their card, whatever the text length. */
+.sector-page .program-card .text-link { align-self: flex-start; margin-top: auto; }
+.sector-page .program-card p:last-of-type { margin-bottom: 20px; }
+
+/* Collaborate: editorial row, no panel. Word on the left, message + button on the right. */
+.sector-page .sector-collab { padding-bottom: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 3vw, 40px); }
+.collab { align-items: center; border-top: 1px solid var(--line); display: grid; gap: clamp(20px, 4vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 460px); padding-top: clamp(24px, 3.2vw, 44px); }
+.collab__title { color: var(--accent-ink); font: 500 clamp(40px, 7vw, 104px)/1.05 "Playfair Display", serif; letter-spacing: -.03em; margin: 0; overflow: hidden; padding-bottom: .1em; }
+.collab__title-inner { display: inline-block; will-change: transform; }
+.collab__action { display: grid; gap: 20px; justify-items: end; min-width: 0; text-align: right; }
+.collab__text { color: var(--text); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; margin: 0; max-width: 420px; }
+.collab__button { background: var(--accent); color: var(--dark); max-width: 100%; text-align: center; white-space: normal; }
+@media (max-width: 800px) {
+  .collab { grid-template-columns: minmax(0, 1fr); }
+  .collab__action { justify-items: start; text-align: left; }
+}
+
+/* ---- Contact: modern form ---- */
+.form-intro { margin-bottom: 20px; } .form-intro h2 { font: 500 clamp(24px, 2.6vw, 36px)/1.15 "Playfair Display", serif; margin: 0 0 8px; } .form-intro p { color: var(--muted); margin: 0; max-width: 52ch; }
+.contact-form--modern { display: grid; gap: 18px; }
+.contact-form--modern .field-row { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .contact-form--modern .field-row { grid-template-columns: minmax(0, 1fr); } }
+.contact-form--modern .field { display: grid; gap: 8px; }
+.contact-form--modern .field > span { color: var(--text); font: 600 13px var(--ui-font); letter-spacing: .02em; }
+.contact-form--modern .field > span em { color: var(--muted); font-style: normal; font-weight: 400; }
+.contact-form--modern input:not([type="file"]), .contact-form--modern select, .contact-form--modern textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: 400 15px var(--ui-font); padding: 14px 16px; transition: border-color .2s, box-shadow .2s, background-color .2s; width: 100%;
+}
+.contact-form--modern input:hover, .contact-form--modern select:hover, .contact-form--modern textarea:hover { border-color: rgba(var(--accent-rgb),.55); }
+.contact-form--modern input:focus, .contact-form--modern select:focus, .contact-form--modern textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.2); outline: none; }
+.contact-form--modern textarea { min-height: 150px; resize: vertical; }
+.file-drop { align-items: center; background: var(--bg); border: 1px dashed rgba(var(--accent-rgb),.6); border-radius: 12px; color: var(--muted); cursor: pointer; display: flex; font-size: 14px; gap: 10px; padding: 14px 16px; position: relative; transition: background-color .2s, border-color .2s; }
+.file-drop:hover, .file-drop:focus-within { background: rgba(var(--accent-rgb),.08); border-color: var(--accent); }
+.file-drop input { cursor: pointer; inset: 0; opacity: 0; position: absolute; width: 100%; }
+.file-drop__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-form--modern .button { border-radius: 999px; }
+.form-status--error { background: rgba(200,50,40,.1); border: 1px solid rgba(200,50,40,.4); border-radius: 12px; color: var(--text); padding: 12px 16px; }
+.form-success { align-items: flex-start; background: rgba(var(--accent-rgb),.08); border: 1px solid rgba(var(--accent-rgb),.5); border-radius: var(--r-card); color: var(--text); display: grid; gap: 8px; padding: clamp(24px, 3vw, 40px); }
+.form-success svg { color: var(--accent); }
+.contact-hero, .page-hero--dark { background: var(--deep); }
+
+/* =========================================================
+   FINAL-02
+   ========================================================= */
+/* ---- One TECHINS wordmark treatment (replaces the old cursive/serif-italic text everywhere) ---- */
+.wordmark { font-family: "Sora", "Inter Tight", system-ui, sans-serif; font-style: normal; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.wordmark--display { color: var(--accent); font-size: .66em; letter-spacing: .07em; vertical-align: .06em; }
+.wordmark--inline { font-size: .72em; letter-spacing: .1em; vertical-align: .08em; }
+.hero-brand { color: var(--accent); font-size: clamp(14px, 1.3vw, 18px); letter-spacing: .3em; margin: 0 0 clamp(12px, 2svh, 22px); }
+.mobile-menu__meta .wordmark, .footer-bottom .wordmark { letter-spacing: .12em; }
+
+/* ---- Hero orbit: exactly two rings, four sectors share them; logo + name in the centre ---- */
+.h-ring { animation: hSpin var(--dur) linear infinite; border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 50%; inset: calc((100% - var(--size)) / 2); position: absolute; }
+.h-ring--rev { animation-direction: reverse; border-color: rgba(var(--accent-rgb), .45); }
+.h-ring--rev .h-marker__in { animation-direction: reverse; }
+.hero-visual-core { align-items: center; display: flex; flex-direction: column; gap: clamp(5px, .9vw, 12px); inset: 28%; justify-content: center; position: absolute; }
+.hero-visual-core img { height: auto; max-height: 58%; max-width: 62%; object-fit: contain; width: auto; }
+.hero-visual-core__name { color: var(--text); font-size: clamp(10px, 1.45vw, 18px); letter-spacing: .26em; padding-left: .26em; }
+
+/* ---- Ecosystem: more active orange flow ---- */
+.eco-pulse { animation-duration: 3.2s; }
+.eco-pulse--b { animation-delay: -1.5s; animation-duration: 2.7s; stroke-dasharray: .045 .955; stroke-width: 2; }
+.sector-node { overflow: hidden; position: relative; }
+.sector-node::after { animation: nodeSweep 4.8s ease-in-out infinite; background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat -100% 0 / 40% 100%; bottom: 0; content: ""; height: 2px; left: 0; pointer-events: none; position: absolute; right: 0; }
+.sector-node--resins::after { animation-delay: 1.2s; } .sector-node--innovins::after { animation-delay: 2.4s; } .sector-node--edutins::after { animation-delay: 3.6s; }
+@keyframes nodeSweep { 0% { background-position: -100% 0; } 30%, 100% { background-position: 200% 0; } }
+
+/* ---- Card colour variation (controlled: neutral surface, light card, orange-outlined card) ---- */
+.sector-node--systins, .sector-node--innovins, .work-card:nth-child(odd), .audience-card:nth-child(odd) { border-color: rgba(var(--accent-rgb), .5); }
+:root:not([data-theme="dark"]) .work-card:nth-child(2), :root:not([data-theme="dark"]) .audience-card:nth-child(even), :root:not([data-theme="dark"]) .sector-node--resins, :root:not([data-theme="dark"]) .sector-node--edutins { background: #fff6e8; }
+:root[data-theme="dark"] .sector-node--resins, :root[data-theme="dark"] .sector-node--edutins, :root[data-theme="dark"] .work-card:nth-child(2),
+:root[data-theme="dark"] .audience-card:nth-child(even), :root[data-theme="dark"] .sector-trio__box:nth-child(2) {
+  --text: #0C120C; --muted: #424a42; --accent: #C46A00; --blue: #C46A00; --gold: #C46A00;
+  background: #e9ebe6; border-color: #e9ebe6; color: #0C120C;
+}
+:root[data-theme="dark"] .work-card:nth-child(3), :root[data-theme="dark"] .sector-trio__box:nth-child(3) { background: rgba(var(--accent-rgb), .1); border-color: rgba(var(--accent-rgb), .55); }
+:root[data-theme="dark"] .sector-trio__box:nth-child(1) { border-top: 3px solid var(--accent); }
+
+/* ---- About: both intro cards fit the first view (height-aware sizing) ---- */
+.about-hero { padding-bottom: clamp(14px, 2svh, 24px); padding-top: calc(var(--nav-h) + clamp(10px, 2svh, 24px)); }
+.about-boxes { gap: clamp(12px, 2svh, 22px); }
+.about-box { padding: clamp(16px, 2.6svh, 30px) clamp(20px, 2.6vw, 38px); }
+.about-box h1, .about-box h2 { font-size: clamp(24px, min(3.4vw, 5.6svh), 46px); line-height: 1.1; margin: 0 0 clamp(8px, 1.4svh, 14px); }
+.about-box .large-copy { font-size: clamp(16px, min(1.55vw, 2.9svh), 22px); line-height: 1.32; margin: 0 0 clamp(6px, 1.2svh, 12px); }
+.about-box .body-copy { font-size: clamp(14px, min(1.15vw, 2.3svh), 16.5px); line-height: 1.6; max-width: none; }
+.about-box--why { grid-column: 1 / span 9; }
+.about-box--who { grid-column: 4 / span 9; }
+@media (max-width: 800px) { .about-box--why, .about-box--who { grid-column: 1 / -1; } .about-box h1, .about-box h2 { font-size: clamp(26px, 7.4vw, 36px); } .about-box .large-copy { font-size: 18px; } .about-box .body-copy { font-size: 15.5px; } }
+
+/* ---- About: Mission (orange) / Vision (complementary dark) ---- */
+.vm-card--mission { background: var(--accent); border-color: var(--accent); color: #fff; }
+.vm-card--mission h3 { color: #fff; }
+.vm-card--mission p { color: #f7f7f7; font-weight: 500; text-shadow: 0 1px 2px rgba(12, 18, 12, .25); }
+.vm-card--vision { background: var(--dark); border: 1px solid rgba(var(--accent-rgb), .55); color: #fff; }
+.vm-card--vision h3 { color: var(--accent); }
+.vm-card--vision p { color: var(--grey); }
+:root[data-theme="dark"] .vm-card--vision { background: #1b261b; }
+
+/* ---- About: Focus Areas (no numbering) ---- */
+.focus-card { background: #fff; border: 1.5px solid var(--accent); box-shadow: 0 10px 28px rgba(0, 0, 0, .12); color: #4a524a; }
+.focus-card:hover { background: #fff; border-color: var(--accent); }
+.focus-card h4 { color: #E08000; margin-top: 0; }
+.focus-card p { color: #4a524a; }
+:root[data-theme="dark"] .focus-card { background: rgba(255, 255, 255, .05); border: 1px solid rgba(var(--grey-rgb), .3); box-shadow: none; color: #fff; }
+:root[data-theme="dark"] .focus-card:hover { background: rgba(255, 255, 255, .09); border-color: var(--accent); }
+:root[data-theme="dark"] .focus-card h4 { color: #fff; }
+:root[data-theme="dark"] .focus-card p { color: var(--grey); }
+:root[data-theme="dark"] .focus-card:nth-child(even) { background: rgba(var(--accent-rgb), .1); border-color: rgba(var(--accent-rgb), .6); }
+:root[data-theme="dark"] .focus-card:nth-child(even) h4 { color: var(--accent); }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ambient__light i, .h-ring, .h-marker__in, .eco-pulse, .sector-node::after, .orbit-track, .orbit-label { animation: none !important; }
+  .eco-path { stroke-dasharray: none; }
+  html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after { transition: none !important; }
+  .orbit-label { transition: none; }
+  .sector-page .sector-trio__box, .sector-page .program-card, .sector-page .work-item { transition: border-color .2s, box-shadow .2s; }
+  .sector-page .sector-trio__box:hover, .sector-page .program-card:hover, .sector-page .work-item:hover { scale: none; translate: none; }
+}
+
+/* =========================================================
+   FINAL-04: marquee, counters, courses, sector work,
+   achievements, enquiry portal forms
+   ========================================================= */
+
+
+
+/* ---- Counters ---- */
+.counter-band { padding: clamp(36px, 5vw, 72px) var(--pad-x); position: relative; }
+.counter-band::before, .counter-band::after { content: ""; height: 1px; left: var(--pad-x); position: absolute; right: var(--pad-x); }
+.counter-band::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); top: 0; }
+.counter-band::after { background: linear-gradient(90deg, transparent, var(--line), transparent); bottom: 0; }
+.counter-band__grid { display: grid; gap: clamp(20px, 3vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.counter strong { color: #FA9A02; display: block; font-family: var(--ui-font, sans-serif); font-size: clamp(56px, 7vw, 104px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+.counter span { color: var(--muted); display: block; font: 500 clamp(11px, 1.15vw, 15px) var(--ui-font); letter-spacing: .22em; margin-top: 12px; text-transform: uppercase; }
+@media (max-width: 560px) { .counter-band__grid { gap: 10px; } .counter span { letter-spacing: .1em; } }
+
+/* ---- Courses ---- */
+.courses-hero { padding-bottom: clamp(16px, 2vw, 28px); }
+.courses-eyebrow { color: var(--accent-ink, var(--accent)); font: 700 12px var(--ui-font); letter-spacing: .24em; margin: 0 0 14px; }
+.courses-line { color: var(--text); font: 500 clamp(17px, 1.6vw, 22px)/1.4 "Playfair Display", serif; margin: 18px 0 0; }
+.courses-grid-section { padding: 0 var(--pad-x) var(--sec-y); }
+.course-grid { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.course-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); color: var(--text); display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(22px, 2.4vw, 32px); text-decoration: none; transition: border-color .3s, box-shadow .3s, translate .3s; }
+.course-card:hover, .course-card:focus-visible { border-color: var(--accent); box-shadow: 0 18px 46px rgba(var(--accent-rgb), .16); translate: 0 -4px; }
+.course-card h2 { color: var(--text); font-size: clamp(20px, 2vw, 28px); margin: 0; overflow-wrap: anywhere; }
+.course-card__official { color: var(--muted); font-size: 15px; margin: 0; }
+.course-card__tag { color: var(--text); font: 500 clamp(16px, 1.3vw, 19px)/1.4 "Playfair Display", serif; margin: 8px 0; }
+.course-card__meta { color: var(--muted); font-size: 13px; margin: 0; } .course-card__meta i { color: var(--accent); font-style: normal; margin: 0 4px; }
+.course-card__cta { align-items: center; color: var(--accent-ink, var(--accent)); display: inline-flex; font: 700 12px var(--ui-font); gap: 6px; letter-spacing: .1em; margin-top: auto; padding-top: 14px; text-transform: uppercase; }
+@media (max-width: 1000px) { .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .course-grid { grid-template-columns: minmax(0, 1fr); } }
+.back-link { color: var(--muted); display: inline-block; font-size: 14px; margin-bottom: 18px; text-decoration: none; } .back-link:hover { color: var(--accent); }
+.course-detail__name { color: var(--text); font-size: clamp(34px, 6vw, 84px); line-height: 1.02; margin: 0 0 8px; overflow-wrap: anywhere; }
+.course-detail__official { color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); margin: 0 0 14px; }
+.course-detail__tag { color: var(--accent-ink, var(--accent)); font: 500 clamp(20px, 2.4vw, 32px)/1.25 "Playfair Display", serif; margin: 0 0 18px; }
+.course-facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 24px 0 0; }
+.course-facts dt { color: var(--muted); font: 600 11px var(--ui-font); letter-spacing: .14em; text-transform: uppercase; } .course-facts dd { color: var(--text); margin: 4px 0 0; }
+.course-body { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 var(--pad-x) clamp(20px, 3vw, 36px); }
+.course-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(22px, 2.6vw, 36px); }
+.course-panel h2, .course-journey h2, .course-outcome h2 { font: 500 clamp(22px, 2.2vw, 30px) "Playfair Display", serif; margin: 0 0 14px; }
+.course-panel__lead { color: var(--muted); margin: 0 0 10px; }
+.course-panel ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.course-panel li { color: var(--muted); line-height: 1.55; padding-left: 18px; position: relative; } .course-panel li::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; left: 0; position: absolute; top: .6em; width: 6px; }
+.course-journey { padding: 0 var(--pad-x) clamp(20px, 3vw, 36px); }
+.course-journey ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.course-journey li { border: 1px solid var(--accent); border-radius: 999px; color: var(--text); font: 600 12px var(--ui-font); letter-spacing: .12em; padding: 8px 16px; text-transform: uppercase; }
+.course-journey li:not(:last-child)::after { color: var(--accent); content: " →"; }
+.course-outcome { border-top: 1px solid var(--line); margin: 0 var(--pad-x); padding: clamp(24px, 3vw, 44px) 0 var(--sec-y); }
+.course-outcome p { color: var(--text); font: 500 clamp(22px, 2.8vw, 38px)/1.25 "Playfair Display", serif; margin: 0 0 22px; max-width: 28ch; }
+.course-outcome__actions { align-items: center; display: flex; flex-wrap: wrap; gap: 14px 26px; }
+@media (max-width: 860px) { .course-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Sector work ---- */
+.work-list { display: grid; gap: clamp(12px, 1.6vw, 20px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.work-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2vw, 26px); }
+.work-item__name { font: 700 clamp(17px, 1.5vw, 21px)/1.2 var(--ui-font); letter-spacing: .04em; margin: 0; overflow-wrap: anywhere; }
+.work-item p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 14px; }
+.work-item__name { margin-bottom: 4px; }
+.work-item__status, .work-item__recognition { align-self: flex-start; margin-top: auto; border-radius: 999px; font: 600 11px var(--ui-font); letter-spacing: .06em; padding: 5px 12px; }
+.work-item__status { border: 1px solid var(--accent); color: var(--text); }
+.work-item__recognition { background: rgba(var(--accent-rgb), .16); color: var(--text); }
+.work-more { margin: 18px 0 0; } .work-more a { align-items: center; color: var(--accent-ink, var(--accent)); display: inline-flex; font: 700 12px var(--ui-font); gap: 6px; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+
+/* ---- About: achievements ---- */
+.achievements .page-h2 { margin-bottom: clamp(18px, 2.4vw, 32px); }
+.glance-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glance { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); border-top: 3px solid var(--accent); padding: clamp(20px, 2.4vw, 34px); }
+.glance strong { color: var(--accent-ink, var(--accent)); display: block; font: 800 clamp(34px, 4.6vw, 64px)/1 var(--ui-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.glance span { color: var(--muted); display: block; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.4; margin-top: 10px; }
+.glance-note { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+.ach-split { display: grid; gap: clamp(20px, 3vw, 48px); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin-top: clamp(32px, 4vw, 56px); }
+.ach-work h3, .ach-recognition h3 { font: 500 clamp(22px, 2.2vw, 30px) "Playfair Display", serif; margin: 0 0 16px; }
+.ach-work ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ach-work li { border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); font-size: 14px; padding: 8px 14px; }
+.recog-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.recog { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-sm); display: grid; gap: 4px; padding: 16px 20px; }
+.recog strong { font: 700 clamp(16px, 1.4vw, 19px)/1.3 var(--ui-font); } .recog span { color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ach-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 460px) { .glance-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Enquiry portal form ---- */
+.portal-form { display: grid; gap: 22px; }
+.portal-form__head { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.portal-form__eyebrow { color: var(--accent-ink, var(--accent)); font: 700 11px var(--ui-font); letter-spacing: .22em; margin: 0 0 8px; text-transform: uppercase; }
+.portal-form__head h2 { font: 500 clamp(26px, 3vw, 40px)/1.12 "Playfair Display", serif; margin: 0 0 8px; }
+.portal-form__head p:last-child { color: var(--muted); margin: 0; max-width: 60ch; }
+.portal-section { border: 0; margin: 0; min-width: 0; padding: 0; }
+.portal-section legend { border-left: 3px solid var(--accent); font: 700 13px var(--ui-font); letter-spacing: .12em; margin-bottom: 14px; padding: 2px 0 2px 12px; text-transform: uppercase; }
+.portal-grid { display: grid; gap: 16px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf { min-width: 0; } .pf--wide { grid-column: 1 / -1; } .pf > label { display: grid; gap: 7px; }
+.pf__label { color: var(--text); display: block; font: 600 13px var(--ui-font); margin-bottom: 7px; } .pf > label .pf__label { margin: 0; } .pf__label b { color: var(--accent-ink, var(--accent)); } .pf__label em { color: var(--muted); font-style: normal; font-weight: 400; }
+.portal-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .portal-form select, .portal-form textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: 400 15px var(--ui-font); padding: 13px 15px; transition: border-color .2s, box-shadow .2s; width: 100%; }
+.portal-form input:focus, .portal-form select:focus, .portal-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .2); outline: none; }
+.portal-form textarea { min-height: 110px; resize: vertical; }
+.pf__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { cursor: pointer; display: inline-flex; }
+.choice input { opacity: 0; position: absolute; pointer-events: none; }
+.choice span { border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; padding: 8px 14px; transition: background-color .2s, border-color .2s, color .2s; }
+.choice:hover span { border-color: var(--accent); }
+.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: #0C120C; font-weight: 600; }
+.choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .35); }
+.consent { align-items: flex-start; color: var(--text); cursor: pointer; display: flex; font-size: 14px; gap: 10px; line-height: 1.5; }
+.consent input { accent-color: var(--accent); flex: none; height: 18px; margin-top: 2px; width: 18px; }
+.portal-actions .button { border-radius: 999px; max-width: 100%; white-space: normal; }
+.portal-note { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0; }
+@media (max-width: 640px) { .portal-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .course-card, .choice span { transition: none; } .course-card:hover { translate: none; } }
+
+
+/* ================= V6 targeted additions ================= */
+
+/* Landing: two thin orbits behind the logo composition (smaller than it; smoke / timeline untouched) */
+.intro-orbits { --io: clamp(120px, 19vw, 190px); height: var(--io); left: 50%; pointer-events: none; position: absolute; top: 50%; transform: translate(-50%, -50%); width: var(--io); z-index: -1; }
+.intro-orbit { border: 1px solid rgba(var(--accent-rgb), .38); border-radius: 50%; inset: 0; opacity: 0; position: absolute; }
+.intro-orbit--b { border-color: rgba(var(--accent-rgb), .24); inset: 13%; }
+.intro-orbit::after { background: var(--accent); border-radius: 50%; content: ""; height: 4px; left: 50%; margin-left: -2px; position: absolute; top: -2.5px; width: 4px; }
+.intro-orbit--b::after { bottom: -2.5px; top: auto; }
+@media (prefers-reduced-motion: reduce) { .intro-orbit::after { display: none; } }
+
+/* Homepage orbit: each sector label is a real link with an individual hover / focus reaction */
+.h-marker { color: inherit; cursor: pointer; pointer-events: auto; text-decoration: none; z-index: 3; }
+.h-marker::after { content: ""; inset: -8px; position: absolute; }
+.h-marker__in { transition: scale .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.h-marker:hover .h-marker__in, .h-marker:focus-visible .h-marker__in {
+  background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .22), 0 0 24px rgba(var(--accent-rgb), .6); color: #0C120C; scale: 1.14;
+}
+.h-marker:hover .h-marker__in::before, .h-marker:focus-visible .h-marker__in::before { background: #0C120C; }
+.h-marker:focus-visible { border-radius: 999px; outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .h-marker__in { transition: none; } .h-marker:hover .h-marker__in, .h-marker:focus-visible .h-marker__in { scale: none; } }
+
+/* Ecosystem cards: no CSS transform transition while the GSAP entrance runs */
+.sector-node.is-entering { transition: none !important; }
+
+/* About: the intro cards travel sideways; never let that create a horizontal scrollbar */
+.about-page { overflow-x: clip; }
+
+/* ---- FINAL-07: theme-aware TECHINS mark (white book pages in dark mode), join page rhythm ---- */
+.mark-img--dark { display: none; }
+:root[data-theme="dark"] .mark-img--light { display: none; }
+:root[data-theme="dark"] .mark-img--dark { display: block; mix-blend-mode: normal; }
+.marquee__sep .mark-img--dark { display: none; }
+:root[data-theme="dark"] .marquee__sep .mark-img--dark { display: block; }
+.join-page .page-hero { min-height: 0; padding-bottom: clamp(12px, 2vw, 24px); }
+.join-page .join-section { padding-top: clamp(8px, 1.4vw, 16px); }
+.join-card h2 { margin-top: 0; }
+
+/* =========================================================
+   FINAL-08 IMAGE INTEGRATION (additive only)
+   1) Home hero robot  2) About hero photo  3) Contact robot  4) Ecosystem centre logo
+   Robot layers are decorative: they sit behind existing content, never affect flow, and merge into the
+   theme background by blending against the layer's own var(--bg)/var(--deep) fill, then fading out via mask.
+   ========================================================= */
+
+/* ---- 1. Home hero robot (right side, behind grid / copy / orbit) ---- */
+.hero-robot {
+  background-color: var(--bg); bottom: 0; isolation: isolate; pointer-events: none; position: absolute; right: 0; top: 0; width: 64%; z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.hero-robot::before {
+  background: url("/images/robot-light-landscape.png") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
+  mix-blend-mode: multiply; opacity: .62; position: absolute;
+}
+:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.png"); mix-blend-mode: lighten; opacity: .6; }
+@media (max-width: 860px) {
+  .hero-robot {
+    height: 52%; left: 0; top: auto; width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero-robot::before { background: url("/images/robot-light-portrait.png") 100% 18% / cover no-repeat; }
+  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+}
+
+/* ---- 2. About hero: photo left, the two existing boxes right ---- */
+.about-hero--photo { align-items: stretch; display: grid; gap: clamp(14px, 2vw, 28px); grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+.about-hero__photo { border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 18px 50px rgba(var(--dark-rgb), .06); margin: 0; min-height: 0; overflow: hidden; position: relative; }
+.about-hero__photo img { display: block; height: 100%; inset: 0; object-fit: cover; object-position: 50% 28%; position: absolute; width: 100%; }
+.about-hero--photo .about-box--why, .about-hero--photo .about-box--who { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .about-hero--photo { grid-template-columns: minmax(0, 1fr); }
+  .about-hero__photo { aspect-ratio: 1280 / 854; }
+}
+
+/* ---- 3. Contact "Start a conversation": landscape robot on the right, clear, fading into the text side ---- */
+.contact-hero { isolation: isolate; }
+.contact-hero__robot {
+  background-color: var(--deep); bottom: 0; isolation: isolate; pointer-events: none; position: absolute; right: 0; top: 0; width: 62%; z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
+}
+.contact-hero__robot::before {
+  background: url("/images/robot-dark-landscape.png") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
+}
+@media (max-width: 800px) {
+  .contact-hero { padding-bottom: calc(clamp(32px, 4vw, 56px) + 44vw); }
+  .contact-hero__robot {
+    height: 62vw; left: 0; top: auto; width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
+  }
+}
+
+/* ---- 4. Ecosystem centre: the actual full-colour TECHINS logo (text placeholder removed), sized inside the core ring ---- */
+.ecosystem-core img { height: auto; margin: 0 auto; width: 66%; }
+
+
+/* =========================================================
+   KIRO MERGE FINAL — marquee, counters, ecosystem bg,
+   how-section bg, flow timeline, contact robot
+   ========================================================= */
+
+/* ---- Double marquee: correct center-cross geometry ----
+ *
+ * Geometry explanation:
+ * - The wrapper has a fixed height equal to two strip-heights with a small gap.
+ * - Strip 1 is absolutely positioned at top:0, width extends ±10% beyond viewport.
+ * - Strip 2 is absolutely positioned at bottom:0, same width extension.
+ * - Both rotate around their own horizontal center (transform-origin: center center).
+ * - Because each element is 120% wide starting at left:-10%, its horizontal center
+ *   is at (-10% + 60%) = 50% of parent = 50vw → the crossing IS at viewport center.
+ * - The wrapper clips with overflow:hidden; extra height padding prevents clipping
+ *   the rotated corner ends of the strips.
+ *
+ * The resulting shape:
+ *        \=========================/  (strip 1: top-left to bottom-right)
+ *         \                       /
+ *          X   ← crosses at 50%  X   ← also at 50%
+ *         /                       \
+ *        /========================\  (strip 2: top-right to bottom-left)
+ */
+
+
+
+/* ---- Counter numbers ----
+ * Using individual properties (not font: shorthand) so no cascade failure
+ * can prevent orange color or large size from rendering.
+ * Both rules use !important to beat any inherited or scoped override.
+ */
+.counter strong {
+  color: #FA9A02 !important;             /* literal hex — no var() dependency */
+  display: block !important;
+  font-family: "Sora", "Plus Jakarta Sans", sans-serif !important;
+  font-size: clamp(64px, 9vw, 116px) !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -.03em !important;
+  line-height: 1 !important;
+}
+.counter span {
+  color: var(--muted) !important;
+  display: block !important;
+  font-family: var(--ui-font, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: clamp(12px, 1.2vw, 15px) !important;
+  font-weight: 500 !important;
+  letter-spacing: .2em !important;
+  margin-top: 12px !important;
+  text-transform: uppercase !important;
+}
+
+
+/* ---- ONE ECOSYSTEM — FOUR DOMAINS: solid TECHINS orange background ----
+ * v10 global rule clears background on this section; we restore it here
+ * with !important so it wins over the transparent override.
+ * Foreground text, connectors and cards are adjusted for readability.
+ */
+.ecosystem-section--white {
+  background: var(--accent) !important;
+  position: relative;
+}
+
+/* Section heading on orange */
+.ecosystem-section--white .section-heading h2,
+.ecosystem-section--white .section-heading h2 em {
+  color: var(--dark) !important;
+  text-shadow: none;
+}
+.ecosystem-section--white .heading-note {
+  color: rgba(var(--dark-rgb), .72) !important;
+}
+
+/* Ecosystem core ring: white ring so it lifts off the orange */
+.ecosystem-section--white .ecosystem-core {
+  background: rgba(255,255,255,.95) !important;
+  border-color: rgba(var(--dark-rgb), .25) !important;
+  box-shadow: 0 20px 60px rgba(var(--dark-rgb), .18) !important;
+}
+.ecosystem-section--white .ecosystem-core::after {
+  border-color: rgba(var(--dark-rgb), .3) !important;
+}
+.ecosystem-section--white .ecosystem-core span {
+  color: var(--accent) !important;
+}
+
+/* SVG connector paths on orange background */
+.ecosystem-section--white .eco-path {
+  stroke: rgba(var(--dark-rgb), .45) !important;
+}
+.ecosystem-section--white .eco-pulse {
+  stroke: rgba(var(--dark-rgb), .9) !important;
+}
+
+/* Sector node cards on orange: white card, dark text */
+.ecosystem-section--white .sector-node {
+  background: rgba(255,255,255,.95) !important;
+  border-color: rgba(var(--dark-rgb), .18) !important;
+  box-shadow: 0 12px 40px rgba(var(--dark-rgb), .14) !important;
+  color: var(--dark) !important;
+}
+.ecosystem-section--white .sector-node strong {
+  color: var(--accent) !important;
+}
+.ecosystem-section--white .sector-node__title {
+  color: var(--dark) !important;
+}
+.ecosystem-section--white .sector-node__copy {
+  color: rgba(var(--dark-rgb), .68) !important;
+}
+.ecosystem-section--white .sector-node__cta {
+  color: var(--dark) !important;
+}
+.ecosystem-section--white .sector-node:hover {
+  border-color: var(--dark) !important;
+  box-shadow: 0 22px 60px rgba(var(--dark-rgb), .22) !important;
+}
+
+/* Dark theme: keep orange but slightly deeper */
+:root[data-theme="dark"] .ecosystem-section--white {
+  background: #C46A00 !important;
+}
+
+
+/* ---- FROM LEARNING TO CONTRIBUTION: same solid orange as ecosystem section ---- */
+.how-section {
+  background: var(--accent) !important;
+  position: relative;
+}
+/* Radial depth */
+.how-section::before {
+  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.08), transparent 52%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.how-section > * { position: relative; z-index: 1; }
+
+/* Dark theme: deeper amber */
+:root[data-theme="dark"] .how-section {
+  background: #C46A00 !important;
+}
+
+/* Section headings on orange */
+.how-section .section-heading h2,
+.how-section .section-heading h2 em,
+.how-section .section-heading h2 .mask-line,
+.how-section .section-heading h2 .mask-line__inner {
+  color: var(--dark) !important;
+}
+.how-section .heading-note {
+  color: rgba(var(--dark-rgb), .72) !important;
+}
+
+/* ---- Flow timeline on orange: off-white track + markers + text ----
+ * Keep the existing black structural elements but lift them to off-white
+ * so they're clearly visible against the orange background.
+ */
+.how-section .flow {
+  border-top-color: rgba(255,255,255,.35) !important;
+  border-bottom-color: rgba(255,255,255,.25) !important;
+}
+.how-section .flow__track {
+  background: rgba(255,255,255,.3) !important;
+}
+.how-section .flow__beam {
+  background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(255,255,255,.5)) !important;
+}
+/* Vertical beam on mobile */
+@media (max-width: 899px) {
+  .how-section .flow__beam {
+    background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.5)) !important;
+  }
+}
+.how-section .flow__mark {
+  background: rgba(255,255,255,.9) !important;
+  border-color: rgba(var(--dark-rgb), .6) !important;
+}
+.how-section .flow__step strong {
+  color: var(--dark) !important;
+  font-weight: 700 !important;
+}
+.how-section .flow__step small {
+  color: rgba(var(--dark-rgb), .65) !important;
+}
+.how-section .flow__step em {
+  color: rgba(var(--dark-rgb), .6) !important;
+}
+
+/* cycle-block on orange */
+.how-section .cycle-block__title {
+  color: var(--dark) !important;
+}
+.how-section .cycle-block .flow {
+  border-top-color: rgba(255,255,255,.35) !important;
+  border-bottom-color: rgba(255,255,255,.25) !important;
+}
+.how-section .cycle-block .flow__track {
+  background: rgba(255,255,255,.3) !important;
+}
+.how-section .cycle-block .flow__beam {
+  background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(255,255,255,.5)) !important;
+}
+.how-section .cycle-block .flow__mark {
+  background: rgba(255,255,255,.9) !important;
+  border-color: rgba(var(--dark-rgb), .6) !important;
+}
+.how-section .cycle-block .flow__step strong {
+  color: var(--dark) !important;
+}
+.how-section .cycle-block .flow__step em {
+  color: rgba(var(--dark-rgb), .65) !important;
+}
+
+
+/* ---- Contact hero: theme-aware robot image ---- */
+.contact-hero__robot::before {
+  background-image: url("/images/robot-light-landscape.png");
+  mix-blend-mode: multiply;
+  opacity: .55;
+}
+:root[data-theme="dark"] .contact-hero__robot::before {
+  background-image: url("/images/robot-dark-landscape.png");
+  mix-blend-mode: lighten;
+  opacity: .6;
+}
+@media (max-width: 800px) {
+  .contact-hero__robot::before { background-image: url("/images/robot-light-portrait.png"); }
+  :root[data-theme="dark"] .contact-hero__robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+}
+
+
+/* ---- Ecosystem traveling dot ---- */
+/* The dot is a <circle> whose position is driven by GSAP each frame. */
+.eco-dot {
+  fill: var(--dark);
+  filter: drop-shadow(0 0 6px rgba(var(--dark-rgb), .7));
+  opacity: 0;          /* hidden until GSAP shows it */
+  pointer-events: none;
+  r: 7px;
+}
+/* On the orange ecosystem background the dot should be dark/black */
+.ecosystem-section--white .eco-dot {
+  fill: var(--dark);
+  filter: drop-shadow(0 0 8px rgba(0,0,0,.5));
+}
+
+/* Cards start hidden; GSAP removes is-entering and restores them */
+.sector-node.is-entering {
+  transition: none !important;
+}
+
+
+/* =========================================================
+   TECHINS — final client revision (loaded last)
+   Palette tokens, light/dark theme, ambient background,
+   intro, hero rings, rounded cards, About / sector / contact.
+   ========================================================= */
+:root {
+  --accent: #FA9A02; --accent-rgb: 250,154,2; --accent-ink: #A85A00;
+  --dark: #0C120C; --dark-rgb: 12,18,12;
+  --grey: #B7B7B7; --grey-rgb: 183,183,183;
+  --bg-rgb: 251,251,249; --bg: #fbfbf9; --bg-soft: #f3f3f0; --surface: #ffffff;
+  --text: #0C120C; --muted: #5c625c; --line: rgba(12,18,12,.13);
+  --deep: var(--dark); --ink: var(--dark); --blue: var(--accent); --blue-bright: var(--accent);
+  --gold: var(--accent); --gold-light: var(--accent);
+  --r-card: 18px; --r-sm: 14px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg-rgb: 12,18,12; --bg: #0C120C; --bg-soft: #111811; --surface: #151d15;
+  --text: #f1f1ec; --muted: #B7B7B7; --line: rgba(183,183,183,.2);
+  --deep: #182118; --ink: #182118; --accent-ink: var(--accent);
+  color-scheme: dark;
+}
+html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, box-shadow .6s ease, fill .6s ease !important;
+}
+body { background: var(--bg); color: var(--text); }
+:root[data-theme="dark"] .site-nav { background: rgba(12,18,12,.78); }
+:root[data-theme="dark"] .mobile-menu { background: var(--bg); }
+:root[data-theme="dark"] .orbit-label, :root[data-theme="dark"] .ecosystem-core { background: var(--surface); }
+:root[data-theme="dark"] .button--blue, .button--light { color: var(--dark); }
+.button--blue { color: var(--dark); }
+.button--light { background: var(--accent); }
+.button--blue:hover { background: var(--text); color: var(--bg); }
+.button--outline:hover { background: var(--text); color: var(--bg); }
+
+/* ---- Ambient background ---- */
+.site-shell { position: relative; }
+.ambient { inset: 0; overflow: hidden; pointer-events: none; position: fixed; z-index: 0; }
+.ambient__light, .ambient__constellation { inset: 0; position: absolute; }
+.ambient__constellation { height: 100%; width: 100%; opacity: 0; transition: opacity .6s ease; }
+.ambient__light i { background: radial-gradient(circle, rgba(var(--accent-rgb),.16), transparent 68%); border-radius: 50%; display: block; filter: blur(6px); height: 340px; opacity: .55; position: absolute; width: 340px; animation: lightDrift 46s ease-in-out infinite alternate; }
+.ambient__light i:nth-child(1) { left: 8%; top: 12%; }
+.ambient__light i:nth-child(2) { left: 62%; top: 6%; animation-duration: 58s; height: 260px; width: 260px; }
+.ambient__light i:nth-child(3) { left: 78%; top: 52%; animation-duration: 52s; animation-delay: -12s; }
+.ambient__light i:nth-child(4) { left: 24%; top: 64%; animation-duration: 64s; height: 300px; width: 300px; }
+.ambient__light i:nth-child(5) { left: 48%; top: 38%; animation-duration: 70s; height: 200px; width: 200px; opacity: .35; }
+@keyframes lightDrift { from { transform: translate3d(-3vw, -2vh, 0); } to { transform: translate3d(4vw, 5vh, 0); } }
+:root[data-theme="dark"] .ambient__light { display: none; }
+:root[data-theme="dark"] .ambient__constellation { opacity: 1; }
+.page-frame, .site-footer { position: relative; z-index: 1; }
+.statement-section, .ecosystem-section, .ecosystem-section--white, .how-section, .work-section, .audience-section, .about-block,
+.sector-block, .about-hero, .sector-hero, .hero-section, .contact-body, .page-hero, .insights-section { background: transparent; }
+.site-nav, .mobile-menu { z-index: 40; }
+
+/* ---- Navigation logo + theme toggle ---- */
+.brand-lockup { height: 52px; width: 152px; flex: none; }
+@media (max-width: 780px) { .brand-lockup { height: 46px; width: 132px; } }
+.site-nav { align-items: center; }
+.theme-toggle { align-items: center; background: transparent; border: 1px solid var(--line); border-radius: 50%; color: var(--text); cursor: pointer; display: inline-flex; flex: none; height: 34px; justify-content: center; margin-left: 14px; transition: border-color .25s, color .25s; width: 34px; }
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); color: var(--accent); }
+.menu-toggle { margin-left: 8px; }
+@media (min-width: 781px) { .desktop-nav { margin-left: auto; } }
+@media (max-width: 780px) { .theme-toggle { margin-left: auto; } }
+
+/* ---- Intro ---- */
+.intro-screen { align-items: center; background: var(--bg); display: flex; inset: 0; justify-content: center; overflow: hidden; position: fixed; z-index: 100; animation: none !important; }
+.intro-content { align-items: center; animation: none !important; display: flex; flex-direction: column; gap: clamp(14px, 2.4vw, 26px); position: relative; z-index: 2; }
+.intro-logo { height: clamp(96px, 16vw, 150px); opacity: 0; width: clamp(96px, 16vw, 150px); object-fit: contain; will-change: transform, opacity; }
+.intro-word { color: var(--text); font-size: clamp(30px, 6.4vw, 78px); line-height: 1.1; margin-right: -.18em; opacity: 0; }
+.intro-mist { inset: 0; pointer-events: none; position: absolute; z-index: 1; }
+.intro-mist i { background: radial-gradient(ellipse, rgba(88,124,176,.26), rgba(88,124,176,0) 66%); border-radius: 50%; filter: blur(22px); height: 26vmin; left: 50%; opacity: 0; position: absolute; top: 58%; width: 54vmin; transform: translate(-50%, -50%); }
+.intro-mist i:nth-child(2) { left: 44%; top: 62%; width: 40vmin; height: 20vmin; }
+.intro-mist i:nth-child(3) { left: 57%; top: 55%; width: 44vmin; height: 18vmin; }
+.intro-skip { color: var(--muted); z-index: 3; }
+.intro-skip:hover { color: var(--accent); }
+.intro-grid, .intro-halo, .intro-light-sweep, .intro-glow { display: none; }
+
+/* ---- Hero: descender fix + four orbits ---- */
+.hero-title { line-height: 1; overflow: visible; padding-bottom: 0; }
+.hero-title-line { overflow: hidden; padding-bottom: .2em; margin-bottom: -.14em; }
+.hero-title em { color: var(--accent); }
+.hero-visual-field { overflow: visible; }
+.h-arm { inset: 0; position: absolute; transform: rotate(var(--a)); }
+.h-marker { left: 50%; position: absolute; top: 0; transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); }
+.h-marker__in { align-items: center; animation: hSpinRev var(--dur) linear infinite; background: var(--surface); border: 1px solid var(--accent); border-radius: 999px; box-shadow: 0 6px 20px rgba(var(--dark-rgb),.12); color: var(--text); display: inline-flex; font: 600 clamp(8px, .8vw, 11px) var(--ui-font); gap: 6px; letter-spacing: .1em; padding: 6px 12px 6px 9px; white-space: nowrap; }
+.h-marker__in::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; width: 6px; }
+@keyframes hSpin { to { transform: rotate(360deg); } } @keyframes hSpinRev { to { transform: rotate(-360deg); } }
+@media (max-width: 860px) { .h-marker__in { font-size: 7px; padding: 4px 8px 4px 6px; } .hero-visual-field { width: min(74vw, 34svh, 360px); } }
+
+
+/* ---- Rounded cards ---- */
+.sector-node, .work-card, .audience-card, .vm-card, .focus-card, .what-card, .program-card, .about-box,
+.sector-trio__box, .insight-empty, .contact-info, .contact-form-wrap { border-radius: var(--r-card); }
+.domain-list li, .chip-list li { border-radius: var(--r-sm); }
+.founder-photo { border-radius: var(--r-card); } .founder-photo::after { border-radius: calc(var(--r-card) - 4px); }
+.audience-card, .work-card, .vm-card { background: var(--surface); }
+.sector-node__title { font-size: clamp(16px, 1.4vw, 20px); }
+
+/* ---- Ecosystem core + connectors ---- */
+.ecosystem-map { isolation: isolate; }
+.eco-lines { grid-area: 1 / 1 / -1 / -1; height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; z-index: 0; }
+.eco-path { fill: none; stroke: rgba(var(--accent-rgb),.45); stroke-dasharray: 1; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.eco-pulse { fill: none; opacity: 0; stroke: var(--accent); stroke-dasharray: .07 .93; stroke-linecap: round; stroke-width: 2.6; vector-effect: non-scaling-stroke; animation: ecoPulse 4.2s linear infinite; }
+@keyframes ecoPulse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+.sector-node, .ecosystem-core { z-index: 1; }
+.ecosystem-core img { height: clamp(52px, 5.4vw, 76px); object-fit: contain; width: auto; margin: 0 auto 6px; }
+.ecosystem-core span { color: var(--text); }
+.ecosystem-core small { display: none; }
+@media (max-width: 1000px) { .eco-lines { display: none; } }
+
+/* ---- Flow: plain (no numbers), tighter, equal spacing ---- */
+.flow--plain .flow__step { padding-top: 18px; }
+.flow--plain .flow__step strong { font-size: clamp(16px, 1.4vw, 20px); }
+.flow { margin-top: 16px; }
+.how-section .section-heading { margin-bottom: 8px; }
+.cycle-block { margin-top: clamp(24px, 3vw, 40px); }
+.work-card h3, .featured-layout h2 { overflow-wrap: anywhere; line-height: 1.15; }
+.featured-layout .light-heading { padding-bottom: .12em; }
+.feature-section--single .mask-line { padding-bottom: .12em; }
+
+/* ---- About: two-box composition ---- */
+.about-hero { padding-bottom: clamp(24px, 3vw, 40px); }
+.about-boxes { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.about-box { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(var(--dark-rgb),.06); padding: clamp(26px, 3.4vw, 52px); }
+.about-box h1, .about-box h2 { font: 500 clamp(30px, 4.2vw, 60px)/1.08 "Playfair Display", serif; letter-spacing: -.02em; margin: 0 0 20px; }
+.about-box h1 { white-space: nowrap; }
+.about-box--why { grid-column: 1 / span 8; border-top: 3px solid var(--accent); }
+.about-box--who { grid-column: 5 / span 8; }
+@media (max-width: 1100px) { .about-box h1 { white-space: normal; } }
+@media (max-width: 800px) { .about-box--why, .about-box--who { grid-column: 1 / -1; } }
+.about-philosophy { padding-top: clamp(16px, 2vw, 28px); padding-bottom: clamp(16px, 2vw, 28px); }
+.about-philosophy__lines { display: grid; gap: 4px; }
+.philosophy-line { color: var(--text); font: 500 clamp(30px, 5.4vw, 76px)/1.08 "Playfair Display", serif; letter-spacing: -.03em; margin: 0; }
+.philosophy-line em { color: var(--accent); }
+.about-vm { padding-top: 0; }
+.founder-layout { align-items: start; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); }
+.founder-copy { padding-left: clamp(0px, 3vw, 48px); }
+.founder-copy .page-h2 { white-space: nowrap; font-size: clamp(30px, 4.2vw, 64px); }
+.founder-copy .mask-line { display: inline-block; }
+@media (max-width: 899px) { .founder-layout { grid-template-columns: minmax(0, 1fr); } .founder-copy { padding-left: 0; } .founder-copy .page-h2 { white-space: normal; } }
+.focus-areas { margin-top: clamp(40px, 5vw, 72px); }
+.focus-areas__title { margin: 0 0 clamp(20px, 2.4vw, 32px); position: relative; }
+
+/* ---- Sector pages (one template for EDUTINS / RESINS / INNOVINS / SYSTINS) ---- */
+/* Hero: wordmark + subtitle top-left; the orange orbit is centred on the page. Stacks on small screens. */
+.sector-hero { align-items: center; display: grid; gap: clamp(16px, 3vw, 48px); grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(8px, 1.6vw, 20px); position: relative; z-index: 1; }
+.sector-hero__copy { justify-self: start; max-width: 100%; min-width: 0; padding-top: clamp(4px, 1.5vw, 24px); position: relative; z-index: 2; }
+.sector-hero__visual { justify-self: center; min-width: 0; padding: clamp(8px, 2vw, 28px); width: 100%; }
+.sector-hero .sector-wordmark { color: var(--accent); font: 700 clamp(30px, 4.6vw, 64px)/1 var(--ui-font); letter-spacing: .12em; margin: 0 0 10px; }
+.sector-subtitle { color: var(--accent-ink); font: 500 clamp(18px, 2vw, 28px)/1.2 "Playfair Display", serif; margin: 0; }
+/* Wide: title top-left, orbit centred in the right-hand column (own column, so labels never pass under the title) */
+@media (min-width: 1000px) {
+  .sector-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: clamp(520px, 62svh, 700px); }
+  .sector-hero__copy { align-self: start; }
+}
+
+/* ---- Sector media (V8): LEFT = media (~52% of hero width), RIGHT = crisp orbit. One layer per sector page. ----
+   Key changes from V7:
+   - NO vertical bottom fade/mask: media stays fully visible top to bottom of the hero.
+   - Media frame starts below the heading text area (top offset = nav-h + copy zone height).
+   - Blur is light and directional (horizontal only): sharp left → moderate right edge → background.
+   - Veil covers only the very right tail where media meets background; no top-left wash. */
+.sector-env { isolation: isolate; overflow-x: clip; position: relative; --sm-copy: clamp(190px, 36svh, 340px); }
+.sector-env > .sector-page, .sector-env > .sector-page.page-content { background: transparent; position: relative; z-index: 1; }
+/* No mask-image: media remains fully visible to the bottom of the hero area. */
+.sector-media {
+  height: calc(var(--nav-h) + clamp(540px, 72svh, 800px)); left: 0; pointer-events: none; position: absolute; right: 0; top: 0; user-select: none; z-index: 0;
+}
+/* Frame: 52% wide. Starts below the heading zone (top offset pushes it past the nav + copy area).
+   --copy-offset: rough height of nav + sector heading copy block, so media begins below the heading text. */
+.sector-media__frame {
+  left: 0; position: absolute; bottom: 0; width: 52%;
+  top: calc(var(--nav-h) + clamp(72px, 13svh, 130px));
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 60%, rgba(0,0,0,.70) 76%, rgba(0,0,0,.30) 90%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0%, #000 60%, rgba(0,0,0,.70) 76%, rgba(0,0,0,.30) 90%, transparent 100%);
+}
+.sector-media__el { display: block; height: 100%; inset: 0; object-fit: cover; pointer-events: none; position: absolute; width: 100%; }
+.sector-media__video { opacity: 0; transition: opacity .6s ease; }
+.sector-media__video.is-playing { opacity: 1; }
+.sector-media video::-webkit-media-controls, .sector-media video::-webkit-media-controls-enclosure, .sector-media video::-webkit-media-controls-panel { display: none !important; }
+/* Blur layers: light horizontal-only effect. Left side stays fully sharp.
+   --1: barely-there (right 35% of frame)  --2: subtle (right 20%)  --3: moderate (right 10% edge only) */
+.sector-media__blur { inset: 0; pointer-events: none; position: absolute; }
+.sector-media__blur--1 { backdrop-filter: blur(2px);  -webkit-backdrop-filter: blur(2px);  -webkit-mask-image: linear-gradient(90deg, transparent 60%, #000 80%); mask-image: linear-gradient(90deg, transparent 60%, #000 80%); }
+.sector-media__blur--2 { backdrop-filter: blur(6px);  -webkit-backdrop-filter: blur(6px);  -webkit-mask-image: linear-gradient(90deg, transparent 76%, #000 92%); mask-image: linear-gradient(90deg, transparent 76%, #000 92%); }
+.sector-media__blur--3 { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); -webkit-mask-image: linear-gradient(90deg, transparent 88%, #000 100%); mask-image: linear-gradient(90deg, transparent 88%, #000 100%); }
+/* Veil: only the right tail — blends the very edge of the frame into the page background.
+   No top-left wash (heading is above the frame now). */
+.sector-media__veil {
+  background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .18) 78%, rgba(var(--bg-rgb), .50) 100%);
+  inset: 0; position: absolute;
+}
+:root[data-theme="dark"] .sector-media__veil {
+  background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .24) 78%, rgba(var(--bg-rgb), .58) 100%);
+}
+/* Stacked layouts (tablet / phone): media as a full-width band below the heading.
+   Top offset keeps heading clear; NO vertical bottom fade. */
+@media (max-width: 999px) {
+  .sector-hero__copy { min-height: var(--sm-copy); }
+  .sector-media { height: calc(var(--nav-h) + clamp(24px, 4vw, 56px) + var(--sm-copy) + 44px); }
+  .sector-media__frame {
+    width: 100%;
+    top: calc(var(--nav-h) + clamp(24px, 4vw, 56px) + var(--sm-copy));
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.40) 86%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 60%, rgba(0,0,0,.40) 86%, transparent 100%);
+  }
+  .sector-media__blur--1 { -webkit-mask-image: linear-gradient(90deg, transparent 60%, #000 80%); mask-image: linear-gradient(90deg, transparent 60%, #000 80%); }
+  .sector-media__blur--2 { -webkit-mask-image: linear-gradient(90deg, transparent 76%, #000 92%); mask-image: linear-gradient(90deg, transparent 76%, #000 92%); }
+  .sector-media__blur--3 { -webkit-mask-image: linear-gradient(90deg, transparent 88%, #000 100%); mask-image: linear-gradient(90deg, transparent 88%, #000 100%); }
+  .sector-media__veil, :root[data-theme="dark"] .sector-media__veil {
+    background: linear-gradient(90deg, transparent 55%, rgba(var(--bg-rgb), .20) 80%, rgba(var(--bg-rgb), .52) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sector-media__video { display: none; } }
+
+/* Orbit: all-orange accent, same slow motion */
+.sector-orbit { --t: 54s; width: min(100%, 620px); }
+.sector-orbit__core { background: var(--accent); border: 0; box-shadow: 0 0 0 8px rgba(var(--accent-rgb),.18), 0 18px 50px rgba(var(--accent-rgb),.35); color: var(--dark); }
+.sector-orbit__core small { color: rgba(12,18,12,.82); }
+.sector-orbit__ring--outer { border: 1.5px solid rgba(var(--accent-rgb),.6); }
+.sector-orbit__ring--inner { border: 1.5px solid rgba(var(--accent-rgb),.95); }
+.sector-orbit__glow { background: radial-gradient(circle, rgba(var(--accent-rgb),.22), transparent 68%); }
+.orbit-track--inner { animation-direction: reverse; }
+.orbit-track--inner .orbit-label { animation-direction: normal; }
+.orbit-label { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent-ink); cursor: default; font-weight: 700; opacity: .95; pointer-events: auto; transition: scale .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .3s ease; }
+.orbit-label:hover, .orbit-label:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.16), 0 0 26px rgba(var(--accent-rgb),.55); font-weight: 800; opacity: 1; scale: 1.25; z-index: 5; }
+
+/* Section rhythm: headings sit close to the content below them; no alternating bands */
+.sector-page .sector-block { background: transparent; padding-top: clamp(10px, 1.6vw, 20px); padding-bottom: clamp(10px, 1.6vw, 20px); }
+/* Section headings (Domains / Programs / Work / Research / Innovation / Technology): one orange, refined style that always sits above its content. */
+.sector-page .block-subtitle { color: var(--accent); display: block; font: 700 clamp(19px, 1.9vw, 27px)/1.15 var(--ui-font); letter-spacing: .16em; margin: 0 0 clamp(16px, 1.8vw, 24px); position: relative; text-transform: uppercase; z-index: 3; }
+.sector-page .sector-domains, .sector-page .sector-programs, .sector-page .sector-work { padding-top: clamp(4px, .8vw, 10px); }
+
+/* Three primary cards + program cards */
+.sector-trio { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.sector-trio__box { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 36px rgba(var(--dark-rgb),.05); padding: clamp(20px, 2.2vw, 30px); }
+.sector-trio__box h2 { color: var(--text); font: 500 clamp(20px, 1.9vw, 26px)/1.2 "Playfair Display", serif; margin: 0 0 14px; }
+.sector-trio__box h2::after { background: var(--accent); content: ""; display: block; height: 2px; margin-top: 12px; width: 36px; }
+.sector-trio__box p, .sector-trio__box li { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.sector-trio__box .sector-trio__lead { color: var(--text); font-weight: 500; }
+.sector-trio__box ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.sector-trio__box li { padding-left: 18px; position: relative; }
+.sector-trio__box li::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; left: 0; position: absolute; top: .62em; width: 6px; }
+.sector-trio__box li strong { color: var(--text); }
+@media (max-width: 1000px) { .sector-trio { grid-template-columns: minmax(0, 1fr); } }
+.program-cards--compact .program-card { padding: clamp(18px, 2vw, 26px); }
+.program-cards--compact .program-card p { font-size: 15px; }
+/* Hover: slight lift + scale + orange edge. Uses the individual `translate`/`scale` properties so it never fights GSAP's `transform` entrance. */
+.sector-page .sector-trio__box, .sector-page .program-card, .sector-page .work-item { position: relative; transition: translate .3s ease, scale .3s ease, border-color .3s ease, box-shadow .3s ease; z-index: 1; }
+.sector-page .sector-trio__box:hover, .sector-page .program-card:hover, .sector-page .work-item:hover { border-color: var(--accent); box-shadow: 0 22px 48px rgba(var(--dark-rgb),.14), 0 0 0 1px rgba(var(--accent-rgb),.6), 0 10px 30px rgba(var(--accent-rgb),.2); scale: 1.015; translate: 0 -6px; transform: none; z-index: 2; }
+/* Card CTAs / status chips: always bottom-left of their card, whatever the text length. */
+.sector-page .program-card .text-link { align-self: flex-start; margin-top: auto; }
+.sector-page .program-card p:last-of-type { margin-bottom: 20px; }
+
+/* Collaborate: editorial row, no panel. Word on the left, message + button on the right. */
+.sector-page .sector-collab { padding-bottom: clamp(24px, 4vw, 56px); padding-top: clamp(20px, 3vw, 40px); }
+.collab { align-items: center; border-top: 1px solid var(--line); display: grid; gap: clamp(20px, 4vw, 64px); grid-template-columns: minmax(0, 1fr) minmax(0, 460px); padding-top: clamp(24px, 3.2vw, 44px); }
+.collab__title { color: var(--accent-ink); font: 500 clamp(40px, 7vw, 104px)/1.05 "Playfair Display", serif; letter-spacing: -.03em; margin: 0; overflow: hidden; padding-bottom: .1em; }
+.collab__title-inner { display: inline-block; will-change: transform; }
+.collab__action { display: grid; gap: 20px; justify-items: end; min-width: 0; text-align: right; }
+.collab__text { color: var(--text); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.55; margin: 0; max-width: 420px; }
+.collab__button { background: var(--accent); color: var(--dark); max-width: 100%; text-align: center; white-space: normal; }
+@media (max-width: 800px) {
+  .collab { grid-template-columns: minmax(0, 1fr); }
+  .collab__action { justify-items: start; text-align: left; }
+}
+
+/* ---- Contact: modern form ---- */
+.form-intro { margin-bottom: 20px; } .form-intro h2 { font: 500 clamp(24px, 2.6vw, 36px)/1.15 "Playfair Display", serif; margin: 0 0 8px; } .form-intro p { color: var(--muted); margin: 0; max-width: 52ch; }
+.contact-form--modern { display: grid; gap: 18px; }
+.contact-form--modern .field-row { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .contact-form--modern .field-row { grid-template-columns: minmax(0, 1fr); } }
+.contact-form--modern .field { display: grid; gap: 8px; }
+.contact-form--modern .field > span { color: var(--text); font: 600 13px var(--ui-font); letter-spacing: .02em; }
+.contact-form--modern .field > span em { color: var(--muted); font-style: normal; font-weight: 400; }
+.contact-form--modern input:not([type="file"]), .contact-form--modern select, .contact-form--modern textarea {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: 400 15px var(--ui-font); padding: 14px 16px; transition: border-color .2s, box-shadow .2s, background-color .2s; width: 100%;
+}
+.contact-form--modern input:hover, .contact-form--modern select:hover, .contact-form--modern textarea:hover { border-color: rgba(var(--accent-rgb),.55); }
+.contact-form--modern input:focus, .contact-form--modern select:focus, .contact-form--modern textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.2); outline: none; }
+.contact-form--modern textarea { min-height: 150px; resize: vertical; }
+.file-drop { align-items: center; background: var(--bg); border: 1px dashed rgba(var(--accent-rgb),.6); border-radius: 12px; color: var(--muted); cursor: pointer; display: flex; font-size: 14px; gap: 10px; padding: 14px 16px; position: relative; transition: background-color .2s, border-color .2s; }
+.file-drop:hover, .file-drop:focus-within { background: rgba(var(--accent-rgb),.08); border-color: var(--accent); }
+.file-drop input { cursor: pointer; inset: 0; opacity: 0; position: absolute; width: 100%; }
+.file-drop__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-form--modern .button { border-radius: 999px; }
+.form-status--error { background: rgba(200,50,40,.1); border: 1px solid rgba(200,50,40,.4); border-radius: 12px; color: var(--text); padding: 12px 16px; }
+.form-success { align-items: flex-start; background: rgba(var(--accent-rgb),.08); border: 1px solid rgba(var(--accent-rgb),.5); border-radius: var(--r-card); color: var(--text); display: grid; gap: 8px; padding: clamp(24px, 3vw, 40px); }
+.form-success svg { color: var(--accent); }
+.contact-hero, .page-hero--dark { background: var(--deep); }
+
+/* =========================================================
+   FINAL-02
+   ========================================================= */
+/* ---- One TECHINS wordmark treatment (replaces the old cursive/serif-italic text everywhere) ---- */
+.wordmark { font-family: "Sora", "Inter Tight", system-ui, sans-serif; font-style: normal; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.wordmark--display { color: var(--accent); font-size: .66em; letter-spacing: .07em; vertical-align: .06em; }
+.wordmark--inline { font-size: .72em; letter-spacing: .1em; vertical-align: .08em; }
+.hero-brand { color: var(--accent); font-size: clamp(14px, 1.3vw, 18px); letter-spacing: .3em; margin: 0 0 clamp(12px, 2svh, 22px); }
+.mobile-menu__meta .wordmark, .footer-bottom .wordmark { letter-spacing: .12em; }
+
+/* ---- Hero orbit: exactly two rings, four sectors share them; logo + name in the centre ---- */
+.h-ring { animation: hSpin var(--dur) linear infinite; border: 1px solid rgba(var(--accent-rgb), .3); border-radius: 50%; inset: calc((100% - var(--size)) / 2); position: absolute; }
+.h-ring--rev { animation-direction: reverse; border-color: rgba(var(--accent-rgb), .45); }
+.h-ring--rev .h-marker__in { animation-direction: reverse; }
+.hero-visual-core { align-items: center; display: flex; flex-direction: column; gap: clamp(5px, .9vw, 12px); inset: 28%; justify-content: center; position: absolute; }
+.hero-visual-core img { height: auto; max-height: 58%; max-width: 62%; object-fit: contain; width: auto; }
+.hero-visual-core__name { color: var(--text); font-size: clamp(10px, 1.45vw, 18px); letter-spacing: .26em; padding-left: .26em; }
+
+/* ---- Ecosystem: more active orange flow ---- */
+.eco-pulse { animation-duration: 3.2s; }
+.eco-pulse--b { animation-delay: -1.5s; animation-duration: 2.7s; stroke-dasharray: .045 .955; stroke-width: 2; }
+.sector-node { overflow: hidden; position: relative; }
+.sector-node::after { animation: nodeSweep 4.8s ease-in-out infinite; background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat -100% 0 / 40% 100%; bottom: 0; content: ""; height: 2px; left: 0; pointer-events: none; position: absolute; right: 0; }
+.sector-node--resins::after { animation-delay: 1.2s; } .sector-node--innovins::after { animation-delay: 2.4s; } .sector-node--edutins::after { animation-delay: 3.6s; }
+@keyframes nodeSweep { 0% { background-position: -100% 0; } 30%, 100% { background-position: 200% 0; } }
+
+/* ---- Card colour variation (controlled: neutral surface, light card, orange-outlined card) ---- */
+.sector-node--systins, .sector-node--innovins, .work-card:nth-child(odd), .audience-card:nth-child(odd) { border-color: rgba(var(--accent-rgb), .5); }
+:root:not([data-theme="dark"]) .work-card:nth-child(2), :root:not([data-theme="dark"]) .audience-card:nth-child(even), :root:not([data-theme="dark"]) .sector-node--resins, :root:not([data-theme="dark"]) .sector-node--edutins { background: #fff6e8; }
+:root[data-theme="dark"] .sector-node--resins, :root[data-theme="dark"] .sector-node--edutins, :root[data-theme="dark"] .work-card:nth-child(2),
+:root[data-theme="dark"] .audience-card:nth-child(even), :root[data-theme="dark"] .sector-trio__box:nth-child(2) {
+  --text: #0C120C; --muted: #424a42; --accent: #C46A00; --blue: #C46A00; --gold: #C46A00;
+  background: #e9ebe6; border-color: #e9ebe6; color: #0C120C;
+}
+:root[data-theme="dark"] .work-card:nth-child(3), :root[data-theme="dark"] .sector-trio__box:nth-child(3) { background: rgba(var(--accent-rgb), .1); border-color: rgba(var(--accent-rgb), .55); }
+:root[data-theme="dark"] .sector-trio__box:nth-child(1) { border-top: 3px solid var(--accent); }
+
+/* ---- About: both intro cards fit the first view (height-aware sizing) ---- */
+.about-hero { padding-bottom: clamp(14px, 2svh, 24px); padding-top: calc(var(--nav-h) + clamp(10px, 2svh, 24px)); }
+.about-boxes { gap: clamp(12px, 2svh, 22px); }
+.about-box { padding: clamp(16px, 2.6svh, 30px) clamp(20px, 2.6vw, 38px); }
+.about-box h1, .about-box h2 { font-size: clamp(24px, min(3.4vw, 5.6svh), 46px); line-height: 1.1; margin: 0 0 clamp(8px, 1.4svh, 14px); }
+.about-box .large-copy { font-size: clamp(16px, min(1.55vw, 2.9svh), 22px); line-height: 1.32; margin: 0 0 clamp(6px, 1.2svh, 12px); }
+.about-box .body-copy { font-size: clamp(14px, min(1.15vw, 2.3svh), 16.5px); line-height: 1.6; max-width: none; }
+.about-box--why { grid-column: 1 / span 9; }
+.about-box--who { grid-column: 4 / span 9; }
+@media (max-width: 800px) { .about-box--why, .about-box--who { grid-column: 1 / -1; } .about-box h1, .about-box h2 { font-size: clamp(26px, 7.4vw, 36px); } .about-box .large-copy { font-size: 18px; } .about-box .body-copy { font-size: 15.5px; } }
+
+/* ---- About: Mission (orange) / Vision (complementary dark) ---- */
+.vm-card--mission { background: var(--accent); border-color: var(--accent); color: #fff; }
+.vm-card--mission h3 { color: #fff; }
+.vm-card--mission p { color: #f7f7f7; font-weight: 500; text-shadow: 0 1px 2px rgba(12, 18, 12, .25); }
+.vm-card--vision { background: var(--dark); border: 1px solid rgba(var(--accent-rgb), .55); color: #fff; }
+.vm-card--vision h3 { color: var(--accent); }
+.vm-card--vision p { color: var(--grey); }
+:root[data-theme="dark"] .vm-card--vision { background: #1b261b; }
+
+/* ---- About: Focus Areas (no numbering) ---- */
+.focus-card { background: #fff; border: 1.5px solid var(--accent); box-shadow: 0 10px 28px rgba(0, 0, 0, .12); color: #4a524a; }
+.focus-card:hover { background: #fff; border-color: var(--accent); }
+.focus-card h4 { color: #E08000; margin-top: 0; }
+.focus-card p { color: #4a524a; }
+:root[data-theme="dark"] .focus-card { background: rgba(255, 255, 255, .05); border: 1px solid rgba(var(--grey-rgb), .3); box-shadow: none; color: #fff; }
+:root[data-theme="dark"] .focus-card:hover { background: rgba(255, 255, 255, .09); border-color: var(--accent); }
+:root[data-theme="dark"] .focus-card h4 { color: #fff; }
+:root[data-theme="dark"] .focus-card p { color: var(--grey); }
+:root[data-theme="dark"] .focus-card:nth-child(even) { background: rgba(var(--accent-rgb), .1); border-color: rgba(var(--accent-rgb), .6); }
+:root[data-theme="dark"] .focus-card:nth-child(even) h4 { color: var(--accent); }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ambient__light i, .h-ring, .h-marker__in, .eco-pulse, .sector-node::after, .orbit-track, .orbit-label { animation: none !important; }
+  .eco-path { stroke-dasharray: none; }
+  html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after { transition: none !important; }
+  .orbit-label { transition: none; }
+  .sector-page .sector-trio__box, .sector-page .program-card, .sector-page .work-item { transition: border-color .2s, box-shadow .2s; }
+  .sector-page .sector-trio__box:hover, .sector-page .program-card:hover, .sector-page .work-item:hover { scale: none; translate: none; }
+}
+
+/* =========================================================
+   FINAL-04: marquee, counters, courses, sector work,
+   achievements, enquiry portal forms
+   ========================================================= */
+
+
+/* ---- Counters ---- */
+.counter-band { padding: clamp(36px, 5vw, 72px) var(--pad-x); position: relative; }
+.counter-band::before, .counter-band::after { content: ""; height: 1px; left: var(--pad-x); position: absolute; right: var(--pad-x); }
+.counter-band::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); top: 0; }
+.counter-band::after { background: linear-gradient(90deg, transparent, var(--line), transparent); bottom: 0; }
+.counter-band__grid { display: grid; gap: clamp(20px, 3vw, 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.counter strong { -webkit-text-stroke: .018em var(--accent); color: var(--accent); display: block; font: 800 clamp(64px, 9.5vw, 148px)/1 var(--ui-font); font-variant-numeric: tabular-nums; letter-spacing: -.03em; white-space: nowrap; }
+.counter span { color: var(--muted); display: block; font: 500 clamp(11px, 1.15vw, 15px) var(--ui-font); letter-spacing: .22em; margin-top: 12px; text-transform: uppercase; }
+@media (max-width: 560px) { .counter-band__grid { gap: 10px; } .counter strong { font-size: clamp(34px, 10.8vw, 56px); } .counter span { letter-spacing: .1em; } }
+
+/* ---- Courses ---- */
+.courses-hero { padding-bottom: clamp(16px, 2vw, 28px); }
+.courses-eyebrow { color: var(--accent-ink, var(--accent)); font: 700 12px var(--ui-font); letter-spacing: .24em; margin: 0 0 14px; }
+.courses-line { color: var(--text); font: 500 clamp(17px, 1.6vw, 22px)/1.4 "Playfair Display", serif; margin: 18px 0 0; }
+.courses-grid-section { padding: 0 var(--pad-x) var(--sec-y); }
+.course-grid { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.course-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); color: var(--text); display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: clamp(22px, 2.4vw, 32px); text-decoration: none; transition: border-color .3s, box-shadow .3s, translate .3s; }
+.course-card:hover, .course-card:focus-visible { border-color: var(--accent); box-shadow: 0 18px 46px rgba(var(--accent-rgb), .16); translate: 0 -4px; }
+.course-card h2 { color: var(--text); font-size: clamp(20px, 2vw, 28px); margin: 0; overflow-wrap: anywhere; }
+.course-card__official { color: var(--muted); font-size: 15px; margin: 0; }
+.course-card__tag { color: var(--text); font: 500 clamp(16px, 1.3vw, 19px)/1.4 "Playfair Display", serif; margin: 8px 0; }
+.course-card__meta { color: var(--muted); font-size: 13px; margin: 0; } .course-card__meta i { color: var(--accent); font-style: normal; margin: 0 4px; }
+.course-card__cta { align-items: center; color: var(--accent-ink, var(--accent)); display: inline-flex; font: 700 12px var(--ui-font); gap: 6px; letter-spacing: .1em; margin-top: auto; padding-top: 14px; text-transform: uppercase; }
+@media (max-width: 1000px) { .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .course-grid { grid-template-columns: minmax(0, 1fr); } }
+.back-link { color: var(--muted); display: inline-block; font-size: 14px; margin-bottom: 18px; text-decoration: none; } .back-link:hover { color: var(--accent); }
+.course-detail__name { color: var(--text); font-size: clamp(34px, 6vw, 84px); line-height: 1.02; margin: 0 0 8px; overflow-wrap: anywhere; }
+.course-detail__official { color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); margin: 0 0 14px; }
+.course-detail__tag { color: var(--accent-ink, var(--accent)); font: 500 clamp(20px, 2.4vw, 32px)/1.25 "Playfair Display", serif; margin: 0 0 18px; }
+.course-facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 24px 0 0; }
+.course-facts dt { color: var(--muted); font: 600 11px var(--ui-font); letter-spacing: .14em; text-transform: uppercase; } .course-facts dd { color: var(--text); margin: 4px 0 0; }
+.course-body { display: grid; gap: clamp(14px, 1.8vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 var(--pad-x) clamp(20px, 3vw, 36px); }
+.course-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(22px, 2.6vw, 36px); }
+.course-panel h2, .course-journey h2, .course-outcome h2 { font: 500 clamp(22px, 2.2vw, 30px) "Playfair Display", serif; margin: 0 0 14px; }
+.course-panel__lead { color: var(--muted); margin: 0 0 10px; }
+.course-panel ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.course-panel li { color: var(--muted); line-height: 1.55; padding-left: 18px; position: relative; } .course-panel li::before { background: var(--accent); border-radius: 50%; content: ""; height: 6px; left: 0; position: absolute; top: .6em; width: 6px; }
+.course-journey { padding: 0 var(--pad-x) clamp(20px, 3vw, 36px); }
+.course-journey ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.course-journey li { border: 1px solid var(--accent); border-radius: 999px; color: var(--text); font: 600 12px var(--ui-font); letter-spacing: .12em; padding: 8px 16px; text-transform: uppercase; }
+.course-journey li:not(:last-child)::after { color: var(--accent); content: " →"; }
+.course-outcome { border-top: 1px solid var(--line); margin: 0 var(--pad-x); padding: clamp(24px, 3vw, 44px) 0 var(--sec-y); }
+.course-outcome p { color: var(--text); font: 500 clamp(22px, 2.8vw, 38px)/1.25 "Playfair Display", serif; margin: 0 0 22px; max-width: 28ch; }
+.course-outcome__actions { align-items: center; display: flex; flex-wrap: wrap; gap: 14px 26px; }
+@media (max-width: 860px) { .course-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Sector work ---- */
+.work-list { display: grid; gap: clamp(12px, 1.6vw, 20px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.work-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2vw, 26px); }
+.work-item__name { font: 700 clamp(17px, 1.5vw, 21px)/1.2 var(--ui-font); letter-spacing: .04em; margin: 0; overflow-wrap: anywhere; }
+.work-item p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 14px; }
+.work-item__name { margin-bottom: 4px; }
+.work-item__status, .work-item__recognition { align-self: flex-start; margin-top: auto; border-radius: 999px; font: 600 11px var(--ui-font); letter-spacing: .06em; padding: 5px 12px; }
+.work-item__status { border: 1px solid var(--accent); color: var(--text); }
+.work-item__recognition { background: rgba(var(--accent-rgb), .16); color: var(--text); }
+.work-more { margin: 18px 0 0; } .work-more a { align-items: center; color: var(--accent-ink, var(--accent)); display: inline-flex; font: 700 12px var(--ui-font); gap: 6px; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+
+/* ---- About: achievements ---- */
+.achievements .page-h2 { margin-bottom: clamp(18px, 2.4vw, 32px); }
+.glance-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.glance { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); border-top: 3px solid var(--accent); padding: clamp(20px, 2.4vw, 34px); }
+.glance strong { color: var(--accent-ink, var(--accent)); display: block; font: 800 clamp(34px, 4.6vw, 64px)/1 var(--ui-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.glance span { color: var(--muted); display: block; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.4; margin-top: 10px; }
+.glance-note { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+.ach-split { display: grid; gap: clamp(20px, 3vw, 48px); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin-top: clamp(32px, 4vw, 56px); }
+.ach-work h3, .ach-recognition h3 { font: 500 clamp(22px, 2.2vw, 30px) "Playfair Display", serif; margin: 0 0 16px; }
+.ach-work ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ach-work li { border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); font-size: 14px; padding: 8px 14px; }
+.recog-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.recog { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-sm); display: grid; gap: 4px; padding: 16px 20px; }
+.recog strong { font: 700 clamp(16px, 1.4vw, 19px)/1.3 var(--ui-font); } .recog span { color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ach-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 460px) { .glance-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Enquiry portal form ---- */
+.portal-form { display: grid; gap: 22px; }
+.portal-form__head { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.portal-form__eyebrow { color: var(--accent-ink, var(--accent)); font: 700 11px var(--ui-font); letter-spacing: .22em; margin: 0 0 8px; text-transform: uppercase; }
+.portal-form__head h2 { font: 500 clamp(26px, 3vw, 40px)/1.12 "Playfair Display", serif; margin: 0 0 8px; }
+.portal-form__head p:last-child { color: var(--muted); margin: 0; max-width: 60ch; }
+.portal-section { border: 0; margin: 0; min-width: 0; padding: 0; }
+.portal-section legend { border-left: 3px solid var(--accent); font: 700 13px var(--ui-font); letter-spacing: .12em; margin-bottom: 14px; padding: 2px 0 2px 12px; text-transform: uppercase; }
+.portal-grid { display: grid; gap: 16px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf { min-width: 0; } .pf--wide { grid-column: 1 / -1; } .pf > label { display: grid; gap: 7px; }
+.pf__label { color: var(--text); display: block; font: 600 13px var(--ui-font); margin-bottom: 7px; } .pf > label .pf__label { margin: 0; } .pf__label b { color: var(--accent-ink, var(--accent)); } .pf__label em { color: var(--muted); font-style: normal; font-weight: 400; }
+.portal-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .portal-form select, .portal-form textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: 400 15px var(--ui-font); padding: 13px 15px; transition: border-color .2s, box-shadow .2s; width: 100%; }
+.portal-form input:focus, .portal-form select:focus, .portal-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .2); outline: none; }
+.portal-form textarea { min-height: 110px; resize: vertical; }
+.pf__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { cursor: pointer; display: inline-flex; }
+.choice input { opacity: 0; position: absolute; pointer-events: none; }
+.choice span { border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; padding: 8px 14px; transition: background-color .2s, border-color .2s, color .2s; }
+.choice:hover span { border-color: var(--accent); }
+.choice input:checked + span { background: var(--accent); border-color: var(--accent); color: #0C120C; font-weight: 600; }
+.choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .35); }
+.consent { align-items: flex-start; color: var(--text); cursor: pointer; display: flex; font-size: 14px; gap: 10px; line-height: 1.5; }
+.consent input { accent-color: var(--accent); flex: none; height: 18px; margin-top: 2px; width: 18px; }
+.portal-actions .button { border-radius: 999px; max-width: 100%; white-space: normal; }
+.portal-note { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0; }
+@media (max-width: 640px) { .portal-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .course-card, .choice span { transition: none; } .course-card:hover { translate: none; } }
+
+
+/* ================= V6 targeted additions ================= */
+
+/* Landing: two thin orbits behind the logo composition (smaller than it; smoke / timeline untouched) */
+.intro-orbits { --io: clamp(120px, 19vw, 190px); height: var(--io); left: 50%; pointer-events: none; position: absolute; top: 50%; transform: translate(-50%, -50%); width: var(--io); z-index: -1; }
+.intro-orbit { border: 1px solid rgba(var(--accent-rgb), .38); border-radius: 50%; inset: 0; opacity: 0; position: absolute; }
+.intro-orbit--b { border-color: rgba(var(--accent-rgb), .24); inset: 13%; }
+.intro-orbit::after { background: var(--accent); border-radius: 50%; content: ""; height: 4px; left: 50%; margin-left: -2px; position: absolute; top: -2.5px; width: 4px; }
+.intro-orbit--b::after { bottom: -2.5px; top: auto; }
+@media (prefers-reduced-motion: reduce) { .intro-orbit::after { display: none; } }
+
+/* Homepage orbit: each sector label is a real link with an individual hover / focus reaction */
+.h-marker { color: inherit; cursor: pointer; pointer-events: auto; text-decoration: none; z-index: 3; }
+.h-marker::after { content: ""; inset: -8px; position: absolute; }
+.h-marker__in { transition: scale .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.h-marker:hover .h-marker__in, .h-marker:focus-visible .h-marker__in {
+  background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .22), 0 0 24px rgba(var(--accent-rgb), .6); color: #0C120C; scale: 1.14;
+}
+.h-marker:hover .h-marker__in::before, .h-marker:focus-visible .h-marker__in::before { background: #0C120C; }
+.h-marker:focus-visible { border-radius: 999px; outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .h-marker__in { transition: none; } .h-marker:hover .h-marker__in, .h-marker:focus-visible .h-marker__in { scale: none; } }
+
+/* Ecosystem cards: no CSS transform transition while the GSAP entrance runs */
+.sector-node.is-entering { transition: none !important; }
+
+/* About: the intro cards travel sideways; never let that create a horizontal scrollbar */
+.about-page { overflow-x: clip; }
+
+/* ---- FINAL-07: theme-aware TECHINS mark (white book pages in dark mode), join page rhythm ---- */
+.mark-img--dark { display: none; }
+:root[data-theme="dark"] .mark-img--light { display: none; }
+:root[data-theme="dark"] .mark-img--dark { display: block; mix-blend-mode: normal; }
+.marquee__sep .mark-img--dark { display: none; }
+:root[data-theme="dark"] .marquee__sep .mark-img--dark { display: block; }
+.join-page .page-hero { min-height: 0; padding-bottom: clamp(12px, 2vw, 24px); }
+.join-page .join-section { padding-top: clamp(8px, 1.4vw, 16px); }
+.join-card h2 { margin-top: 0; }
+
+/* =========================================================
+   FINAL-08 IMAGE INTEGRATION (additive only)
+   1) Home hero robot  2) About hero photo  3) Contact robot  4) Ecosystem centre logo
+   Robot layers are decorative: they sit behind existing content, never affect flow, and merge into the
+   theme background by blending against the layer's own var(--bg)/var(--deep) fill, then fading out via mask.
+   ========================================================= */
+
+/* ---- 1. Home hero robot (right side, behind grid / copy / orbit) ---- */
+.hero-robot {
+  background-color: var(--bg); bottom: 0; isolation: isolate; pointer-events: none; position: absolute; right: 0; top: 0; width: 64%; z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.hero-robot::before {
+  background: url("/images/robot-light-landscape.png") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
+  mix-blend-mode: multiply; opacity: .62; position: absolute;
+}
+:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.png"); mix-blend-mode: lighten; opacity: .6; }
+@media (max-width: 860px) {
+  .hero-robot {
+    height: 52%; left: 0; top: auto; width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero-robot::before { background: url("/images/robot-light-portrait.png") 100% 18% / cover no-repeat; }
+  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+}
+
+/* ---- 2. About hero: photo left, the two existing boxes right ---- */
+.about-hero--photo { align-items: stretch; display: grid; gap: clamp(14px, 2vw, 28px); grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+.about-hero__photo { border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 18px 50px rgba(var(--dark-rgb), .06); margin: 0; min-height: 0; overflow: hidden; position: relative; }
+.about-hero__photo img { display: block; height: 100%; inset: 0; object-fit: cover; object-position: 50% 28%; position: absolute; width: 100%; }
+.about-hero--photo .about-box--why, .about-hero--photo .about-box--who { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .about-hero--photo { grid-template-columns: minmax(0, 1fr); }
+  .about-hero__photo { aspect-ratio: 1280 / 854; }
+}
+
+/* ---- 3. Contact "Start a conversation": landscape robot on the right, clear, fading into the text side ---- */
+.contact-hero { isolation: isolate; }
+.contact-hero__robot {
+  background-color: var(--deep); bottom: 0; isolation: isolate; pointer-events: none; position: absolute; right: 0; top: 0; width: 62%; z-index: -1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
+}
+.contact-hero__robot::before {
+  background: url("/images/robot-dark-landscape.png") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
+}
+@media (max-width: 800px) {
+  .contact-hero { padding-bottom: calc(clamp(32px, 4vw, 56px) + 44vw); }
+  .contact-hero__robot {
+    height: 62vw; left: 0; top: auto; width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%, #000 100%);
+  }
+}
+
+/* ---- 4. Ecosystem centre: the actual full-colour TECHINS logo (text placeholder removed), sized inside the core ring ---- */
+.ecosystem-core img { height: auto; margin: 0 auto; width: 66%; }
+
+
+
+/* =========================================================
+   TECHINS — FINAL DOUBLE CRISS-CROSS MARQUEE
+   Two independent orange strips.
+   Both rotate around the exact center of the viewport.
+   They cross exactly at the center.
+   No guide lines. No artificial section background.
+   ========================================================= */
+
+.marquee {
+  --marquee-strip-height: clamp(24px, 3.2vw, 48px);
+  --marquee-angle: 3.8deg;
+
+  position: relative;
+  width: 100%;
+  height: clamp(122px, 11.4vw, 193px);
+
+  overflow: hidden;
+  overflow-x: clip;
+
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  isolation: isolate;
+}
+
+.marquee__stage {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  overflow-x: clip;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   STRIP BASE
+   ========================================================= */
+
+.marquee__strip {
+  position: absolute;
+
+  /*
+    EXACT CENTER POINT.
+
+    Every strip has:
+      left: 50%
+      top: 50%
+      translate(-50%, -50%)
+
+    Therefore both strips rotate around exactly
+    the same center point.
+  */
+  left: 50%;
+  top: 50%;
+
+  width: 180vw;
+  height: var(--marquee-strip-height);
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--accent);
+
+  border: 0;
+  outline: 0;
+
+  overflow: hidden;
+
+  transform-origin: 50% 50%;
+
+  box-sizing: border-box;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   FIRST STRIP
+   LEFT HIGH → CENTER → RIGHT LOW
+   ========================================================= */
+
+.marquee__strip--forward {
+  transform:
+    translate3d(-50%, -50%, 0)
+    rotate(var(--marquee-angle));
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   SECOND STRIP
+   LEFT LOW → CENTER → RIGHT HIGH
+   ========================================================= */
+
+.marquee__strip--reverse {
+  transform:
+    translate3d(-50%, -50%, 0)
+    rotate(calc(var(--marquee-angle) * -1));
+
+  z-index: 3;
+}
+
+
+/* =========================================================
+   MOVING TRACK
+   ========================================================= */
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  will-change: transform;
+}
+
+
+/*
+   Forward strip:
+   moves LEFT → RIGHT
+*/
+
+.marquee__track--forward {
+  animation:
+    techins-marquee-forward
+    32s
+    linear
+    infinite;
+}
+
+
+/*
+   Reverse strip:
+   moves RIGHT → LEFT
+*/
+
+.marquee__track--reverse {
+  animation:
+    techins-marquee-reverse
+    32s
+    linear
+    infinite;
+}
+
+
+/* =========================================================
+   SEAMLESS LOOP HALVES
+   ========================================================= */
+
+.marquee__half {
+  display: flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  width: max-content;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================================================
+   INDIVIDUAL MARQUEE ITEM
+   ========================================================= */
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  height: 100%;
+
+  margin: 0;
+  padding: 0 clamp(24px, 2.2vw, 38px);
+
+  box-sizing: border-box;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   MARQUEE TEXT
+   ========================================================= */
+
+.marquee__text {
+  display: inline-block;
+
+  color: #111111;
+
+  font-family: inherit;
+
+  font-size: clamp(18px, 1.65vw, 30px);
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: 0.035em;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   TECHINS BOOK / PEN MARK
+   ========================================================= */
+
+.marquee__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: clamp(30px, 2.7vw, 42px);
+  height: clamp(30px, 2.7vw, 42px);
+
+  margin-left: clamp(18px, 1.8vw, 28px);
+
+  overflow: visible;
+}
+
+.marquee__sep svg,
+.marquee__sep img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* TechinsMark inside the marquee: always show the dark variant
+   (dark logo on orange background). Scoped to .marquee__sep only —
+   does not affect the navbar or homepage logos. */
+.marquee__sep .mark-img--light { display: none !important; }
+.marquee__sep .mark-img--dark  { display: block !important; mix-blend-mode: normal; }
+
+.marquee__logo {
+  display: block;
+
+  width: clamp(28px, 2.4vw, 38px);
+  height: clamp(28px, 2.4vw, 38px);
+
+  object-fit: contain;
+
+  flex: 0 0 auto;
+
+  border: 0;
+  margin: 0;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes techins-marquee-forward {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes techins-marquee-reverse {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .marquee {
+    --marquee-strip-height: 32px;
+    --marquee-angle: 4deg;
+
+    height: 136px;
+  }
+
+  .marquee__strip {
+    width: 210vw;
+  }
+
+  .marquee__item {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .marquee__text {
+    font-size: clamp(17px, 3vw, 25px);
+  }
+
+  .marquee__sep {
+    width: 34px;
+    height: 34px;
+    margin-left: 20px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .marquee {
+    --marquee-strip-height: 30px;
+    --marquee-angle: 5deg;
+
+    height: 122px;
+  }
+
+  .marquee__strip {
+    width: 250vw;
+  }
+
+  .marquee__item {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .marquee__text {
+    font-size: 16px;
+    letter-spacing: 0.025em;
+  }
+
+  .marquee__sep {
+    width: 28px;
+    height: 28px;
+    margin-left: 15px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track--forward,
+  .marquee__track--reverse {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   TARGETED UI FIXES — About page + navigation
+   (appended last so these rules always win the cascade)
+   ========================================================= */
+
+/* ---- FIX 1+2: TECHINS at a Glance cards — orange metric + premium hover ---- */
+
+/* Glance card: add smooth transitions for hover */
+.glance {
+  transition: transform .28s cubic-bezier(.2,.75,.2,1),
+              box-shadow .28s cubic-bezier(.2,.75,.2,1),
+              border-color .28s ease,
+              background .28s ease;
+  will-change: transform;
+}
+
+/* Subtle premium hover: gentle lift + stronger orange border */
+.glance:hover {
+  transform: translateY(-5px);
+  background: var(--bg-soft);
+  border-color: rgba(250,154,2,.45);
+  border-top-color: #FA9A02;
+  box-shadow: 0 16px 40px rgba(var(--dark-rgb), .09),
+              0 0 0 1px rgba(250,154,2,.18);
+}
+
+/* Leading metric value: bright TECHINS orange */
+.glance strong {
+  color: #FA9A02 !important;
+}
+
+/* Reduced motion: no lift, only color/border shift */
+@media (prefers-reduced-motion: reduce) {
+  .glance { transition: border-color .2s ease, background .2s ease; }
+  .glance:hover { transform: none !important; box-shadow: none !important; }
+}
+
+
+/* ---- FIX 3: Documented Work cards — white with orange accent ---- */
+
+.ach-work ul { gap: 10px; }
+
+.ach-work li {
+  background: #ffffff !important;
+  border: 1px solid rgba(250,154,2,.32) !important;
+  border-left: 3px solid #FA9A02 !important;
+  color: var(--text) !important;
+  font-weight: 500;
+  padding: 10px 16px !important;
+  box-shadow: 0 2px 8px rgba(var(--dark-rgb), .05);
+}
+
+/* Dark theme: surface colour instead of pure white */
+:root[data-theme="dark"] .ach-work li {
+  background: var(--surface) !important;
+  border-color: rgba(250,154,2,.28) !important;
+  border-left-color: #FA9A02 !important;
+}
+
+
+/* ---- FIX 4: Selected Recognitions heading — orange + clear top gap ---- */
+
+.ach-recognition h3 {
+  color: #FA9A02 !important;
+  /* Separate the heading from the cards below it; no overlap above */
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  padding-top: 4px;
+  position: relative; top: -10px;
+}
+
+
+/* =========================================================
+   FINAL-12 — homepage hero image, ecosystem sector emblems
+   ========================================================= */
+
+/* ---- Hero: client image (IMG_0625) as a subdued supporting visual ---- */
+/* Only the left/side edge is feathered into the page; the bottom edge stays clean and unblurred. */
+.hero-robot {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%);
+  -webkit-mask-composite: source-over; mask-composite: add;
+}
+.hero-robot::before,
+:root[data-theme="dark"] .hero-robot::before {
+  background: url("/images/hero-client.jpg") 62% 50% / cover no-repeat;
+  filter: none; inset: 0; mix-blend-mode: normal;
+}
+/* Light: lifted into the light palette (lower contrast, slightly desaturated) */
+.hero-robot::before { opacity: .48; filter: saturate(.92) contrast(1.05) brightness(1.02); }
+/* Dark: naturally visible but subdued */
+:root[data-theme="dark"] .hero-robot::before { opacity: .55; filter: saturate(.9) brightness(.9); }
+/* Soft tonal pool behind the central TECHINS system so the brand stays dominant */
+.hero-robot::after {
+  background: radial-gradient(circle at 56% 50%, rgba(var(--bg-rgb), .55) 0%, rgba(var(--bg-rgb), .28) 34%, transparent 62%);
+  content: ""; inset: 0; position: absolute;
+}
+@media (max-width: 860px) {
+  .hero-robot {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero-robot::before,
+  :root[data-theme="dark"] .hero-robot::before { background: url("/images/hero-client.jpg") 72% 50% / cover no-repeat; }
+}
+
+/* ---- Ecosystem: sector emblems replace the travelling dots ---- */
+.eco-mark {
+  filter: drop-shadow(0 6px 14px rgba(var(--dark-rgb), .28)); left: 0; opacity: 0; pointer-events: none; position: absolute;
+  top: 0; user-select: none; will-change: transform, opacity; z-index: 5;
+}
+.sector-node__logo {
+  display: block; height: auto; margin: 0 0 12px; object-fit: contain; pointer-events: none; user-select: none; width: clamp(40px, 3.6vw, 52px);
+}
+@media (max-width: 560px) { .sector-node__logo { margin-bottom: 8px; width: 36px; } }
+
+/* ---- Intro: final logo-expansion rays (additive; earlier intro stages untouched) ---- */
+.intro-rays, .intro-flash { left: 50%; pointer-events: none; position: absolute; top: 50%; }
+.intro-rays { height: 0; width: 0; z-index: 1; }
+.intro-ray { display: block; height: 0; left: 0; position: absolute; top: 0; transform-origin: 0 0; width: 0; }
+.intro-ray b { display: block; left: 0; opacity: 0; position: absolute; top: -1px; transform-origin: 0 50%; width: 38vmax; will-change: transform, opacity; border-radius: 2px; }
+.intro-flash { background: radial-gradient(circle, rgba(250,154,2,.55), rgba(0,115,220,.22) 45%, transparent 70%); height: 70vmin; margin: -35vmin 0 0 -35vmin; opacity: 0; width: 70vmin; z-index: 1; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .intro-rays, .intro-flash { display: none; } }
+
+/* ---- "IDEA" display treatment: upright Playfair Display (already loaded) instead of the italic; colour/size unchanged ---- */
+.idea-display, .hero-title em.idea-display { font-family: "Playfair Display", Georgia, serif; font-style: normal; font-weight: 600; letter-spacing: -.02em; }
+
+/* ---- Homepage sector cards: slightly larger emblem, heading + supporting text lifted a touch (card size/layout unchanged) ---- */
+.sector-node__logo { margin: 0 0 2px; width: clamp(46px, 4.2vw, 60px); }
+.sector-node strong { margin-top: -6px; }
+@media (max-width: 560px) { .sector-node__logo { margin-bottom: 2px; width: 42px; } .sector-node strong { margin-top: -4px; } }
+
+/* ---- Homepage right-side orbit: slightly larger so the revolving labels have room (placement, speed, direction unchanged) ---- */
+.hero-visual-field { width: min(100%, 560px, 66svh); }
+@media (max-width: 860px) { .hero-visual-field { width: min(78vw, 36svh, 380px); } }
+
+/* ---- Contact: remove the forced 670px hero height so the form sits directly under the heading (same fix as .join-page .page-hero) ---- */
+.contact-hero { min-height: 0; }
+
+/* ---- FINAL-19 · Light theme only: clearer homepage hero photo ----
+   The photo has no Gaussian blur any more (the old blur(3px) rules are overridden by `filter` further up); the soft look
+   came from a low layer opacity plus a pale tonal pool laid over the photo. Light theme: opacity .48 → .62, a touch more
+   contrast, and the pool over the photo is halved. Same image, position, crop, size and edge feather. Dark theme untouched. */
+:root:not([data-theme="dark"]) .hero-robot::before { opacity: .62; filter: saturate(.96) contrast(1.08) brightness(1.01); }
+:root:not([data-theme="dark"]) .hero-robot::after {
+  background: radial-gradient(circle at 56% 50%, rgba(var(--bg-rgb), .26) 0%, rgba(var(--bg-rgb), .12) 34%, transparent 62%);
+}
+
+
+/* =========================================================
+   TECHINS FINAL-20 — focused homepage refinements
+   Mobile layout changes are scoped to phones; desktop statistics
+   and orbit hover-pause behavior are the only global adjustments.
+   ========================================================= */
+
+/* Statistics: make the values more prominent on desktop and mobile. */
+.counter-band .counter strong {
+  font-size: clamp(72px, 9.5vw, 128px) !important;
+}
+@media (max-width: 560px) {
+  .counter-band .counter strong {
+    font-size: clamp(42px, 12vw, 64px) !important;
+  }
+  .counter-band__grid {
+    align-items: start;
+    column-gap: clamp(8px, 2.8vw, 16px);
+    row-gap: 18px;
+  }
+  .counter-band .counter span {
+    font-size: clamp(9px, 2.6vw, 12px) !important;
+    letter-spacing: .06em !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Pause both the ring and counter-rotation while a sector label is hovered/focused. */
+.hero-visual-field:has(.h-marker:hover) .h-ring,
+.hero-visual-field:has(.h-marker:focus-visible) .h-ring,
+.hero-visual-field:has(.h-marker:hover) .h-marker__in,
+.hero-visual-field:has(.h-marker:focus-visible) .h-marker__in {
+  animation-play-state: paused;
+}
+
+/* The central emblem and orbit paths stay crisp at all responsive sizes. */
+.hero-visual-field .h-ring {
+  will-change: transform;
+}
+.hero-visual-field .h-marker__in {
+  backface-visibility: hidden;
+}
+
+/* Mobile-only homepage layout fixes. */
+.ecosystem-mobile-cta { display: none; }
+@media (max-width: 620px) {
+  /* Slightly larger orbit, centered as a single system, lifted without touching the buttons. */
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    row-gap: clamp(14px, 3.2svh, 24px);
+    padding-bottom: clamp(24px, 5svh, 40px);
+  }
+  .hero-copy { width: 100%; }
+  .hero-visual-field {
+    align-self: center;
+    aspect-ratio: 1;
+    justify-self: center;
+    margin: clamp(-8px, -1.2svh, -3px) auto 0;
+    position: relative;
+    width: min(88vw, 43svh, 410px) !important;
+    max-width: 100%;
+  }
+  .hero-visual-field > .h-ring:not(.h-ring--rev) { --size: 100% !important; }
+  .hero-visual-field > .h-ring--rev { --size: 66% !important; }
+  .hero-visual-core { inset: 29%; }
+  .hero-visual-core img {
+    filter: none;
+    max-height: 62%;
+    max-width: 70%;
+    image-rendering: auto;
+  }
+  .hero-visual-core__name {
+    font-size: clamp(10px, 2.8vw, 13px);
+    letter-spacing: .2em;
+  }
+  .h-marker__in {
+    font-size: clamp(8px, 2.2vw, 10px);
+    gap: 4px;
+    letter-spacing: .04em;
+    padding: 5px 8px 5px 6px;
+  }
+  .h-marker__in::before { height: 5px; width: 5px; }
+
+  /* Keep the four-sector animation sequence, but stack its final cards cleanly. */
+  .ecosystem-section--white .section-heading {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 26px;
+  }
+  .ecosystem-section--white .heading-note { padding-top: 0; }
+  .ecosystem-map {
+    display: flex !important;
+    flex-direction: column;
+    gap: clamp(16px, 4.5vw, 24px);
+    height: auto !important;
+    margin-inline: auto;
+    max-width: 100%;
+    width: 100%;
+  }
+  .ecosystem-map .eco-lines { display: none !important; }
+  .ecosystem-map .ecosystem-core {
+    align-self: center;
+    aspect-ratio: 1;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    flex: 0 0 auto;
+    height: auto;
+    margin: 0 auto 6px;
+    order: -1;
+    padding: 0;
+    position: relative;
+    width: min(44vw, 150px);
+    z-index: 4;
+  }
+  .ecosystem-map .ecosystem-core::after { display: none !important; }
+  .ecosystem-map .ecosystem-core img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
+  .ecosystem-map .sector-node {
+    flex: 0 0 auto;
+    min-height: 0;
+    order: 1;
+    padding: clamp(20px, 5vw, 26px);
+    width: 100%;
+  }
+  .ecosystem-map .sector-node--systins { order: 2; }
+  .ecosystem-map .sector-node--resins { order: 3; }
+  .ecosystem-map .sector-node--edutins { order: 4; }
+  .ecosystem-map .sector-node--innovins { order: 5; }
+  .ecosystem-map .sector-node__logo { margin-bottom: 6px; width: 46px; }
+  .ecosystem-map .sector-node strong { font-size: clamp(20px, 5.5vw, 25px); margin-top: 0; }
+  .ecosystem-map .sector-node__title { font-size: clamp(17px, 4.5vw, 20px); line-height: 1.3; }
+  .ecosystem-map .sector-node__copy { font-size: 15px; line-height: 1.6; }
+  .ecosystem-map .sector-node__cta { padding-top: 8px; }
+  .ecosystem-mobile-cta {
+    display: flex;
+    justify-content: center;
+    margin: 24px auto 0;
+    width: 100%;
+  }
+  .ecosystem-mobile-cta .button { max-width: 100%; }
+
+  /* Keep heading and description together, then leave a clear gap before program cards. */
+  .work-section .section-heading,
+  .how-section .section-heading {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-section .section-heading {
+    margin-bottom: clamp(30px, 7vw, 42px);
+  }
+  .work-section .heading-note,
+  .how-section .heading-note { padding-top: 0; }
+  .work-section .work-grid { margin-top: 0; }
+  .how-section .section-heading { margin-bottom: clamp(20px, 5vw, 30px); }
+}
+
+@media (max-width: 380px) {
+  .hero-visual-field { width: min(86vw, 40svh, 360px) !important; }
+  .h-marker__in { font-size: 8px; padding: 4px 6px; }
+  .counter-band__grid { column-gap: 6px; }
+}

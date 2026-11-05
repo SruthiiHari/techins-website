@@ -1,0 +1,132 @@
+/* =========================================================
+   SECTOR PAGES — hero layout + page-scoped sector identity.
+   Loaded last. Everything here is scoped under .sector-env[data-sector="…"],
+   so no sector colour can reach the homepage, About, Courses, Contact, Join, navbar, footer or another sector.
+   Accent colours are sampled from the TINS part of each client-supplied logo:
+     EDUTINS #0073DC · RESINS #0198B1 · INNOVINS #FEB202 · SYSTINS #0078E3
+   ========================================================= */
+
+/* ---- Per-sector tokens (light theme: text-safe ink; fills/rings/borders use the exact logo colour) ---- */
+.sector-env[data-sector="edutins"]  { --accent: #0073DC; --accent-rgb: 0,115,220; --accent-ink: #005FB8; --on-accent: #fff; }
+.sector-env[data-sector="resins"]   { --accent: #0198B1; --accent-rgb: 1,152,177; --accent-ink: #007C91; --on-accent: #fff; }
+.sector-env[data-sector="innovins"] { --accent: #FEB202; --accent-rgb: 254,178,2; --accent-ink: #9A6700; --on-accent: #0C120C; }
+.sector-env[data-sector="systins"]  { --accent: #0078E3; --accent-rgb: 0,120,227; --accent-ink: #0062BA; --on-accent: #fff; }
+/* On the dark theme the exact logo colour is legible as text. EDUTINS / SYSTINS blue is lifted very slightly for contrast. */
+:root[data-theme="dark"] .sector-env[data-sector="edutins"]  { --accent-ink: #3D9BFF; }
+:root[data-theme="dark"] .sector-env[data-sector="resins"]   { --accent-ink: #1DB8D1; }
+:root[data-theme="dark"] .sector-env[data-sector="innovins"] { --accent-ink: #FEB202; }
+:root[data-theme="dark"] .sector-env[data-sector="systins"]  { --accent-ink: #3D9BFF; }
+/* Legacy aliases defined at :root resolve there, so they are re-pointed inside the sector scope */
+.sector-env[data-sector] { --blue: var(--accent); --blue-bright: var(--accent); --gold: var(--accent); --gold-light: var(--accent); }
+/* The dark theme's light "card 2" re-declares its own orange; give it the sector colour instead */
+:root[data-theme="dark"] .sector-env[data-sector] .sector-trio__box:nth-child(2) { --accent: var(--accent-ink); --blue: var(--accent-ink); --gold: var(--accent-ink); }
+:root[data-theme="dark"] .sector-env[data-sector="innovins"] .sector-trio__box:nth-child(2) { --accent: #C98F00; --blue: #C98F00; --gold: #C98F00; }
+
+.sector-env[data-sector] .sector-wordmark { color: var(--accent-ink); }
+.sector-env[data-sector] .sector-subtitle { color: var(--accent-ink); }
+.sector-env[data-sector] .button--blue, .sector-env[data-sector] .collab__button { background: var(--accent); color: var(--on-accent); }
+.sector-env[data-sector] .button--blue:hover, .sector-env[data-sector] .collab__button:hover { background: var(--text); color: var(--bg); }
+.sector-env[data-sector] .text-link, .sector-env[data-sector] .work-more a { color: var(--accent-ink); }
+
+/* ---- Hero: LEFT = heading, subtitle, framed media · RIGHT = orbit ---- */
+.sector-env .sector-hero { align-items: center; gap: clamp(24px, 4vw, 64px); grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.sector-env .sector-hero__copy { align-self: start; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.sector-env .sector-hero__visual { padding: clamp(4px, 1.5vw, 20px); }
+@media (min-width: 1000px) {
+  .sector-env .sector-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(520px, 64svh, 700px); }
+  .sector-env .sector-hero__copy { align-self: center; }
+}
+
+/* All four sector pages share the EDUTINS column width (the widest heading/subtitle), so the media frame,
+   heading and subtitle have identical size and position on every sector page. The hidden sizers carry the
+   EDUTINS texts with the same fonts; they have no height and are not read by assistive tech. */
+.sector-env .sector-hero__copy::before { content: "Education and Human Development" / ""; font: 500 clamp(18px, 2vw, 28px)/1.2 "Playfair Display", serif; height: 0; overflow: hidden; pointer-events: none; visibility: hidden; white-space: nowrap; }
+.sector-env .sector-hero__copy::after { content: "EDUTINS" / ""; font: 700 clamp(30px, 4.6vw, 64px)/1 var(--ui-font); height: 0; letter-spacing: .12em; overflow: hidden; pointer-events: none; visibility: hidden; white-space: nowrap; }
+
+/* ---- Framed media (in flow: always below the subtitle, never over the heading or the orbit) ---- */
+.sector-frame { aspect-ratio: 4 / 3; background: var(--bg-soft); border: 1.5px solid rgba(var(--accent-rgb), .55); border-radius: var(--r-card); box-shadow: 0 18px 44px rgba(var(--dark-rgb), .14), 0 0 0 5px rgba(var(--accent-rgb), .08); margin: clamp(22px, 2.6vw, 38px) 0 0; max-width: 620px; overflow: hidden; position: relative; width: 100%; }
+.sector-frame__inner { border-radius: inherit; inset: 0; overflow: hidden; position: absolute; }
+.sector-frame__el { display: block; height: 100%; inset: 0; object-fit: cover; pointer-events: none; position: absolute; width: 100%; }
+@media (max-width: 999px) {
+  .sector-frame { max-width: min(100%, 560px); }
+}
+
+/* ---- Orbit centre: client logo EMBLEM only, inside the existing core circle ---- */
+.sector-env .sector-orbit__core { align-items: center; background: #fff; border: 2px solid var(--accent); box-shadow: 0 0 0 8px rgba(var(--accent-rgb), .18), 0 18px 50px rgba(var(--accent-rgb), .35); display: flex; inset: 34%; justify-content: center; overflow: hidden; padding: 0; }
+.sector-env .sector-orbit__mark { display: block; height: auto; max-height: 76%; max-width: 78%; object-fit: contain; pointer-events: none; }
+.sector-env .sector-orbit__ring--outer { border-color: rgba(var(--accent-rgb), .6); }
+.sector-env .sector-orbit__ring--inner { border-color: rgba(var(--accent-rgb), .95); }
+.sector-env .orbit-label { border-color: var(--accent); color: var(--accent-ink); }
+:root[data-theme="dark"] .sector-env .orbit-label { color: var(--text); }
+
+/* =========================================================
+   FINAL-19 — sector-page hero only (every rule is scoped under .sector-env; the homepage hero orbit,
+   .h-ring / .h-marker, is a different component and is not touched).
+   ========================================================= */
+
+/* 1 · Text block sits higher. The copy column used to be vertically CENTRED inside the hero's min-height, so its
+   position depended on viewport height and on the media height. It is now top-aligned with an explicit offset
+   below the navigation bar: heading + subtitle + media keep their internal spacing and move together. */
+@media (min-width: 1000px) {
+  .sector-env .sector-hero__copy { align-self: start; padding-top: clamp(20px, calc(7.5vw - 52px), 60px); }
+}
+
+/* 2 · Media frame is 12% larger in width AND height (4:3 aspect ratio, radius, border and cover-crop unchanged).
+   Width is relative to the copy column, whose width is fixed by the shared heading sizers above, so all four
+   sector pages stay identical. The frame is inside the hero grid row, so it can never reach the next section. */
+.sector-env .sector-frame { max-width: none; width: 112%; }
+@media (max-width: 999px) {
+  .sector-env .sector-frame { max-width: none; width: 112%; }
+}
+
+/* 3 · Orbit: both rings are larger (outer ring diameter 76% → 92% of the box = +21%, inner 48% → 55% = +15%) and the
+   radii (--r) follow the rings, which opens the radial gap between the rings from 13 to 18.4 units of the box width.
+   Label max-widths are tightened (with slightly narrower side padding so long words still fit) so labels on the two
+   counter-rotating rings no longer collide as they pass. Label font, colours, rotation direction and speed are unchanged. */
+.sector-env .sector-orbit__ring--outer { inset: 4%; }
+.sector-env .sector-orbit__ring--inner { inset: 22.4%; }
+.sector-env .orbit-track--outer { --r: 46cqw; --w: 16cqw; }
+.sector-env .orbit-track--inner { --r: 27.6cqw; --w: 19cqw; }
+.sector-env .orbit-label { padding-inline: .55em; }
+/* Phones: the label font is held at its 9px minimum, so the same words take more of the box; give them a little more room. */
+@media (max-width: 560px) {
+  .sector-env .orbit-track--outer { --w: 19cqw; }
+  .sector-env .orbit-track--inner { --w: 22cqw; }
+  .sector-env .orbit-label { padding-inline: .4em; }
+}
+
+/* =========================================================
+   Sector media slideshow (all four sector pages: EDUTINS → RESINS → SYSTINS → INNOVINS, endless loop)
+   One slot = 0.6 s fade-in + 3.5 s hold + 0.6 s blur/fade-out + 1.0 s plain screen = 5.7 s; four slots = 22.8 s.
+   Keyframe percentages are of the 22.8 s cycle: 0.6 s = 2.63%, 4.1 s = 17.98%, 4.7 s = 20.61%.
+   The plain screen is the frame's own solid background (white in light theme, black in dark theme): every photo
+   is at opacity 0 during that second, so it contains no image, text, icon or spinner.
+   ========================================================= */
+.sector-frame__inner { background: #fff; }
+:root[data-theme="dark"] .sector-frame__inner { background: #000; }
+.sector-frame__el { opacity: 0; will-change: opacity, filter; }
+
+/* While the four photos are still decoding, show the first one statically (no flicker, no empty frame). */
+.sector-frame[data-slideshow="loading"] .sector-frame__el[data-first="true"] { opacity: 1; }
+
+.sector-frame[data-slideshow="running"] .sector-frame__el {
+  animation: sectorSlide 22.8s linear infinite both;
+  /* −0.6 s: the very first photo begins already fully faded in (it was on screen while loading), so nothing jumps */
+  animation-delay: calc(var(--i) * 5.7s - 0.6s);
+}
+@keyframes sectorSlide {
+  0%      { opacity: 0; filter: blur(14px); }
+  2.63%   { opacity: 1; filter: blur(0); }
+  17.98%  { opacity: 1; filter: blur(0); }
+  20.61%  { opacity: 0; filter: blur(14px); }
+  100%    { opacity: 0; filter: blur(14px); }
+}
+
+/* Reduced motion: no cycling, no blur; this page's own photo is shown as a stable image. */
+@media (prefers-reduced-motion: reduce) {
+  .sector-frame .sector-frame__el,
+  .sector-frame[data-slideshow="running"] .sector-frame__el,
+  .sector-frame[data-slideshow="loading"] .sector-frame__el[data-first="true"] { animation: none; filter: none; opacity: 0; }
+  .sector-frame .sector-frame__el[data-own="true"],
+  .sector-frame[data-slideshow="loading"] .sector-frame__el[data-own="true"] { opacity: 1; }
+}

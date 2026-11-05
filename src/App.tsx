@@ -1,0 +1,38 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Layout from '@/components/Layout';
+import HomePage from '@/pages/HomePage';
+import AboutPage from '@/pages/AboutPage';
+import SectorPage from '@/pages/SectorPage';
+import { CoursesPage, CourseDetailPage } from '@/pages/CoursesPage';
+import JoinPage from '@/pages/JoinPage';
+import ContactPage from '@/pages/ContactPage';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/systins" element={<SectorPage sectorId="systins" />} />
+          <Route path="/resins" element={<SectorPage sectorId="resins" />} />
+          <Route path="/innovins" element={<SectorPage sectorId="innovins" />} />
+          <Route path="/edutins" element={<SectorPage sectorId="edutins" />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/courses/:slug" element={<CourseDetailPage />} />
+          <Route path="/insights" element={<Navigate to="/courses" replace />} />
+          <Route path="/join" element={<JoinPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          {/* Retired routes → their new home under the locked navigation */}
+          <Route path="/research" element={<Navigate to="/resins" replace />} />
+          <Route path="/technology" element={<Navigate to="/systins" replace />} />
+          <Route path="/innovation" element={<Navigate to="/innovins" replace />} />
+          <Route path="/programs" element={<Navigate to="/edutins" replace />} />
+          <Route path="/what-we-do" element={<Navigate to="/#sectors" replace />} />
+          <Route path="/partnerships" element={<Navigate to="/join" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
