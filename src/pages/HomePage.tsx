@@ -1,4 +1,5 @@
 import TechinsMark from '@/components/TechinsMark';
+import IdeaCycle from '@/components/IdeaCycle';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import EcosystemMap from '@/components/EcosystemMap';
@@ -47,7 +48,7 @@ export default function HomePage() {
           <h1 className="hero-title">
             <span className="hero-title-line"><span className="hero-title-line__inner">Where Learning</span></span>
             <span className="hero-title-line"><span className="hero-title-line__inner">Becomes</span></span>
-            <span className="hero-title-line"><span className="hero-title-line__inner"><em className="idea-display">IDEA.</em></span></span>
+            <span className="hero-title-line"><span className="hero-title-line__inner"><IdeaCycle /></span></span>
           </h1>
           <p className="hero-intro">We connect education, research, technology and innovation to help people learn, investigate, build and contribute.</p>
           <div className="hero-actions">
