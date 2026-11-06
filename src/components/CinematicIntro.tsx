@@ -50,8 +50,8 @@ const BRAND_COLORS = [
 
 const STORM_PLATE_A = '/intro/storm-plate.jpg';
 const STORM_PLATE_B = '/intro/storm-plate-b.jpg';
-const SMOKE_PLATE = '/intro/smoke-plate.jpg';
 const LOGO_SRC = '/techins-logo-without-transparent.png';
+const WORDMARK = 'TECHINS';
 
 export default function CinematicIntro({ onDone }: CinematicIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -74,8 +74,7 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
     if (isReduced) {
       const ctx = gsap.context(() => {
         const tl = gsap.timeline({ onComplete: handleFinish });
-        tl.set('.cinematic-intro__wordmark', { clipPath: 'inset(0 0% 0 0)' })
-          .fromTo('.cinematic-intro__logo-wrap', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out' })
+        tl.fromTo('.cinematic-intro__logo-wrap', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power1.out' })
           .fromTo('.cinematic-intro__wordmark-wrap', { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'power1.out' }, '-=0.2')
           .to(rootRef.current, { opacity: 0, duration: 0.4, ease: 'power1.inOut' }, '+=0.35');
       }, rootRef);
@@ -424,9 +423,8 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
         .set('.cinematic-intro__ambient-glow', { opacity: 0, scale: 0.82 })
         .set('.cinematic-intro__content', { opacity: 1, scale: 1 })
         .set('.cinematic-intro__logo-wrap', { opacity: 0, scale: 0.96 })
-        .set('.cinematic-intro__wordmark', { clipPath: 'inset(0 100% 0 0)', opacity: 1 })
-        .set('.cinematic-intro__smoke', { opacity: 0 })
-        .set('.cinematic-intro__smoke-img', { xPercent: -18 })
+        .set('.cinematic-intro__wordmark', { letterSpacing: '0.42em', opacity: 1 })
+        .set('.cinematic-intro__letter', { opacity: 0, y: 22, filter: 'blur(10px)' })
         .set('.cinematic-intro__bulb-glow', { opacity: 0, scale: 0.6 })
         .set('.cinematic-intro__bulb-halo', { opacity: 0, scale: 0.6 })
         .set('.cinematic-intro__beam', { scaleX: 0, scaleY: 0, opacity: 0 })
@@ -438,10 +436,23 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
         .to('.cinematic-intro__storm--a', { scale: 1.08, duration: 5.2, ease: 'none' }, 0.22)
         .to('.cinematic-intro__storm--b', { scale: 1.06, duration: 5.2, ease: 'none' }, 0.22)
 
-        .to('.cinematic-intro__smoke', { opacity: 0.95, duration: 0.28, ease: 'power1.out' }, 2.28)
-        .to('.cinematic-intro__smoke-img', { xPercent: 18, duration: 1.4, ease: 'power1.inOut' }, 2.3)
-        .to('.cinematic-intro__wordmark', { clipPath: 'inset(0 0% 0 0)', duration: 1.18, ease: 'power1.inOut' }, 2.38)
-        .to('.cinematic-intro__smoke', { opacity: 0, duration: 0.55, ease: 'power2.out' }, 3.55)
+        .to(
+          '.cinematic-intro__letter',
+          {
+            opacity: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.55,
+            stagger: 0.08,
+            ease: 'power3.out',
+          },
+          2.28
+        )
+        .to(
+          '.cinematic-intro__wordmark',
+          { letterSpacing: '0.16em', duration: 0.9, ease: 'power2.out' },
+          2.28
+        )
 
         .to(['.cinematic-intro__bulb-glow', '.cinematic-intro__bulb-halo'], { opacity: 0.92, scale: 1.18, duration: 0.38, ease: 'power2.out' }, 3.85)
         .to(['.cinematic-intro__bulb-glow', '.cinematic-intro__bulb-halo'], { opacity: 0, scale: 0.82, duration: 0.48, ease: 'power2.in' }, 4.32)
@@ -504,10 +515,6 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
       <div className="cinematic-intro__ambient-glow" aria-hidden="true" />
       <canvas className="cinematic-intro__canvas" ref={canvasRef} aria-hidden="true" />
 
-      <div className="cinematic-intro__smoke" aria-hidden="true">
-        <img className="cinematic-intro__smoke-img" src={SMOKE_PLATE} alt="" width="1920" height="1080" decoding="async" />
-      </div>
-
       <div className="cinematic-intro__content">
         <div className="cinematic-intro__logo-wrap" aria-label="TECHINS logo">
           <div className="cinematic-intro__bulb-glow" aria-hidden="true" />
@@ -523,7 +530,11 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
         </div>
         <div className="cinematic-intro__wordmark-wrap">
           <span className="cinematic-intro__wordmark" aria-label="TECHINS">
-            TECHINS
+            {WORDMARK.split('').map((letter, index) => (
+              <span className="cinematic-intro__letter" key={`${letter}-${index}`}>
+                {letter}
+              </span>
+            ))}
           </span>
         </div>
       </div>

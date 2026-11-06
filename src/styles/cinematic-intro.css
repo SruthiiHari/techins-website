@@ -103,34 +103,6 @@ body.techins-intro-active {
   z-index: 4;
 }
 
-.cinematic-intro__smoke {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  width: 170vw;
-  height: min(32vh, 240px);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 5;
-  overflow: hidden;
-  will-change: opacity;
-}
-
-.cinematic-intro__smoke-img {
-  width: 140%;
-  height: 140%;
-  margin-top: -8%;
-  margin-left: -20%;
-  object-fit: cover;
-  object-position: center;
-  mix-blend-mode: screen;
-  filter: contrast(1.18) saturate(1.25) brightness(1.08);
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  will-change: transform;
-}
-
 .cinematic-intro__content {
   position: relative;
   z-index: 6;
@@ -221,7 +193,8 @@ body.techins-intro-active {
 }
 
 .cinematic-intro__wordmark {
-  display: block;
+  display: flex;
+  justify-content: center;
   color: #ffffff;
   font-family: 'Plus Jakarta Sans', var(--font-heading, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   font-weight: 800;
@@ -231,12 +204,16 @@ body.techins-intro-active {
   padding-left: 0.16em;
   text-transform: uppercase;
   user-select: none;
-  clip-path: inset(0 100% 0 0);
-  will-change: clip-path, opacity;
+  will-change: letter-spacing;
   text-shadow:
     0 0 1px rgba(255, 255, 255, 0.85),
     0 0 14px rgba(0, 210, 255, 0.22),
     0 2px 18px rgba(0, 0, 0, 0.75);
+}
+
+.cinematic-intro__letter {
+  display: inline-block;
+  will-change: transform, opacity, filter;
 }
 
 .cinematic-intro__beam {
@@ -343,7 +320,6 @@ body.techins-intro-active {
   .cinematic-intro__flash,
   .cinematic-intro__bulb-glow,
   .cinematic-intro__bulb-halo,
-  .cinematic-intro__smoke,
   .cinematic-intro__storm--b {
     display: none !important;
   }
@@ -352,8 +328,10 @@ body.techins-intro-active {
     opacity: 0.55 !important;
   }
 
-  .cinematic-intro__wordmark {
-    clip-path: none;
+  .cinematic-intro__letter {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
   }
 }
 
@@ -372,11 +350,6 @@ body.techins-intro-active {
     opacity: 0.32;
   }
 
-  .cinematic-intro__smoke {
-    height: min(26vh, 180px);
-    top: 64%;
-  }
-
   .cinematic-intro__skip {
     padding: 6px 12px;
     font-size: 10px;
@@ -391,10 +364,5 @@ body.techins-intro-active {
 
   .cinematic-intro__wordmark {
     font-size: clamp(22px, 6vh, 40px);
-  }
-
-  .cinematic-intro__smoke {
-    height: 34vh;
-    top: 70%;
   }
 }
