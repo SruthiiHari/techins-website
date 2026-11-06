@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <g transform="rotate(142 16 17)">
+    <!-- Subtle electric-blue glow, kept tight to the outline (no SVG filter; cursor-safe). -->
+    <path
+      fill="none"
+      stroke="#00D2FF"
+      stroke-width="3.6"
+      stroke-opacity="0.28"
+      stroke-linejoin="miter"
+      stroke-miterlimit="3.2"
+      stroke-linecap="round"
+      d="M16 1.35 L23.15 8.5 L20.45 16.85 L16 31.2 L11.55 16.85 L8.85 8.5 Z"
+    />
+    <path
+      fill="none"
+      stroke="#5ECBFF"
+      stroke-width="2.35"
+      stroke-opacity="0.42"
+      stroke-linejoin="miter"
+      stroke-miterlimit="3.2"
+      stroke-linecap="round"
+      d="M16 1.35 L23.15 8.5 L20.45 16.85 L16 31.2 L11.55 16.85 L8.85 8.5 Z"
+    />
+    <path
+      fill="#FA9A02"
+      stroke="#0A2342"
+      stroke-width="1.45"
+      stroke-linejoin="miter"
+      stroke-miterlimit="3.2"
+      stroke-linecap="round"
+      fill-rule="evenodd"
+      d="M16 1.35
+         L23.15 8.5
+         L20.45 16.85
+         L16 31.2
+         L11.55 16.85
+         L8.85 8.5
+         Z
+         M16 10.95
+         a2.75 2.75 0 1 0 .01 0
+         Z"
+    />
+    <path
+      fill="none"
+      stroke="#0A2342"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      d="M16 13.75 L16 29.35"
+    />
+  </g>
+</svg>

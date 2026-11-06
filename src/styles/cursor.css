@@ -1,0 +1,11 @@
+/* TECHINS custom pen-tip cursor. Desktop / fine pointers only. */
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: url("/cursors/techins-pen-tip.svg") 7 6, auto !important;
+  }
+}
