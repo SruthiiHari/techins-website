@@ -1,11 +1,11 @@
-/* Cinematic orange-smoke cycle for the homepage IDEA / INNOVATION / INVENTION word. */
+/* Changing-word glowing bulb animation. Isolated to the headline idea cycle. */
 
 .idea-cycle {
   position: relative;
   display: inline-block;
   vertical-align: baseline;
   max-width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .idea-cycle__sizer {
@@ -13,6 +13,14 @@
   visibility: hidden;
   pointer-events: none;
   white-space: nowrap;
+  user-select: none;
+}
+
+/* Sizer bulb spacer: reserves horizontal space for the longest word + bulb */
+.idea-cycle__sizer-bulb {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.52em;
 }
 
 .idea-cycle__word {
@@ -21,53 +29,85 @@
   top: 0;
   margin: 0;
   white-space: nowrap;
+  width: max-content;
   z-index: 1;
+  color: var(--accent);
+  will-change: clip-path;
 }
 
 .idea-cycle__word--b {
   pointer-events: none;
 }
 
-.idea-cycle__smoke {
+/* Glowing Orange Bulb — sized dynamically to ~50% visual height of the changing text */
+.idea-cycle__bulb {
   position: absolute;
-  inset: -18% -6%;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-}
-
-.idea-cycle__smoke img {
-  position: absolute;
-  top: -35%;
-  height: 170%;
+  left: 0;
+  top: 50%;
+  height: 0.52em;
   width: auto;
-  min-width: 160%;
-  max-width: none;
-  display: block;
+  aspect-ratio: 551 / 938;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  z-index: 3;
+  will-change: transform, filter;
   user-select: none;
 }
 
-.idea-cycle__smoke-a {
-  left: 0;
+/* Subtle incandescent background aura behind the glass filament */
+.idea-cycle__bulb::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: 140%;
+  height: 90%;
+  transform: translate(-50%, -10%);
+  background: radial-gradient(
+    circle,
+    rgba(254, 178, 2, 0.45) 0%,
+    rgba(245, 130, 32, 0.18) 45%,
+    transparent 72%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.idea-cycle__smoke-b {
-  left: 12%;
-  transform: scaleX(-1);
-  opacity: 0.72;
+.idea-cycle__bulb img {
+  display: block;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 551 / 938;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  /* Warm orange incandescent glow adhering strictly to brand palette (#FE7802 / #F58220) */
+  filter: drop-shadow(0 0 4px rgba(254, 178, 2, 0.8)) drop-shadow(0 0 10px rgba(245, 130, 32, 0.48));
+  transition: filter 0.25s ease;
+}
+
+/* Subtle cinematic intensity increase while the bulb traverses */
+.idea-cycle__bulb--moving::before {
+  opacity: 1;
+  transform: translate(-50%, -10%) scale(1.15);
+}
+
+.idea-cycle__bulb--moving img {
+  filter: drop-shadow(0 0 6px rgba(254, 178, 2, 0.95)) drop-shadow(0 0 14px rgba(245, 130, 32, 0.65));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .idea-cycle__smoke {
+  .idea-cycle__word--b {
     display: none !important;
   }
-}
 
-@media (max-width: 640px) {
-  .idea-cycle__sizer,
   .idea-cycle__word {
-    white-space: nowrap;
+    clip-path: none !important;
   }
 }

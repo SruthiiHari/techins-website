@@ -1,106 +1,245 @@
 import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion, whenStageClear } from '@/lib/gsap';
 
-const WORDS = ['IDEA.', 'INNOVATION.', 'INVENTION.'] as const;
-const SMOKE_SRC = '/images/hero-orange-smoke.png';
+const WORDS = ['IDEA', 'INNOVATION', 'INVENTION'] as const;
+const BULB_SRC = '/images/techins-bulb.png';
+
+const HOLD = 2.0;       // Phase 1 & 5: Exact 2.0s hold
+const CONCEAL = 1.25;   // Phase 2: Disappearance Right to Left
+const GAP = 0.5;        // Phase 3: Exact 0.5s pause on left
+const REVEAL = 1.25;    // Phase 4: Appearance Left to Right
 
 export default function IdeaCycle() {
   const rootRef = useRef<HTMLSpanElement>(null);
   const aRef = useRef<HTMLElement>(null);
   const bRef = useRef<HTMLElement>(null);
+  const bulbRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const wordA = aRef.current;
     const wordB = bRef.current;
-    if (!root || !wordA || !wordB) return;
+    const bulb = bulbRef.current;
+    if (!root || !wordA || !wordB || !bulb) return;
+
+    const getMetrics = () => {
+      const fs = parseFloat(window.getComputedStyle(root).fontSize) || 48;
+      const gap = Math.max(6, Math.round(fs * 0.18));       // Spacing between word and bulb at rest
+      const leadGap = Math.max(8, Math.round(fs * 0.14));   // Distance ensuring bulb never touches text
+      return { fs, gap, leadGap };
+    };
 
     if (prefersReducedMotion()) {
       let index = 0;
+      wordA.textContent = WORDS[0];
+      wordB.style.display = 'none';
+      const initialW = wordA.offsetWidth;
+      const { gap } = getMetrics();
+      gsap.set(bulb, { x: initialW + gap, yPercent: -46, autoAlpha: 1 });
+
       const id = window.setInterval(() => {
         index = (index + 1) % WORDS.length;
         wordA.textContent = WORDS[index];
-      }, 2000);
+        const w = wordA.offsetWidth;
+        gsap.set(bulb, { x: w + gap });
+      }, 2500);
       return () => window.clearInterval(id);
     }
-
-    const smoke = root.querySelector<HTMLElement>('.idea-cycle__smoke');
-    const layerA = root.querySelector<HTMLElement>('.idea-cycle__smoke-a');
-    const layerB = root.querySelector<HTMLElement>('.idea-cycle__smoke-b');
-    if (!smoke || !layerA || !layerB) return;
 
     let currentIndex = 0;
     let outgoing: HTMLElement = wordA;
     let incoming: HTMLElement = wordB;
-    let active: gsap.core.Timeline | gsap.core.Tween | null = null;
+    let active: gsap.core.Timeline | null = null;
     let holdCall: gsap.core.Tween | null = null;
     let startCall: gsap.core.Tween | null = null;
     let cancelled = false;
 
-    gsap.set(incoming, { clipPath: 'inset(0 100% 0 0)' });
-    gsap.set(outgoing, { clipPath: 'inset(0 0% 0 0)' });
-    gsap.set(smoke, { autoAlpha: 0, xPercent: 70 });
+    // Initial words setup
+    outgoing.textContent = WORDS[0];
+    incoming.textContent = WORDS[1];
+    gsap.set(outgoing, { autoAlpha: 1 });
+    gsap.set(incoming, { autoAlpha: 0 });
+
+    const initialW = outgoing.offsetWidth;
+    const { gap: initialGap } = getMetrics();
+    gsap.set(bulb, { x: initialW + initialGap, yPercent: -46, autoAlpha: 1 });
 
     const playTransition = () => {
       if (cancelled) return;
       const nextIndex = (currentIndex + 1) % WORDS.length;
-      incoming.textContent = WORDS[nextIndex];
+      const nextWord = WORDS[nextIndex];
+
+      incoming.textContent = nextWord;
+      incoming.setAttribute('aria-hidden', 'true');
+      outgoing.removeAttribute('aria-hidden');
+
+      const { gap, leadGap } = getMetrics();
+      const wOut = outgoing.offsetWidth;
+      const wIn = incoming.offsetWidth;
+
+      const startX = wOut + gap;
+      const endX = wIn + gap;
 
       const tl = gsap.timeline({
         onComplete: () => {
+          // Incoming is now fully revealed & idle
+          incoming.style.clipPath = 'none';
           incoming.removeAttribute('aria-hidden');
+          gsap.set(incoming, { autoAlpha: 1 });
+
+          // Outgoing is hidden
+          outgoing.style.clipPath = 'none';
           outgoing.setAttribute('aria-hidden', 'true');
-          outgoing.textContent = WORDS[nextIndex];
-          gsap.set(outgoing, { clipPath: 'inset(0 100% 0 0)' });
-          gsap.set(incoming, { clipPath: 'inset(0 0% 0 0)' });
-          const swap = outgoing;
+          gsap.set(outgoing, { autoAlpha: 0 });
+
+          // Swap pointers
+          const temp = outgoing;
           outgoing = incoming;
-          incoming = swap;
+          incoming = temp;
           currentIndex = nextIndex;
-          holdCall = gsap.delayedCall(2, playTransition);
+
+          // Phase 5: Hold for 2.0s
+          holdCall = gsap.delayedCall(HOLD, playTransition);
         },
       });
 
-      tl.set(incoming, { clipPath: 'inset(0 100% 0 0)' })
-        .set([layerA, layerB], { xPercent: 0 })
-        .fromTo(smoke, { autoAlpha: 0, xPercent: 72 }, { autoAlpha: 1, xPercent: 18, duration: 0.55, ease: 'power2.out' })
-        .to(layerA, { xPercent: -22, duration: 1.7, ease: 'none' }, 0)
-        .to(layerB, { xPercent: -38, duration: 1.7, ease: 'none' }, 0)
-        .to(outgoing, { clipPath: 'inset(0 100% 0 0)', duration: 0.78, ease: 'power2.inOut' }, 0.22)
-        .to(incoming, { clipPath: 'inset(0 0% 0 0)', duration: 0.86, ease: 'power2.inOut' }, 0.72)
-        .to(smoke, { xPercent: -78, autoAlpha: 0, duration: 0.7, ease: 'power2.in' }, 1.05);
+      const concealProxy = { p: 0 };
+      const revealProxy = { p: 0 };
+
+      // Phase 2 — Disappearance: RIGHT TO LEFT
+      // The bulb moves from right (startX) to left (0).
+      // The letters vanish just before the bulb passes them (zero overlap).
+      tl.set(outgoing, { autoAlpha: 1 }, 0)
+        .set(incoming, { autoAlpha: 0 }, 0)
+        .to(
+          concealProxy,
+          {
+            p: 1,
+            duration: CONCEAL,
+            ease: 'power2.inOut',
+            onStart: () => {
+              bulb.classList.add('idea-cycle__bulb--moving');
+            },
+            onUpdate: () => {
+              const p = concealProxy.p;
+              const currentBulbX = startX * (1 - p);
+              const cutX = Math.max(0, currentBulbX - leadGap);
+              outgoing.style.clipPath = `inset(0 ${Math.max(0, wOut - cutX)}px 0 0)`;
+              gsap.set(bulb, { x: currentBulbX });
+            },
+            onComplete: () => {
+              bulb.classList.remove('idea-cycle__bulb--moving');
+              gsap.set(outgoing, { autoAlpha: 0 });
+              outgoing.style.clipPath = 'none';
+              gsap.set(bulb, { x: 0 });
+            },
+          },
+          0
+        )
+
+        // Phase 3 — Pause on Left (0.5 seconds)
+        // Both words are completely invisible. Bulb breathes gently.
+        .to(
+          bulb,
+          {
+            scale: 1.08,
+            duration: GAP * 0.5,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: 1,
+          },
+          CONCEAL
+        )
+
+        // Phase 4 — Appearance: LEFT TO RIGHT
+        // The bulb moves from left (0) to right (endX).
+        // The new word is revealed behind the bulb (zero overlap).
+        .addLabel('revealStart', CONCEAL + GAP)
+        .set(
+          incoming,
+          {
+            autoAlpha: 1,
+            onComplete: () => {
+              incoming.style.clipPath = `inset(0 ${wIn}px 0 0)`;
+            },
+          },
+          'revealStart'
+        )
+        .to(
+          revealProxy,
+          {
+            p: 1,
+            duration: REVEAL,
+            ease: 'power2.inOut',
+            onStart: () => {
+              bulb.classList.add('idea-cycle__bulb--moving');
+            },
+            onUpdate: () => {
+              const p = revealProxy.p;
+              const currentBulbX = endX * p;
+              const cutX = Math.min(wIn, Math.max(0, currentBulbX - leadGap));
+              incoming.style.clipPath = `inset(0 ${Math.max(0, wIn - cutX)}px 0 0)`;
+              gsap.set(bulb, { x: currentBulbX });
+            },
+            onComplete: () => {
+              bulb.classList.remove('idea-cycle__bulb--moving');
+              incoming.style.clipPath = 'none';
+              gsap.set(bulb, { x: endX });
+            },
+          },
+          'revealStart'
+        );
 
       active = tl;
     };
 
+    const handleResize = () => {
+      if (active && active.isActive()) return;
+      const { gap } = getMetrics();
+      const currentW = outgoing.offsetWidth;
+      gsap.set(bulb, { x: currentW + gap });
+    };
+    window.addEventListener('resize', handleResize);
+
     const cancelWait = whenStageClear(() => {
-      startCall = gsap.delayedCall(3.2, playTransition);
+      startCall = gsap.delayedCall(HOLD, playTransition);
     });
 
     return () => {
       cancelled = true;
       cancelWait();
+      window.removeEventListener('resize', handleResize);
       startCall?.kill();
       holdCall?.kill();
       active?.kill();
-      gsap.killTweensOf([wordA, wordB, smoke, layerA, layerB]);
+      gsap.killTweensOf([wordA, wordB, bulb]);
     };
   }, []);
 
   return (
     <span className="idea-cycle" ref={rootRef}>
       <span className="idea-display idea-cycle__sizer" aria-hidden="true">
-        INNOVATION.
+        INNOVATION
+        <span className="idea-cycle__sizer-bulb" />
       </span>
       <em className="idea-display idea-cycle__word" ref={aRef}>
-        IDEA.
+        IDEA
       </em>
-      <em className="idea-display idea-cycle__word idea-cycle__word--b" ref={bRef} aria-hidden="true">
-        INNOVATION.
+      <em
+        className="idea-display idea-cycle__word idea-cycle__word--b"
+        ref={bRef}
+        aria-hidden="true"
+      >
+        INNOVATION
       </em>
-      <span className="idea-cycle__smoke" aria-hidden="true">
-        <img className="idea-cycle__smoke-a" src={SMOKE_SRC} alt="" width="466" height="258" decoding="async" />
-        <img className="idea-cycle__smoke-b" src={SMOKE_SRC} alt="" width="466" height="258" decoding="async" />
+      <span className="idea-cycle__bulb" ref={bulbRef} aria-hidden="true">
+        <img
+          src={BULB_SRC}
+          alt=""
+          width="551"
+          height="938"
+          decoding="async"
+        />
       </span>
     </span>
   );
