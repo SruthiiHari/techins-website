@@ -14,7 +14,7 @@ import { approachFlow, audiences, operatingCycle, workCards } from '@/lib/data';
 /** Exactly two orbital rings; the four sectors share them (two per ring, opposite sides) so labels never meet. */
 const HERO_RINGS: { id: string; size: number; dur: number; reverse: boolean; sectors: [string, number][] }[] = [
   { id: 'outer', size: 96, dur: 64, reverse: false, sectors: [['SYSTINS', 40], ['INNOVINS', 220]] },
-  { id: 'inner', size: 68, dur: 50, reverse: true, sectors: [['RESINS', 130], ['EDUTINS', 310]] },
+  { id: 'inner', size: 59, dur: 50, reverse: true, sectors: [['RESINS', 130], ['EDUTINS', 310]] },
 ];
 
 const SECTOR_LOGOS: Record<string, string> = {

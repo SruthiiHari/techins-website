@@ -2010,6 +2010,13 @@ body { background: var(--bg); color: var(--text); }
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Inner orbit (h-ring--rev) spins opposite the outer ring.
+   Counter-rotate with hSpin so RESINS / EDUTINS stay upright like the outer logos. */
+.hero-visual-field .h-ring--rev .h-marker__in {
+  animation-name: hSpin;
+  animation-direction: normal;
+}
+
 .hero-visual-field .h-marker__in::before {
   display: none !important;
 }
@@ -2104,7 +2111,7 @@ body { background: var(--bg); color: var(--text); }
     max-width: 100%;
   }
   .hero-visual-field > .h-ring:not(.h-ring--rev) { --size: 100% !important; }
-  .hero-visual-field > .h-ring--rev { --size: 66% !important; }
+  .hero-visual-field > .h-ring--rev { --size: 57% !important; }
   .hero-visual-core { inset: 29%; }
   .hero-visual-core img {
     filter: none;
