@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TECHINS Premium Cinematic Intro Styles
+   TECHINS Premium Cinematic Intro
    ========================================================================== */
 
 .cinematic-intro {
@@ -20,64 +20,141 @@
   animation: none !important;
 }
 
-/* Cosmic dark navy void background */
+body.techins-intro-active {
+  overflow: hidden;
+}
+
 .cinematic-intro__bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 90% 80% at 50% 50%, #06122c 0%, #030717 48%, #010206 100%);
+  background: #02040b;
   z-index: 1;
 }
 
-/* Ambient blue-white backlight glow behind logo */
+.cinematic-intro__atmosphere {
+  position: absolute;
+  inset: -6%;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.cinematic-intro__storm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.cinematic-intro__storm--a {
+  opacity: 1;
+}
+
+.cinematic-intro__storm--b {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.cinematic-intro__storm-mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 40% at 50% 46%, rgba(2, 4, 11, 0.55) 0%, rgba(2, 4, 11, 0.18) 42%, transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 48%, rgba(2, 4, 11, 0.55) 100%);
+  pointer-events: none;
+}
+
 .cinematic-intro__ambient-glow {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 46%;
   transform: translate(-50%, -50%);
-  width: min(88vw, 540px);
-  height: min(88vw, 540px);
+  width: min(46vw, 340px);
+  height: min(46vw, 340px);
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(0, 180, 255, 0.38) 0%,
-    rgba(0, 115, 220, 0.22) 36%,
-    rgba(254, 178, 2, 0.08) 54%,
-    rgba(2, 6, 23, 0) 72%
+    rgba(220, 240, 255, 0.22) 0%,
+    rgba(120, 190, 255, 0.16) 32%,
+    rgba(0, 115, 220, 0.08) 58%,
+    transparent 74%
   );
-  filter: blur(28px);
+  filter: blur(22px);
   mix-blend-mode: screen;
-  z-index: 2;
+  z-index: 3;
   will-change: transform, opacity;
 }
 
-/* High-performance additive light streak canvas */
 .cinematic-intro__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
-/* Official TECHINS logo presentation container */
-.cinematic-intro__logo-wrap {
+.cinematic-intro__smoke {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 170vw;
+  height: min(32vh, 240px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.cinematic-intro__smoke-img {
+  width: 140%;
+  height: 140%;
+  margin-top: -8%;
+  margin-left: -20%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: screen;
+  filter: contrast(1.18) saturate(1.25) brightness(1.08);
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.cinematic-intro__content {
   position: relative;
-  z-index: 4;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: clamp(240px, 32vw, 420px);
-  max-width: 86vw;
-  aspect-ratio: 1 / 1;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.cinematic-intro__logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(200px, 26vw, 350px);
+  max-width: 84vw;
+  aspect-ratio: 545 / 443;
   will-change: transform, opacity;
   transform-origin: center center;
 }
 
-/* Official logo image - sharp, proportional and undistorted */
 .cinematic-intro__logo-img {
   width: 100%;
   height: 100%;
@@ -85,51 +162,83 @@
   display: block;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85))
-         drop-shadow(0 0 14px rgba(0, 180, 255, 0.55))
-         drop-shadow(0 0 32px rgba(0, 115, 220, 0.35));
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 14px rgba(180, 220, 255, 0.35))
+    drop-shadow(0 0 28px rgba(0, 115, 220, 0.22));
 }
 
-/* Specular light sheen glint sweeping across logo */
-.cinematic-intro__glint {
-  position: absolute;
-  inset: -10%;
-  pointer-events: none;
-  background: linear-gradient(
-    108deg,
-    transparent 36%,
-    rgba(255, 255, 255, 0.0) 42%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(0, 210, 255, 0.45) 54%,
-    transparent 62%
-  );
-  mix-blend-mode: overlay;
-  border-radius: 12px;
-}
-
-/* Pulsing warm amber glow inside the pen nib bulb */
 .cinematic-intro__bulb-glow {
   position: absolute;
-  left: 50%;
-  top: 46%;
+  left: 47.3%;
+  top: 67.5%;
   transform: translate(-50%, -50%);
-  width: clamp(32px, 5vw, 54px);
-  height: clamp(32px, 5vw, 54px);
+  width: clamp(26px, 4.2vw, 44px);
+  height: clamp(26px, 4.2vw, 44px);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(254, 178, 2, 0.9) 0%,
-    rgba(250, 154, 2, 0.5) 45%,
-    rgba(250, 154, 2, 0) 75%
+    #ffffff 0%,
+    rgba(255, 235, 160, 0.95) 24%,
+    rgba(254, 178, 2, 0.9) 52%,
+    rgba(250, 140, 0, 0.45) 75%,
+    transparent 100%
   );
-  filter: blur(5px);
+  filter: blur(4px);
   mix-blend-mode: screen;
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
 }
 
-/* Scene 3: Central horizontal convergence beam */
+.cinematic-intro__bulb-halo {
+  position: absolute;
+  left: 47.3%;
+  top: 67.5%;
+  transform: translate(-50%, -50%);
+  width: clamp(58px, 8.4vw, 96px);
+  height: clamp(58px, 8.4vw, 96px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(254, 178, 2, 0.55) 0%,
+    rgba(250, 140, 0, 0.22) 42%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cinematic-intro__wordmark-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: clamp(14px, 2.2vw, 26px);
+  text-align: center;
+  overflow: visible;
+}
+
+.cinematic-intro__wordmark {
+  display: block;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', var(--font-heading, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-weight: 800;
+  font-size: clamp(34px, 5.2vw, 68px);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  text-transform: uppercase;
+  user-select: none;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path, opacity;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.85),
+    0 0 14px rgba(0, 210, 255, 0.22),
+    0 2px 18px rgba(0, 0, 0, 0.75);
+}
+
 .cinematic-intro__beam {
   position: absolute;
   left: 0;
@@ -141,7 +250,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 5;
+  z-index: 8;
   will-change: transform, opacity;
 }
 
@@ -178,25 +287,23 @@
   mix-blend-mode: screen;
 }
 
-/* Scene 3-4: Controlled radiant bloom transition */
 .cinematic-intro__flash {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 6;
+  z-index: 9;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(186, 230, 253, 0.75) 28%,
-    rgba(0, 115, 220, 0.45) 58%,
-    rgba(2, 6, 23, 0.8) 100%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(186, 230, 253, 0.62) 28%,
+    rgba(0, 115, 220, 0.38) 58%,
+    rgba(2, 6, 23, 0.82) 100%
   );
   mix-blend-mode: screen;
   opacity: 0;
   will-change: opacity;
 }
 
-/* Minimalist, accessible skip button */
 .cinematic-intro__skip {
   position: absolute;
   top: calc(env(safe-area-inset-top, 18px) + 18px);
@@ -207,7 +314,7 @@
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.82);
-  font: 500 11px/1.2 var(--ui-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font: 500 11px/1.2 var(--ui-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 8px 16px;
@@ -230,24 +337,64 @@
   outline-offset: 3px;
 }
 
-/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .cinematic-intro__canvas,
-  .cinematic-intro__glint,
   .cinematic-intro__beam,
-  .cinematic-intro__flash {
+  .cinematic-intro__flash,
+  .cinematic-intro__bulb-glow,
+  .cinematic-intro__bulb-halo,
+  .cinematic-intro__smoke,
+  .cinematic-intro__storm--b {
     display: none !important;
+  }
+
+  .cinematic-intro__atmosphere {
+    opacity: 0.55 !important;
+  }
+
+  .cinematic-intro__wordmark {
+    clip-path: none;
   }
 }
 
-/* Mobile responsive optimizations */
 @media (max-width: 640px) {
   .cinematic-intro__logo-wrap {
-    width: clamp(220px, 68vw, 320px);
+    width: clamp(180px, 60vw, 280px);
   }
+
+  .cinematic-intro__wordmark {
+    font-size: clamp(28px, 9vw, 46px);
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+  }
+
+  .cinematic-intro__storm--b {
+    opacity: 0.32;
+  }
+
+  .cinematic-intro__smoke {
+    height: min(26vh, 180px);
+    top: 64%;
+  }
+
   .cinematic-intro__skip {
     padding: 6px 12px;
     font-size: 10px;
     letter-spacing: 0.08em;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinematic-intro__logo-wrap {
+    width: clamp(120px, 22vh, 210px);
+  }
+
+  .cinematic-intro__wordmark {
+    font-size: clamp(22px, 6vh, 40px);
+  }
+
+  .cinematic-intro__smoke {
+    height: 34vh;
+    top: 70%;
   }
 }

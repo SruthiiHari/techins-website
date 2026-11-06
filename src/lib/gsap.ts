@@ -24,7 +24,7 @@ export function useGsapContext(callback: (ctx: gsap.Context, scope: HTMLDivEleme
  * Runs `cb` once the intro screen and the route-change curtain are no longer covering the page, so entrance
  * motion is actually seen instead of playing underneath them. Returns a cancel function.
  */
-export function whenStageClear(cb: () => void, maxWaitMs = 6000): () => void {
+export function whenStageClear(cb: () => void, maxWaitMs = 8500): () => void {
   let raf = 0;
   const start = performance.now();
   const tick = () => {

@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    TECHINS — final client revision (loaded last)
    Palette tokens, light/dark theme, ambient background,
    intro, hero rings, rounded cards, About / sector / contact.
@@ -1963,20 +1963,124 @@ body { background: var(--bg); color: var(--text); }
   }
 }
 
-/* Pause both the ring and counter-rotation while a sector label is hovered/focused. */
+/* =========================================================
+   TECHINS HOMEPAGE — Revolving Sector Official Logos & Hover Interactions
+   ========================================================= */
+
+/* The marker link positioned on the orbit ring */
+.hero-visual-field .h-marker {
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: none;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.hero-visual-field .h-marker::after {
+  display: none !important;
+}
+
+.hero-visual-field .h-marker:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* The counter-rotating inner container: strictly NO background, NO card, NO border, NO box-shadow */
+.hero-visual-field .h-marker__in {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  animation: hSpinRev var(--dur) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visual-field .h-marker__in::before {
+  display: none !important;
+}
+
+.hero-visual-field .h-marker:hover .h-marker__in,
+.hero-visual-field .h-marker:focus-visible .h-marker__in {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  scale: 1 !important;
+}
+
+/* Official Sector Logo artwork: pure artwork directly on homepage background */
+.hero-visual-field .h-marker__logo {
+  display: block;
+  width: clamp(52px, 5.2vw, 76px);
+  height: auto;
+  max-height: clamp(42px, 4.2vw, 60px);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: none !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-visual-field .h-marker:hover .h-marker__logo,
+.hero-visual-field .h-marker:focus-visible .h-marker__logo {
+  transform: scale(1.14);
+}
+
+/* Hover/Focus Sector Name Tooltip: appears smoothly near the logo without disrupting orbit layout */
+.hero-visual-field .h-marker__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--ui-font, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(9px, 0.82vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 10px 3px 11px;
+  box-shadow: 0 4px 16px rgba(var(--dark-rgb), 0.2);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.hero-visual-field .h-marker:hover .h-marker__label,
+.hero-visual-field .h-marker:focus-visible .h-marker__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Pause the entire revolving animation when any sector logo is hovered or focused */
 .hero-visual-field:has(.h-marker:hover) .h-ring,
 .hero-visual-field:has(.h-marker:focus-visible) .h-ring,
 .hero-visual-field:has(.h-marker:hover) .h-marker__in,
 .hero-visual-field:has(.h-marker:focus-visible) .h-marker__in {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 /* The central emblem and orbit paths stay crisp at all responsive sizes. */
 .hero-visual-field .h-ring {
   will-change: transform;
-}
-.hero-visual-field .h-marker__in {
-  backface-visibility: hidden;
 }
 
 /* Mobile-only homepage layout fixes. */
@@ -2012,13 +2116,7 @@ body { background: var(--bg); color: var(--text); }
     font-size: clamp(10px, 2.8vw, 13px);
     letter-spacing: .2em;
   }
-  .h-marker__in {
-    font-size: clamp(8px, 2.2vw, 10px);
-    gap: 4px;
-    letter-spacing: .04em;
-    padding: 5px 8px 5px 6px;
-  }
-  .h-marker__in::before { height: 5px; width: 5px; }
+
 
   /* Keep the four-sector animation sequence, but stack its final cards cleanly. */
   .ecosystem-section--white .section-heading {
@@ -2103,6 +2201,6 @@ body { background: var(--bg); color: var(--text); }
 
 @media (max-width: 380px) {
   .hero-visual-field { width: min(86vw, 40svh, 360px) !important; }
-  .h-marker__in { font-size: 8px; padding: 4px 6px; }
+
   .counter-band__grid { column-gap: 6px; }
 }

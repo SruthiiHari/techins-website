@@ -17,6 +17,13 @@ const HERO_RINGS: { id: string; size: number; dur: number; reverse: boolean; sec
   { id: 'inner', size: 68, dur: 50, reverse: true, sectors: [['RESINS', 130], ['EDUTINS', 310]] },
 ];
 
+const SECTOR_LOGOS: Record<string, string> = {
+  EDUTINS: '/images/sectors/orbit-edutins-mark.png',
+  SYSTINS: '/images/sectors/orbit-systins-mark.png',
+  INNOVINS: '/images/sectors/orbit-innovins-mark.png',
+  RESINS: '/images/sectors/orbit-resins-mark.png',
+};
+
 export default function HomePage() {
   const revealRef = useScrollReveal();
   const heroRef = useGsapContext((ctx) => {
@@ -53,7 +60,19 @@ export default function HomePage() {
             <div className={`h-ring ${ring.reverse ? 'h-ring--rev' : ''}`} key={ring.id} style={{ '--size': `${ring.size}%`, '--dur': `${ring.dur}s` } as React.CSSProperties}>
               {ring.sectors.map(([id, angle]) => (
                 <div className="h-arm" key={id} style={{ '--a': `${angle}deg` } as React.CSSProperties}>
-                  <Link className="h-marker" to={`/${id.toLowerCase()}`} aria-label={`Open ${id}`}><span className="h-marker__in">{id}</span></Link>
+                  <Link className="h-marker" to={`/${id.toLowerCase()}`} aria-label={`Open ${id}`}>
+                    <span className="h-marker__in">
+                      <img
+                        className="h-marker__logo"
+                        src={SECTOR_LOGOS[id]}
+                        alt=""
+                        width="72"
+                        height="58"
+                        decoding="async"
+                      />
+                      <span className="h-marker__label" aria-hidden="true">{id}</span>
+                    </span>
+                  </Link>
                 </div>
               ))}
             </div>
