@@ -20,23 +20,6 @@ interface Streak {
   phaseOffset: number;
 }
 
-interface LightningSegment {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  width: number;
-}
-
-interface LightningBolt {
-  segments: LightningSegment[];
-  side: 'left' | 'right';
-  bornAt: number;
-  duration: number;
-  color: string;
-  glowColor: string;
-}
-
 const BRAND_COLORS = [
   { core: '#00d2ff', glow: 'rgba(0, 210, 255, 0.45)' },
   { core: '#0073DC', glow: 'rgba(0, 115, 220, 0.45)' },
@@ -48,15 +31,12 @@ const BRAND_COLORS = [
   { core: '#1d4ed8', glow: 'rgba(29, 78, 216, 0.4)' },
 ];
 
-const STORM_PLATE_A = '/intro/storm-plate.jpg';
-const STORM_PLATE_B = '/intro/storm-plate-b.jpg';
 const LOGO_SRC = '/techins-logo-without-transparent.png';
 const WORDMARK = 'TECHINS';
 
 export default function CinematicIntro({ onDone }: CinematicIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stormRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef(onDone);
   const finishedRef = useRef(false);
   doneRef.current = onDone;
@@ -110,78 +90,6 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
     resize();
     window.addEventListener('resize', resize);
 
-    const bolts: LightningBolt[] = [];
-
-    const generateBolt = (
-      ax: number,
-      ay: number,
-      bx: number,
-      by: number,
-      side: 'left' | 'right',
-      bornAt: number
-    ): LightningBolt => {
-      const segments: LightningSegment[] = [];
-      const color = side === 'left' ? '#ffb347' : '#9be7ff';
-      const glowColor = side === 'left' ? 'rgba(255, 132, 28, 0.42)' : 'rgba(80, 196, 255, 0.42)';
-
-      const subdivide = (
-        x1: number,
-        y1: number,
-        x2: number,
-        y2: number,
-        depth: number,
-        thick: number
-      ) => {
-        if (depth <= 0) {
-          segments.push({ x1, y1, x2, y2, width: thick });
-          return;
-        }
-        const midX = (x1 + x2) / 2;
-        const midY = (y1 + y2) / 2;
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const len = Math.hypot(dx, dy) || 1;
-        const displacement = (Math.random() - 0.5) * len * (0.22 + depth * 0.08);
-        const nx = midX + (-dy / len) * displacement;
-        const ny = midY + (dx / len) * displacement;
-
-        subdivide(x1, y1, nx, ny, depth - 1, thick);
-        subdivide(nx, ny, x2, y2, depth - 1, thick * 0.92);
-
-        if (depth >= 3 && Math.random() < 0.42) {
-          const forkLen = len * (0.28 + Math.random() * 0.38);
-          const angle = Math.atan2(dy, dx) + (side === 'left' ? -1 : 1) * (0.45 + Math.random() * 0.7);
-          const fx = nx + Math.cos(angle) * forkLen;
-          const fy = ny + Math.sin(angle) * forkLen;
-          subdivide(nx, ny, fx, fy, depth - 2, Math.max(0.55, thick * 0.45));
-        }
-      };
-
-      subdivide(ax, ay, bx, by, 5, 2.1);
-      return {
-        segments,
-        side,
-        bornAt,
-        duration: 0.12 + Math.random() * 0.1,
-        color,
-        glowColor,
-      };
-    };
-
-    let scheduledStrikeIndex = 0;
-    const STRIKE_SCHEDULE = [
-      { time: 0.42, side: 'left' as const },
-      { time: 0.86, side: 'right' as const },
-      { time: 1.28, side: 'left' as const },
-      { time: 1.32, side: 'right' as const },
-      { time: 1.78, side: 'right' as const },
-      { time: 2.15, side: 'left' as const },
-    ];
-
-    let flashLeft = 0;
-    let flashRight = 0;
-    let lastStormFlash = 0;
-
     const STREAK_COUNT = 65;
     const streaks: Streak[] = Array.from({ length: STREAK_COUNT }, (_, i) => {
       const colorObj = BRAND_COLORS[i % BRAND_COLORS.length];
@@ -226,91 +134,6 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
 
       const cx = width / 2;
       const cy = height / 2;
-
-      while (
-        scheduledStrikeIndex < STRIKE_SCHEDULE.length &&
-        elapsed >= STRIKE_SCHEDULE[scheduledStrikeIndex].time
-      ) {
-        const item = STRIKE_SCHEDULE[scheduledStrikeIndex];
-        scheduledStrikeIndex += 1;
-
-        const startX =
-          item.side === 'left'
-            ? cx - width * (0.28 + Math.random() * 0.16)
-            : cx + width * (0.28 + Math.random() * 0.16);
-        const startY = height * (0.02 + Math.random() * 0.1);
-        const targetX =
-          item.side === 'left'
-            ? cx - width * (0.1 + Math.random() * 0.16)
-            : cx + width * (0.1 + Math.random() * 0.16);
-        const targetY = height * (0.42 + Math.random() * 0.28);
-
-        bolts.push(generateBolt(startX, startY, targetX, targetY, item.side, elapsed));
-        if (item.side === 'left') flashLeft = 0.38;
-        else flashRight = 0.38;
-      }
-
-      flashLeft = Math.max(0, flashLeft - dt * 5.4);
-      flashRight = Math.max(0, flashRight - dt * 5.4);
-
-      const stormFlash = Math.max(flashLeft, flashRight);
-      if (stormRef.current && Math.abs(stormFlash - lastStormFlash) > 0.02) {
-        lastStormFlash = stormFlash;
-        const lift = 1 + stormFlash * 0.22;
-        stormRef.current.style.filter = `brightness(${lift.toFixed(3)}) saturate(${(1 + stormFlash * 0.18).toFixed(3)})`;
-      }
-
-      if (elapsed < 2.6) {
-        ctx2d.save();
-        ctx2d.globalCompositeOperation = 'screen';
-
-        if (flashLeft > 0.02) {
-          const g = ctx2d.createRadialGradient(cx - width * 0.28, cy * 0.72, 20, cx - width * 0.28, cy * 0.72, width * 0.42);
-          g.addColorStop(0, `rgba(255, 140, 40, ${flashLeft * 0.28})`);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx2d.fillStyle = g;
-          ctx2d.fillRect(0, 0, width, height);
-        }
-        if (flashRight > 0.02) {
-          const g = ctx2d.createRadialGradient(cx + width * 0.28, cy * 0.72, 20, cx + width * 0.28, cy * 0.72, width * 0.42);
-          g.addColorStop(0, `rgba(70, 190, 255, ${flashRight * 0.28})`);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx2d.fillStyle = g;
-          ctx2d.fillRect(0, 0, width, height);
-        }
-
-        ctx2d.globalCompositeOperation = 'lighter';
-        for (let bIdx = bolts.length - 1; bIdx >= 0; bIdx--) {
-          const bolt = bolts[bIdx];
-          const age = elapsed - bolt.bornAt;
-          if (age >= bolt.duration) {
-            bolts.splice(bIdx, 1);
-            continue;
-          }
-          const lifeProgress = age / bolt.duration;
-          const flicker = (0.55 + Math.sin(age * 92) * 0.28 + Math.sin(age * 151) * 0.17) * (1 - lifeProgress);
-          if (flicker <= 0.05) continue;
-
-          ctx2d.lineCap = 'round';
-          ctx2d.lineJoin = 'round';
-          ctx2d.beginPath();
-          for (let i = 0; i < bolt.segments.length; i++) {
-            const seg = bolt.segments[i];
-            ctx2d.moveTo(seg.x1, seg.y1);
-            ctx2d.lineTo(seg.x2, seg.y2);
-          }
-          ctx2d.strokeStyle = bolt.glowColor.replace(/[\d.]+\)$/, `${(flicker * 0.45).toFixed(3)})`);
-          ctx2d.lineWidth = 11;
-          ctx2d.stroke();
-          ctx2d.strokeStyle = bolt.color;
-          ctx2d.lineWidth = 2.2;
-          ctx2d.stroke();
-          ctx2d.strokeStyle = `rgba(255,255,255,${Math.min(0.9, flicker)})`;
-          ctx2d.lineWidth = 0.85;
-          ctx2d.stroke();
-        }
-        ctx2d.restore();
-      }
 
       const streakClock = elapsed - STREAK_AT + 0.8;
       let streakVisibility = 0;
@@ -419,9 +242,7 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' }, onComplete: handleFinish });
 
-      tl.set('.cinematic-intro__atmosphere', { opacity: 0, scale: 1.04 })
-        .set('.cinematic-intro__ambient-glow', { opacity: 0, scale: 0.82 })
-        .set('.cinematic-intro__content', { opacity: 1, scale: 1 })
+      tl.set('.cinematic-intro__content', { opacity: 1, scale: 1 })
         .set('.cinematic-intro__logo-wrap', { opacity: 0, scale: 0.96 })
         .set('.cinematic-intro__wordmark', { letterSpacing: '0.42em', opacity: 1 })
         .set('.cinematic-intro__letter', { opacity: 0, y: 22, filter: 'blur(10px)' })
@@ -430,12 +251,10 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
         .set('.cinematic-intro__beam', { scaleX: 0, scaleY: 0, opacity: 0 })
         .set('.cinematic-intro__flash', { opacity: 0 })
 
-        .to('.cinematic-intro__ambient-glow', { opacity: 0.7, scale: 1.05, duration: 0.95, ease: 'power1.out' }, 0.08)
+        // Logo reveals in the center on pure black background
         .to('.cinematic-intro__logo-wrap', { opacity: 1, scale: 1, duration: 0.82, ease: 'power2.out' }, 0.16)
-        .to('.cinematic-intro__atmosphere', { opacity: 1, scale: 1, duration: 1.15, ease: 'power1.out' }, 0.22)
-        .to('.cinematic-intro__storm--a', { scale: 1.08, duration: 5.2, ease: 'none' }, 0.22)
-        .to('.cinematic-intro__storm--b', { scale: 1.06, duration: 5.2, ease: 'none' }, 0.22)
 
+        // TECHINS letters animate into place
         .to(
           '.cinematic-intro__letter',
           {
@@ -454,16 +273,15 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
           2.28
         )
 
+        // Logo bulb illuminates and pulses
         .to(['.cinematic-intro__bulb-glow', '.cinematic-intro__bulb-halo'], { opacity: 0.92, scale: 1.18, duration: 0.38, ease: 'power2.out' }, 3.85)
         .to(['.cinematic-intro__bulb-glow', '.cinematic-intro__bulb-halo'], { opacity: 0, scale: 0.82, duration: 0.48, ease: 'power2.in' }, 4.32)
 
+        // Content scales subtly and dissolves as light streaks build
         .to('.cinematic-intro__content', { scale: 1.12, duration: 0.68, ease: 'power2.inOut' }, 4.72)
-        .to('.cinematic-intro__atmosphere', { scale: 1.18, duration: 0.68, ease: 'power2.inOut' }, 4.72)
-        .to('.cinematic-intro__ambient-glow', { scale: 1.35, opacity: 0.42, duration: 0.68, ease: 'power2.inOut' }, 4.72)
-
         .to('.cinematic-intro__content', { opacity: 0, scale: 1.2, duration: 0.42, ease: 'power3.in' }, 5.55)
-        .to(['.cinematic-intro__atmosphere', '.cinematic-intro__ambient-glow'], { opacity: 0, duration: 0.4 }, 5.55)
 
+        // Original final closing animation: horizontal beam flares and radiant bloom flash
         .fromTo(
           '.cinematic-intro__beam',
           { scaleX: 0.05, scaleY: 0.2, opacity: 0 },
@@ -491,28 +309,6 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
   return (
     <div className="intro-screen cinematic-intro" role="presentation" ref={rootRef}>
       <div className="cinematic-intro__bg" aria-hidden="true" />
-
-      <div className="cinematic-intro__atmosphere" ref={stormRef} aria-hidden="true">
-        <img
-          className="cinematic-intro__storm cinematic-intro__storm--a"
-          src={STORM_PLATE_A}
-          alt=""
-          width="1920"
-          height="1080"
-          decoding="async"
-        />
-        <img
-          className="cinematic-intro__storm cinematic-intro__storm--b"
-          src={STORM_PLATE_B}
-          alt=""
-          width="1920"
-          height="1080"
-          decoding="async"
-        />
-        <div className="cinematic-intro__storm-mask" />
-      </div>
-
-      <div className="cinematic-intro__ambient-glow" aria-hidden="true" />
       <canvas className="cinematic-intro__canvas" ref={canvasRef} aria-hidden="true" />
 
       <div className="cinematic-intro__content">
@@ -544,10 +340,6 @@ export default function CinematicIntro({ onDone }: CinematicIntroProps) {
         <span className="cinematic-intro__beam-flare" />
       </div>
       <div className="cinematic-intro__flash" aria-hidden="true" />
-
-      <button type="button" className="cinematic-intro__skip" onClick={handleFinish} aria-label="Skip website intro">
-        Skip intro
-      </button>
     </div>
   );
 }

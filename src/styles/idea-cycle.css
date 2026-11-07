@@ -1,11 +1,28 @@
-/* Changing-word glowing bulb animation. Isolated to the headline idea cycle. */
+/* ==========================================================================
+   TECHINS Changing-Word Glowing Bulb Animation
+   ========================================================================== */
+
+/* Ensure parent/ancestor container boundaries never clip the bulb's glow or drop shadows */
+.hero-title-line--cycle,
+.hero-title-line:has(.idea-cycle) {
+  overflow: visible !important;
+}
+
+.hero-title-line--cycle .hero-title-line__inner,
+.hero-title-line:has(.idea-cycle) .hero-title-line__inner {
+  overflow: visible !important;
+}
+
+.hero-title {
+  overflow: visible !important;
+}
 
 .idea-cycle {
   position: relative;
   display: inline-block;
   vertical-align: baseline;
   max-width: 100%;
-  overflow: visible;
+  overflow: visible !important;
 }
 
 .idea-cycle__sizer {
@@ -52,30 +69,31 @@
   justify-content: center;
   pointer-events: none;
   z-index: 3;
-  will-change: transform, filter;
+  will-change: transform;
   user-select: none;
 }
 
-/* Subtle incandescent background aura behind the glass filament */
-.idea-cycle__bulb::before {
-  content: '';
+/* Dedicated Incandescent Bulb Glow Layer — full spherical aura that never clips */
+.idea-cycle__bulb-glow {
   position: absolute;
-  top: 15%;
   left: 50%;
-  width: 140%;
-  height: 90%;
-  transform: translate(-50%, -10%);
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: 240%;
+  height: 150%;
+  border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(254, 178, 2, 0.45) 0%,
-    rgba(245, 130, 32, 0.18) 45%,
-    transparent 72%
+    rgba(255, 210, 60, 0.6) 0%,
+    rgba(254, 178, 2, 0.45) 30%,
+    rgba(245, 130, 32, 0.2) 58%,
+    transparent 75%
   );
-  filter: blur(4px);
+  filter: blur(8px);
+  mix-blend-mode: screen;
   pointer-events: none;
   z-index: -1;
-  border-radius: 50%;
-  opacity: 0.85;
+  opacity: 0.9;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -93,9 +111,9 @@
 }
 
 /* Subtle cinematic intensity increase while the bulb traverses */
-.idea-cycle__bulb--moving::before {
+.idea-cycle__bulb--moving .idea-cycle__bulb-glow {
   opacity: 1;
-  transform: translate(-50%, -10%) scale(1.15);
+  transform: translate(-50%, -50%) scale(1.18);
 }
 
 .idea-cycle__bulb--moving img {

@@ -233,6 +233,7 @@ export default function IdeaCycle() {
         INNOVATION
       </em>
       <span className="idea-cycle__bulb" ref={bulbRef} aria-hidden="true">
+        <span className="idea-cycle__bulb-glow" aria-hidden="true" />
         <img
           src={BULB_SRC}
           alt=""
