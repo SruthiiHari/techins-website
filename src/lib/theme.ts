@@ -11,10 +11,26 @@ export function getInitialTheme(): Theme {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+const CHROME: Record<Theme, string> = { light: '#fbfbf9', dark: '#0C120C' };
+
+/** Keeps the selected theme on the document so mobile browsers cannot recolor it. */
+export function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  // "only" opts out of Chrome/Samsung/Safari automatic darkening of the light theme.
+  root.style.colorScheme = theme === 'dark' ? 'only dark' : 'only light';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', CHROME[theme]);
+}
+
 /** Applies data-theme on <html> (no React re-render of the page tree) and persists the choice. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) || getInitialTheme());
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { applyTheme(theme); }, [theme]);
+  useEffect(() => {
+    const reapply = () => applyTheme(theme);
+    window.addEventListener('pageshow', reapply);
+    return () => window.removeEventListener('pageshow', reapply);
+  }, [theme]);
   const toggle = useCallback(() => {
     const root = document.documentElement;
     root.classList.add('theme-transition');

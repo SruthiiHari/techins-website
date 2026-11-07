@@ -108,7 +108,15 @@ export default function Layout() {
         <nav className="mobile-menu__inner" aria-label="Mobile navigation">
           <div className="mobile-menu__meta"><span className="wordmark">TECHINS</span> / Explore the ecosystem</div>
           {navItems.map((item, i) => (
-            <Link key={item.path} to={item.path} className="mobile-menu-link" style={{ transitionDelay: menuOpen ? `${i * 40}ms` : '0ms' }} tabIndex={menuOpen ? 0 : -1} aria-current={isActive(item.path) ? 'page' : undefined}>
+            <Link
+              key={item.path}
+              to={item.path}
+              className="mobile-menu-link"
+              onClick={() => setMenuOpen(false)}
+              style={{ transitionDelay: menuOpen ? `${i * 40}ms` : '0ms' }}
+              tabIndex={menuOpen ? 0 : -1}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+            >
               {item.label}
               <span className="menu-link-dot" aria-hidden="true" />
             </Link>

@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>try{var t=localStorage.getItem("techins-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}</script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbf9" />
+    <script>try{var t=localStorage.getItem("techins-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t==="dark"?"only dark":"only light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0C120C":"#fbfbf9")}catch(e){}</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/techins-mark-transparent.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Sora:wght@400;500;600;700&display=swap" />
-    <meta name="theme-color" content="#f8f9fb" />
     <meta name="description" content="TECHINS is an ecosystem connecting education, research, technology and innovation to develop knowledge, capabilities and practical solutions." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TECHINS — Where Learning Becomes IDEA.</title>

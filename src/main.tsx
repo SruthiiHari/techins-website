@@ -9,6 +9,7 @@ import './styles/sector-identity.css';
 import './styles/cinematic-intro.css';
 import './styles/cursor.css';
 import './styles/idea-cycle.css';
+import './styles/responsive.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1812,9 +1812,12 @@ body { background: var(--bg); color: var(--text); }
               0 0 0 1px rgba(250,154,2,.18);
 }
 
-/* Leading metric value: bright TECHINS orange */
+/* Leading metric value: bright TECHINS orange + enhanced prominent font size */
 .glance strong {
   color: #FA9A02 !important;
+  font-size: clamp(44px, 5.4vw, 70px) !important;
+  line-height: 1.05 !important;
+  transform: translateY(-3px);
 }
 
 /* Reduced motion: no lift, only color/border shift */
@@ -1942,13 +1945,20 @@ body { background: var(--bg); color: var(--text); }
    and orbit hover-pause behavior are the only global adjustments.
    ========================================================= */
 
-/* Statistics: make the values more prominent on desktop and mobile. */
+/* Statistics: make the values more prominent on desktop, tablets, and mobile. */
 .counter-band .counter strong {
-  font-size: clamp(72px, 9.5vw, 128px) !important;
+  font-size: clamp(96px, 11.5vw, 160px) !important;
+  line-height: 0.95 !important;
+}
+@media (max-width: 860px) {
+  .counter-band .counter strong {
+    font-size: clamp(64px, 12.5vw, 96px) !important;
+  }
 }
 @media (max-width: 560px) {
   .counter-band .counter strong {
-    font-size: clamp(42px, 12vw, 64px) !important;
+    font-size: clamp(52px, 13vw, 68px) !important;
+    transform: translateY(-4px);
   }
   .counter-band__grid {
     align-items: start;
@@ -2092,6 +2102,16 @@ body { background: var(--bg); color: var(--text); }
 
 /* Mobile-only homepage layout fixes. */
 .ecosystem-mobile-cta { display: none; }
+@media (max-width: 860px) {
+  /* On mobile and tablet screens, hide the duplicate first logo on the orange background */
+  .ecosystem-section--white .ecosystem-core .mark-img--light {
+    display: none !important;
+  }
+  .ecosystem-section--white .ecosystem-core .mark-img--dark {
+    display: block !important;
+    margin: 0 auto;
+  }
+}
 @media (max-width: 620px) {
   /* Slightly larger orbit, centered as a single system, lifted without touching the buttons. */
   .hero-section {
@@ -2145,23 +2165,28 @@ body { background: var(--bg); color: var(--text); }
   .ecosystem-map .eco-lines { display: none !important; }
   .ecosystem-map .ecosystem-core {
     align-self: center;
-    aspect-ratio: 1;
+    aspect-ratio: auto;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     flex: 0 0 auto;
     height: auto;
-    margin: 0 auto 6px;
+    margin: 0 auto 12px;
     order: -1;
     padding: 0;
     position: relative;
-    width: min(44vw, 150px);
+    width: min(34vw, 110px);
     z-index: 4;
   }
   .ecosystem-map .ecosystem-core::after { display: none !important; }
-  .ecosystem-map .ecosystem-core img {
-    display: block;
+  /* In mobile layout: remove only the first logo (light mark), keep and position the second logo */
+  .ecosystem-map .ecosystem-core .mark-img--light {
+    display: none !important;
+  }
+  .ecosystem-map .ecosystem-core .mark-img--dark {
+    display: block !important;
     height: auto;
+    margin: 0 auto;
     max-width: 100%;
     object-fit: contain;
     width: 100%;
@@ -2210,4 +2235,80 @@ body { background: var(--bg); color: var(--text); }
   .hero-visual-field { width: min(86vw, 40svh, 360px) !important; }
 
   .counter-band__grid { column-gap: 6px; }
+}
+
+/* Lock the selected theme. Mobile browsers otherwise recolor a light page when the OS is dark. */
+:root[data-theme="light"] {
+  color-scheme: only light;
+  background-color: var(--bg);
+}
+:root[data-theme="dark"] {
+  color-scheme: only dark;
+  background-color: var(--bg);
+}
+
+/* Homepage scroll cue. Sits in the hero's bottom band; smaller screens keep it in normal flow. */
+@media (min-width: 861px) {
+  .hero-section { padding-bottom: clamp(96px, 11svh, 120px); }
+}
+.hero-explore {
+  align-items: center;
+  appearance: none;
+  background: none;
+  border: 0;
+  bottom: clamp(16px, 2.4svh, 28px);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-self: center;
+  left: 0;
+  margin-inline: auto;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  width: max-content;
+  z-index: 3;
+}
+.hero-explore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+.hero-explore:hover .hero-explore__circle {
+  transform: translateY(2px);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb), .35);
+}
+.hero-explore__label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+.hero-explore__circle {
+  align-items: center;
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 46px;
+  justify-content: center;
+  width: 46px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-explore__arrow { display: block; height: 9px; width: 16px; }
+@media (max-width: 860px) {
+  .hero-explore {
+    align-self: center;
+    bottom: auto;
+    left: auto;
+    margin: clamp(10px, 2svh, 18px) auto 0;
+    position: relative;
+    right: auto;
+  }
 }
