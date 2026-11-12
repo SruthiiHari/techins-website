@@ -62,9 +62,29 @@ export default function AboutPage() {
       </section>
 
       <section id="founder" className="about-block founder-section">
+        {/* Full-section large-scale subtle orange watermark signature */}
+        <div className="founder-bg-signature" aria-hidden="true">
+          <img
+            src="/images/founder-signature.png"
+            alt=""
+            className="founder-bg-signature__img"
+            draggable={false}
+            width={1124}
+            height={384}
+          />
+        </div>
+
         <div className="founder-layout">
-          <figure className="founder-photo" data-reveal="photo">
-            <img src="/images/founder-profile.jpg" alt="Portrait of Siva K K, Founder and CEO of TECHINS" width={1024} height={1536} loading="lazy" decoding="async" />
+          <figure className="founder-photo" data-reveal="up">
+            <img
+              src="/images/founder-cutout.png"
+              alt="Portrait of Siva K K, Founder and CEO of TECHINS"
+              width={1024}
+              height={1536}
+              loading="lazy"
+              decoding="async"
+              className="founder-cutout"
+            />
           </figure>
           <div className="founder-copy">
             <h2 className="page-h2" data-lines><Lines lines={[<>Founder and <em>Leadership.</em></>]} /></h2>
@@ -79,21 +99,28 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="focus-areas">
-          <h3 className="focus-areas__title" data-reveal>Focus Areas</h3>
-          <div className="focus-grid" data-stagger="sides">
-            {founder.focusAreas.map((f) => (
-              <article className="focus-card" key={f.title}>
-                <h4>{f.title}</h4>
-                <p>{f.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
         <blockquote className="founder-philosophy" data-reveal="mask">
           <p>“{founder.philosophy}”</p>
         </blockquote>
+      </section>
+
+      {/* Focus Areas Section — immediately below Founder & Leadership */}
+      <section id="focus-areas" className="about-block focus-areas-section">
+        <div className="focus-areas__header" data-reveal="up">
+          <h2 className="page-h2 focus-areas__title" data-lines><Lines lines={[<>Focus <em>Areas.</em></>]} /></h2>
+          <p className="focus-areas__intro">
+            Strategic domains and core initiatives driving multidisciplinary innovation, research translation, and practical capability development across the TECHINS ecosystem.
+          </p>
+        </div>
+
+        <div className="focus-grid" data-stagger="sides">
+          {founder.focusAreas.map((f) => (
+            <article className="focus-card" key={f.title}>
+              <h4>{f.title}</h4>
+              <p>{f.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section id="achievements" className="about-block achievements">

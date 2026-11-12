@@ -518,7 +518,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   9. FEATURED SECTION ("Future Me")
+   9. FEATURED SECTION ("TECHINS 60")
    -------------------------------------------------------------------------- */
 @media (max-width: 899px) {
   .featured-layout {
@@ -591,7 +591,8 @@ body {
   }
 
   .founder-name {
-    font-size: clamp(22px, 5.5vw, 28px);
+    font-size: clamp(26px, 6.5vw, 36px);
+    font-weight: 600;
   }
 
   .focus-grid {
@@ -613,8 +614,26 @@ body {
   }
 
   .glance strong {
-    font-size: clamp(36px, 9vw, 48px) !important;
-    transform: translateY(-3px);
+    font-size: clamp(42px, 11vw, 54px) !important;
+    font-weight: 850 !important;
+    transform: translateY(-2px);
+  }
+
+  .glance:nth-child(6) strong {
+    font-size: clamp(32px, 8.2vw, 42px) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .glance {
+    padding: 16px 12px;
+  }
+  .glance strong {
+    font-size: clamp(34px, 9.5vw, 40px) !important;
+    font-weight: 850 !important;
+  }
+  .glance:nth-child(6) strong {
+    font-size: clamp(25px, 7vw, 29px) !important;
   }
 }
 

@@ -3,7 +3,7 @@
   <head>
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fbfbf9" />
-    <script>try{var t=localStorage.getItem("techins-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t==="dark"?"only dark":"only light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0C120C":"#fbfbf9")}catch(e){}</script>
+    <script>try{var p=new URLSearchParams(location.search).get("theme");var t=p==="light"||p==="dark"?p:localStorage.getItem("techins-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t==="dark"?"only dark":"only light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0C120C":"#fbfbf9")}catch(e){}</script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/techins-mark-transparent.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

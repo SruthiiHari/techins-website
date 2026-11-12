@@ -178,10 +178,10 @@ export const sectors: Sector[] = [
     programs: [
       {
         id: 'techins-60',
-        title: 'Future Me',
+        title: 'TECHINS 60',
         tagline: '30 Tasks • 30 Hours • 60 Days',
         text: 'A practical student development experience built around missions in discovery, thinking, research, creation, leadership and contribution.',
-        cta: 'Explore Future Me',
+        cta: 'Explore TECHINS 60',
       },
     ],
     opportunityText: 'TECHINS works with schools to create structured educational experiences that connect curriculum, real-world problems, innovation and student development.',
@@ -217,7 +217,7 @@ export const navItems: { label: string; path: string; cta?: boolean }[] = [
 /** Homepage "What We're Working On" — only initiatives named by the client. Status is shown only once confirmed. */
 export type WorkCard = { to?: string; id: string; title: string; sector: string; sectorId: SectorId; text: string; status?: string };
 export const workCards: WorkCard[] = [
-  { id: 'techins-60', title: 'Future Me', sector: 'EDUTINS', sectorId: 'edutins', text: 'A practical student development experience — 30 Tasks • 30 Hours • 60 Days.' },
+  { id: 'techins-60', title: 'TECHINS 60', sector: 'EDUTINS', sectorId: 'edutins', text: 'A practical student development experience — 30 Tasks • 30 Hours • 60 Days.' },
   { to: '/courses/foundation-x', id: 'foundation-x', title: 'Foundation X', sector: 'EDUTINS', sectorId: 'edutins', text: 'A school learning experience connecting classroom concepts with real-life observation, questioning and application.' },
   { to: '/courses/concept-to-clarity', id: 'concept-to-clarity', title: 'Concept to Clarity', sector: 'EDUTINS', sectorId: 'edutins', text: 'A structured development program for selected students in problem solving, research, innovation and communication.' },
 ];

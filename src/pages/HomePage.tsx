@@ -163,12 +163,12 @@ export default function HomePage() {
         <div className="featured-layout">
           <div>
             
-            <h2 className="light-heading" data-lines><Lines lines={['Future Me']} /></h2>
+            <h2 className="light-heading" data-lines><Lines lines={['TECHINS 60']} /></h2>
             <p className="featured-meta" data-reveal>30 Tasks <i>•</i> 30 Hours <i>•</i> 60 Days</p>
           </div>
           <div data-reveal="right">
             <p className="light-copy light-copy--wide">A structured student development experience built around practical missions in thinking, research, creation, leadership and contribution.</p>
-            <MagneticButton className="button button--light" to="/edutins#techins-60">Explore Future Me <ArrowRight size={15} /></MagneticButton>
+            <MagneticButton className="button button--light" to="/edutins#techins-60">Explore TECHINS 60 <ArrowRight size={15} /></MagneticButton>
           </div>
         </div>
       </section>
