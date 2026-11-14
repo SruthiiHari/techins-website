@@ -88,6 +88,9 @@ export function useScrollReveal(deps: unknown[] = []) {
       gsap.fromTo(el, { opacity: 0, ...fromFor(mode) }, {
         opacity: 1, x: 0, y: 0, scale: 1, duration: 0.95, ease: 'power4.out', clearProps: 'transform',
         scrollTrigger: trigger,
+        onComplete: () => {
+          el.classList.add('is-revealed');
+        },
       });
     });
 

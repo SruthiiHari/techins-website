@@ -44,7 +44,7 @@
 .sector-env .sector-hero__copy::after { content: "EDUTINS" / ""; font: 700 clamp(30px, 4.6vw, 64px)/1 var(--ui-font); height: 0; letter-spacing: .12em; overflow: hidden; pointer-events: none; visibility: hidden; white-space: nowrap; }
 
 /* ---- Framed media (in flow: always below the subtitle, never over the heading or the orbit) ---- */
-.sector-frame { aspect-ratio: 4 / 3; background: var(--bg-soft); border: 1.5px solid rgba(var(--accent-rgb), .55); border-radius: var(--r-card); box-shadow: 0 18px 44px rgba(var(--dark-rgb), .14), 0 0 0 5px rgba(var(--accent-rgb), .08); margin: clamp(22px, 2.6vw, 38px) 0 0; max-width: 620px; overflow: hidden; position: relative; width: 100%; }
+.sector-frame { aspect-ratio: 4 / 3; background: var(--bg-soft); border: 1.5px solid rgba(var(--accent-rgb), .55); border-radius: var(--r-card); box-shadow: 0 18px 44px rgba(var(--dark-rgb), .14), 0 0 0 5px rgba(var(--accent-rgb), .08); margin: clamp(16px, 1.8vw, 24px) 0 0; max-width: 620px; overflow: hidden; position: relative; width: 100%; }
 .sector-frame__inner { border-radius: inherit; inset: 0; overflow: hidden; position: absolute; }
 .sector-frame__el { display: block; height: 100%; inset: 0; object-fit: cover; pointer-events: none; position: absolute; width: 100%; }
 @media (max-width: 999px) {
@@ -64,11 +64,22 @@
    .h-ring / .h-marker, is a different component and is not touched).
    ========================================================= */
 
-/* 1 · Text block sits higher. The copy column used to be vertically CENTRED inside the hero's min-height, so its
-   position depended on viewport height and on the media height. It is now top-aligned with an explicit offset
-   below the navigation bar: heading + subtitle + media keep their internal spacing and move together. */
+/* 1 · Left-side title & image grid positioned slightly higher as a coordinated unit,
+   vertically centered with the right-side orbit visual for balanced composition. */
 @media (min-width: 1000px) {
-  .sector-env .sector-hero__copy { align-self: start; padding-top: clamp(20px, calc(7.5vw - 52px), 60px); }
+  .sector-env .sector-hero {
+    align-items: center;
+    min-height: clamp(500px, 60svh, 660px);
+  }
+  .sector-env .sector-hero__copy {
+    align-self: center;
+    padding-top: 0;
+    margin-top: clamp(-24px, -2vw, -12px);
+  }
+  .sector-env .sector-hero__visual {
+    align-self: center;
+    margin-top: clamp(-24px, -2vw, -12px);
+  }
 }
 
 /* 2 · Media frame is 12% larger in width AND height (4:3 aspect ratio, radius, border and cover-crop unchanged).
@@ -130,3 +141,53 @@
   .sector-frame .sector-frame__el[data-own="true"],
   .sector-frame[data-slideshow="loading"] .sector-frame__el[data-own="true"] { opacity: 1; }
 }
+
+/* =========================================================
+   FOUR SECTOR PAGES — DEFINITIVE VERTICAL POSITIONING & ALIGNMENT
+   (EDUTINS, RESINS, SYSTINS, INNOVINS)
+   Loaded after v10.css to guarantee exact layout application.
+   ========================================================= */
+
+/* Eliminate any CSS transform displacement from entrance animations */
+.sector-env .block-subtitle[data-reveal],
+.sector-env .block-subtitle.is-revealed {
+  transform: none !important;
+}
+
+/* 2 · Domains Section: Heading sits higher with clean spacing to content below */
+.sector-env .sector-domains {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-env .sector-domains .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+
+/* 3 · EDUTINS Programs Section: Elevated heading with consistent spacing */
+.sector-env .sector-programs {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-env .sector-programs .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+
+/* 4, 5, 6 · Sector Work Section:
+   RESINS Research, INNOVINS Projects, SYSTINS Technology, EDUTINS Deliverables */
+.sector-env .sector-work {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-env .sector-work .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+

@@ -9,33 +9,140 @@ export default function AboutPage() {
   const introRef = useGsapContext((ctx) => {
     const q = ctx.selector!;
     const small = window.matchMedia('(max-width: 800px)').matches;
-    const d = small ? 56 : 180; // clearly visible travel; the page clips sideways overflow
-    // WHY TECHINS EXISTS: right → left. WHO WE ARE: left → right. They wait until the intro / route curtain has
-    // cleared (previously they played underneath it and were never seen), then settle and stay.
-    const tl = gsap.timeline({ paused: true, defaults: { duration: 0.85, ease: 'power3.out' } });
-    tl.fromTo(q('.about-box--why'), { opacity: 0, x: d }, { opacity: 1, x: 0, clearProps: 'transform' }, 0)
-      .fromTo(q('.about-box--who'), { opacity: 0, x: -d }, { opacity: 1, x: 0, clearProps: 'transform' }, 0.18);
-    const cancel = whenStageClear(() => { tl.play(); });
-    gsap.fromTo(q('.philosophy-line'), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.16, ease: 'power3.out', scrollTrigger: { trigger: q('.about-philosophy__lines')[0], start: 'top 85%', once: true } });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const moveX = small ? 20 : 36;
+
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+    // Stage 1 (0.0s - 0.9s): Initial outlines & outer glow appearance
+    tl.fromTo(
+      q('.about-intro__visual'),
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.9, clearProps: 'transform' },
+      0
+    )
+    .fromTo(
+      q('.about-intro__box--why'),
+      { opacity: 0, scale: 0.97 },
+      { opacity: 1, scale: 1, duration: 0.85, clearProps: 'transform' },
+      0.08
+    )
+    .fromTo(
+      q('.about-intro__box--who'),
+      { opacity: 0, scale: 0.97 },
+      { opacity: 1, scale: 1, duration: 0.85, clearProps: 'transform' },
+      0.08
+    );
+
+    // Stage 2 (0.95s - 1.85s): Background reveal inside circle and both boxes simultaneously
+    tl.fromTo(
+      [q('.about-intro__portrait-bg'), q('.about-intro__box-bg')],
+      { opacity: 0 },
+      { opacity: 1, duration: 0.88, ease: 'power2.out' },
+      0.95
+    );
+
+    // Stage 3 (1.9s - 2.8s): Founder photograph reveal inside the circle
+    tl.fromTo(
+      q('.about-intro__img'),
+      { opacity: 0, scale: 0.93 },
+      { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform' },
+      1.9
+    );
+
+    // Stage 4 (2.85s - 4.0s): Coordinated text reveal inside both rectangular boxes
+    tl.fromTo(
+      q('.about-intro__box--why .about-intro__heading'),
+      { opacity: 0, x: -moveX },
+      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
+      2.85
+    )
+    .fromTo(
+      q('.about-intro__box--who .about-intro__heading'),
+      { opacity: 0, x: moveX },
+      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
+      2.85
+    )
+    .fromTo(
+      q('.about-intro__box--why .about-intro__statement'),
+      { opacity: 0, x: -moveX * 0.7 },
+      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
+      3.2
+    )
+    .fromTo(
+      q('.about-intro__box--who .about-intro__statement'),
+      { opacity: 0, x: moveX * 0.7 },
+      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
+      3.2
+    );
+
+    if (reduced) {
+      tl.progress(1);
+    }
+
+    const cancel = whenStageClear(() => {
+      if (!reduced) tl.play();
+    });
+    gsap.fromTo(
+      q('.philosophy-line'),
+      { opacity: 0, y: 26 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.16,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: q('.about-philosophy__lines')[0], start: 'top 85%', once: true },
+      }
+    );
     return cancel;
   }, []);
 
   return (
     <div className="page-content about-page" ref={ref}>
-      <section className="about-hero about-hero--photo" ref={introRef}>
-        <figure className="about-hero__photo">
-          <img src="/images/about-photo.jpg" alt="TECHINS founder receiving the Young Business Entrepreneur of the Year award at the Excellence Awards 2026" width={1280} height={854} decoding="async" />
-        </figure>
-        <div className="about-boxes">
-          <article className="about-box about-box--why">
-            <h1>Why <span className="wordmark wordmark--display">TECHINS</span> exists</h1>
-            <p className="large-copy">TECHINS brings education, research, technology and innovation into one connected ecosystem.</p>
-            <p className="body-copy">Learning becomes more meaningful when people can question what they know, investigate real problems, create and test ideas, and understand the consequences of their work. TECHINS exists to create those opportunities.</p>
+      <section className="about-intro" ref={introRef}>
+        <div className="about-intro__grid">
+          {/* Left Column: Why TECHINS exists Rectangular Box */}
+          <article className="about-intro__box about-intro__box--why">
+            <div className="about-intro__box-bg" aria-hidden="true" />
+            <div className="about-intro__box-content">
+              <h1 className="about-intro__heading">
+                Why <span className="wordmark wordmark--display">TECHINS</span> exists
+              </h1>
+              <p className="about-intro__statement">
+                <strong>TECHINS brings education, research, technology and innovation into one connected ecosystem.</strong>
+              </p>
+            </div>
           </article>
-          <article className="about-box about-box--who">
-            <h2>Who we are</h2>
-            <p className="large-copy">TECHINS is an organisation focused on developing knowledge, capabilities and practical solutions through education, research, technology and innovation.</p>
-            <p className="body-copy">Our work spans learning experiences, research activities, technology development, innovation projects and opportunities for people to learn by doing.</p>
+
+          {/* Centre Column: Circular Founder Portrait with #D57D04 Glow */}
+          <div className="about-intro__visual">
+            <div className="about-intro__halo" aria-hidden="true" />
+            <figure className="about-intro__portrait">
+              <div className="about-intro__portrait-bg" aria-hidden="true" />
+              <img
+                src="/images/founder-circular.png"
+                alt="Siva K K, Founder of TECHINS"
+                className="about-intro__img"
+                width={935}
+                height={935}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          {/* Right Column: Who we are Rectangular Box */}
+          <article className="about-intro__box about-intro__box--who">
+            <div className="about-intro__box-bg" aria-hidden="true" />
+            <div className="about-intro__box-content">
+              <h2 className="about-intro__heading">
+                Who we are
+              </h2>
+              <p className="about-intro__statement">
+                <strong>TECHINS is an organisation focused on developing knowledge, capabilities and practical solutions through education, research, technology and innovation.</strong>
+              </p>
+            </div>
           </article>
         </div>
       </section>

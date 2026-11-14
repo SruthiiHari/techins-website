@@ -1897,7 +1897,8 @@ body { background: var(--bg); color: var(--text); }
 /* Leading metric value: refined TECHINS orange + enhanced prominent font size */
 .glance strong {
   color: var(--accent-orange, #E08000) !important;
-  font-size: clamp(44px, 5.4vw, 70px) !important;
+  font-size: clamp(54px, 6vw, 82px) !important;
+  font-weight: 1000 !important;
   line-height: 1.05 !important;
   transform: translateY(-3px);
 }
@@ -2845,7 +2846,8 @@ body { background: var(--bg); color: var(--text); }
 
 /* Box 6: "Multiple" word scales harmoniously to prevent clipping or distortion */
 .glance:nth-child(6) strong {
-  font-size: clamp(48px, 5vw, 72px) !important;
+  font-size: clamp(54px, 6vw, 82px) !important;
+  font-weight: 1000 !important;
   letter-spacing: -0.035em;
   line-height: 1.08 !important;
 }
@@ -3145,3 +3147,273 @@ h1 em, h2 em, h3 em,
 .counter strong {
   color: var(--accent-orange, #E08000) !important;
 }
+
+/* ==========================================================================
+   ABOUT PAGE — THREE-COLUMN INTRODUCTION WITH RECTANGULAR BOXES &
+   CINEMATIC 4-STAGE ENTRANCE ANIMATION
+   ========================================================================== */
+
+:root {
+  --intro-surface-bg: rgba(18, 25, 18, 0.78);
+  --intro-box-border: rgba(213, 125, 4, 0.24);
+  --intro-box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="light"] {
+  --intro-surface-bg: rgba(245, 245, 240, 0.92);
+  --intro-box-border: rgba(213, 125, 4, 0.28);
+  --intro-box-shadow: 0 14px 34px rgba(12, 18, 12, 0.08);
+}
+
+.about-intro {
+  padding-top: calc(var(--nav-h, 78px) + clamp(18px, 2.6vw, 38px));
+  padding-bottom: clamp(24px, 3.2vw, 42px);
+  position: relative;
+  width: 100%;
+}
+
+.about-intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3.2vw, 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 48px);
+}
+
+/* 2. Left and Right Content — Complete Rectangular Boxes */
+.about-intro__box {
+  position: relative;
+  border-radius: var(--r-card, 16px);
+  border: 1.5px solid var(--intro-box-border);
+  box-shadow: var(--intro-box-shadow);
+  padding: clamp(24px, 2.8vw, 38px) clamp(22px, 2.6vw, 36px);
+  min-height: clamp(250px, 23vw, 290px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.about-intro__box:hover {
+  border-color: rgba(213, 125, 4, 0.45);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(213, 125, 4, 0.3);
+}
+
+:root[data-theme="light"] .about-intro__box:hover {
+  border-color: rgba(213, 125, 4, 0.55);
+  box-shadow: 0 18px 42px rgba(12, 18, 12, 0.12), 0 0 0 1px rgba(213, 125, 4, 0.35);
+}
+
+/* Background layers for circle and both boxes: EXACT MATCHING COLOUR */
+.about-intro__box-bg,
+.about-intro__portrait-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--intro-surface-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-intro__portrait-bg {
+  border-radius: 50%;
+}
+
+.about-intro__box-content {
+  position: relative;
+  z-index: 2;
+}
+
+.about-intro__box--why {
+  text-align: left;
+}
+
+.about-intro__box--who {
+  text-align: left;
+}
+
+.about-intro__heading {
+  font: 600 clamp(24px, 2.8vw, 38px) / 1.15 var(--font-display, "Playfair Display", serif);
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+}
+
+.about-intro__statement {
+  font-size: clamp(15px, 1.15vw, 17.5px);
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0;
+  max-width: 480px;
+}
+
+.about-intro__statement strong {
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* High contrast typography in both themes */
+:root[data-theme="light"] .about-intro__heading {
+  color: #0c120c;
+}
+
+:root[data-theme="light"] .about-intro__statement,
+:root[data-theme="light"] .about-intro__statement strong {
+  color: #1a221a;
+}
+
+:root[data-theme="dark"] .about-intro__heading {
+  color: #fbfbf9;
+}
+
+:root[data-theme="dark"] .about-intro__statement,
+:root[data-theme="dark"] .about-intro__statement strong {
+  color: rgba(251, 251, 249, 0.95);
+}
+
+/* 1. Founder Photograph — Circle Size and Increased Outer Glow */
+.about-intro__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 350px);
+  max-width: 350px;
+  aspect-ratio: 1 / 1;
+}
+
+/* Enlarged prominent outer glow following circular boundary with #D57D04 */
+.about-intro__halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(213, 125, 4, 0.52) 0%, rgba(213, 125, 4, 0.25) 44%, transparent 74%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-theme="light"] .about-intro__halo {
+  background: radial-gradient(circle, rgba(213, 125, 4, 0.46) 0%, rgba(213, 125, 4, 0.22) 46%, transparent 75%);
+  filter: blur(22px);
+}
+
+/* Circular portrait frame with prominent layered glow */
+.about-intro__portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+  box-shadow: 
+    0 0 0 2px rgba(213, 125, 4, 0.85),
+    0 0 32px rgba(213, 125, 4, 0.52),
+    0 0 68px rgba(213, 125, 4, 0.28),
+    0 18px 45px rgba(0, 0, 0, 0.42);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  background-color: transparent;
+}
+
+:root[data-theme="light"] .about-intro__portrait {
+  box-shadow: 
+    0 0 0 2px rgba(213, 125, 4, 0.92),
+    0 0 32px rgba(213, 125, 4, 0.52),
+    0 0 62px rgba(213, 125, 4, 0.24),
+    0 16px 36px rgba(12, 18, 12, 0.16);
+}
+
+.about-intro__portrait:hover {
+  transform: scale(1.02);
+  box-shadow: 
+    0 0 0 2.5px rgba(213, 125, 4, 0.95),
+    0 0 42px rgba(213, 125, 4, 0.65),
+    0 0 84px rgba(213, 125, 4, 0.35),
+    0 22px 52px rgba(0, 0, 0, 0.48);
+}
+
+/* Founder circular image */
+.about-intro__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-intro__visual,
+  .about-intro__box,
+  .about-intro__box-bg,
+  .about-intro__portrait-bg,
+  .about-intro__img,
+  .about-intro__heading,
+  .about-intro__statement {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   FOUR SECTOR PAGES — POSITIONING & SPACING REFINEMENTS
+   EDUTINS, RESINS, SYSTINS, INNOVINS
+   ========================================================================== */
+
+/* 1. Left-Side Content: Move title & image grid slightly upward */
+.sector-page .sector-hero__copy {
+  margin-top: clamp(-24px, -2vw, -12px);
+  padding-top: 0;
+}
+
+/* 2. Domains Section: Move heading slightly upward & refine vertical spacing to content */
+.sector-page .sector-domains {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-page .sector-domains .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+
+/* 3. EDUTINS Programs Section: Move heading slightly upward with proper spacing */
+.sector-page .sector-programs {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-page .sector-programs .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+
+/* 4, 5, 6. RESINS Research, INNOVINS Projects, SYSTINS Technology:
+   Move section title slightly upward & improve spacing to content below */
+.sector-page .sector-work {
+  padding-top: clamp(14px, 1.8vw, 24px) !important;
+  padding-bottom: clamp(24px, 3.2vw, 44px) !important;
+  margin-top: 0 !important;
+}
+
+.sector-page .sector-work .block-subtitle {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.5vw, 20px) !important;
+}
+
