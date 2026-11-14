@@ -68,11 +68,93 @@ body { background: var(--bg); color: var(--text); }
 :root[data-theme="dark"] .site-nav { background: rgba(12,18,12,.78); }
 :root[data-theme="dark"] .mobile-menu { background: var(--bg); }
 :root[data-theme="dark"] .orbit-label, :root[data-theme="dark"] .ecosystem-core { background: var(--surface); }
-:root[data-theme="dark"] .button--blue, .button--light { color: var(--dark); }
-.button--blue { color: var(--dark); }
-.button--light { background: var(--accent); }
-.button--blue:hover { background: var(--text); color: var(--bg); }
-.button--outline:hover { background: var(--text); color: var(--bg); }
+/* ==========================================================================
+   TECHINS BRAND-BLUE BUTTON SYSTEM
+   Exact TECHINS Logo Blue: #0073DC | Hover: #005FB8 | Active: #00529E
+   Text: Pure White (#FFFFFF)
+   ========================================================================== */
+
+.button {
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--ui-font, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(12px, 1.05vw, 13px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: clamp(12px, 1.3vw, 14px) clamp(22px, 2.2vw, 30px);
+  min-height: clamp(44px, 4.2vw, 48px);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 115, 220, 0.45), 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Primary Brand Blue Button (Both Light and Dark themes) */
+.button--blue,
+.button--brand-blue {
+  background-color: #0073DC !important;
+  border-color: #0073DC !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(0, 115, 220, 0.32);
+}
+
+.button--blue:hover,
+.button--brand-blue:hover {
+  background-color: #005FB8 !important;
+  border-color: #005FB8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 24px rgba(0, 115, 220, 0.42);
+  transform: translateY(-2px);
+}
+
+.button--blue:active,
+.button--brand-blue:active {
+  background-color: #00529E !important;
+  border-color: #00529E !important;
+  color: #ffffff !important;
+  transform: translateY(0);
+}
+
+/* Light button (e.g. inside dark or blue banner section) */
+.button--light {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0C120C !important;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.button--light:hover {
+  background-color: #f0f0ea !important;
+  border-color: #f0f0ea !important;
+  color: #0C120C !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.button--outline:hover {
+  background: var(--text);
+  color: var(--bg);
+}
 
 /* ---- Ambient background ---- */
 .site-shell { position: relative; }
@@ -943,11 +1025,93 @@ body { background: var(--bg); color: var(--text); }
 :root[data-theme="dark"] .site-nav { background: rgba(12,18,12,.78); }
 :root[data-theme="dark"] .mobile-menu { background: var(--bg); }
 :root[data-theme="dark"] .orbit-label, :root[data-theme="dark"] .ecosystem-core { background: var(--surface); }
-:root[data-theme="dark"] .button--blue, .button--light { color: var(--dark); }
-.button--blue { color: var(--dark); }
-.button--light { background: var(--accent); }
-.button--blue:hover { background: var(--text); color: var(--bg); }
-.button--outline:hover { background: var(--text); color: var(--bg); }
+/* ==========================================================================
+   TECHINS BRAND-BLUE BUTTON SYSTEM
+   Exact TECHINS Logo Blue: #0073DC | Hover: #005FB8 | Active: #00529E
+   Text: Pure White (#FFFFFF)
+   ========================================================================== */
+
+.button {
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--ui-font, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(12px, 1.05vw, 13px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: clamp(12px, 1.3vw, 14px) clamp(22px, 2.2vw, 30px);
+  min-height: clamp(44px, 4.2vw, 48px);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform .25s cubic-bezier(.4, 0, .2, 1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 115, 220, 0.45), 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Primary Brand Blue Button (Both Light and Dark themes) */
+.button--blue,
+.button--brand-blue {
+  background-color: #0073DC !important;
+  border-color: #0073DC !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(0, 115, 220, 0.32);
+}
+
+.button--blue:hover,
+.button--brand-blue:hover {
+  background-color: #005FB8 !important;
+  border-color: #005FB8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 24px rgba(0, 115, 220, 0.42);
+  transform: translateY(-2px);
+}
+
+.button--blue:active,
+.button--brand-blue:active {
+  background-color: #00529E !important;
+  border-color: #00529E !important;
+  color: #ffffff !important;
+  transform: translateY(0);
+}
+
+/* Light button (e.g. inside dark or blue banner section) */
+.button--light {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0C120C !important;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.button--light:hover {
+  background-color: #f0f0ea !important;
+  border-color: #f0f0ea !important;
+  color: #0C120C !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.button--outline:hover {
+  background: var(--text);
+  color: var(--bg);
+}
 
 /* ---- Ambient background ---- */
 .site-shell { position: relative; }

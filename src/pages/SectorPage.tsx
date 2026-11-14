@@ -147,7 +147,7 @@ export default function SectorPage({ sectorId }: { sectorId: SectorId }) {
           <h2 className="collab__title"><span className="collab__title-inner">Collaborate</span></h2>
           <div className="collab__action">
             <p className="collab__text">{sector.opportunityText}</p>
-            <MagneticButton className="button button--blue collab__button" to={sector.ctaTo}>{sector.ctaLabel} <ArrowRight size={15} /></MagneticButton>
+            <MagneticButton className="button button--blue collab__button" to={sector.ctaTo}>{sector.ctaLabel}</MagneticButton>
           </div>
         </div>
       </section>

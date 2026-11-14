@@ -52,7 +52,7 @@ export default function HomePage() {
           </h1>
           <p className="hero-intro">We connect education, research, technology and innovation to help people learn, investigate, build and contribute.</p>
           <div className="hero-actions">
-            <MagneticButton className="text-link" to="/join">Work With Us <ArrowRight size={15} /></MagneticButton>
+            <MagneticButton className="button button--blue" to="/join">Work With Us</MagneticButton>
           </div>
         </div>
         <div className="hero-visual-field">
@@ -123,7 +123,7 @@ export default function HomePage() {
         </div>
         <EcosystemMap />
         <div className="ecosystem-mobile-cta">
-          <MagneticButton className="button button--outline" to="/what-we-do">Explore All Sectors <ArrowRight size={15} /></MagneticButton>
+          <MagneticButton className="button button--blue" to="/what-we-do">Explore All Sectors</MagneticButton>
         </div>
       </section>
 
@@ -168,7 +168,7 @@ export default function HomePage() {
           </div>
           <div data-reveal="right">
             <p className="light-copy light-copy--wide">A structured student development experience built around practical missions in thinking, research, creation, leadership and contribution.</p>
-            <MagneticButton className="button button--light" to="/edutins#techins-60">Explore TECHINS 60 <ArrowRight size={15} /></MagneticButton>
+            <MagneticButton className="button button--light" to="/edutins#techins-60">Explore TECHINS 60</MagneticButton>
           </div>
         </div>
       </section>

@@ -64,7 +64,7 @@ export function CourseDetailPage() {
         <h2>Programme outcome</h2>
         <p>{course.outcome}</p>
         <div className="course-outcome__actions">
-          <MagneticButton className="button button--blue" to={`/contact?audience=students&subject=${encodeURIComponent(course.name)}`}>Enquire about {course.name} <ArrowRight size={15} /></MagneticButton>
+          <MagneticButton className="button button--blue" to={`/contact?audience=students&subject=${encodeURIComponent(course.name)}`}>Enquire about {course.name}</MagneticButton>
           <MagneticButton className="text-link" to="/contact?audience=schools">Bring it to your institution <ArrowRight size={15} /></MagneticButton>
         </div>
       </section>

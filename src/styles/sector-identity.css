@@ -24,8 +24,30 @@
 
 .sector-env[data-sector] .sector-wordmark { color: var(--accent-ink); }
 .sector-env[data-sector] .sector-subtitle { color: var(--accent-ink); }
-.sector-env[data-sector] .button--blue, .sector-env[data-sector] .collab__button { background: var(--accent); color: var(--on-accent); }
-.sector-env[data-sector] .button--blue:hover, .sector-env[data-sector] .collab__button:hover { background: var(--text); color: var(--bg); }
+.sector-env[data-sector] .button--blue,
+.sector-env[data-sector] .collab__button {
+  background-color: #0073DC !important;
+  border-color: #0073DC !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(0, 115, 220, 0.32) !important;
+}
+
+.sector-env[data-sector] .button--blue:hover,
+.sector-env[data-sector] .collab__button:hover {
+  background-color: #005FB8 !important;
+  border-color: #005FB8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 24px rgba(0, 115, 220, 0.42) !important;
+  transform: translateY(-2px);
+}
+
+.sector-env[data-sector] .button--blue:active,
+.sector-env[data-sector] .collab__button:active {
+  background-color: #00529E !important;
+  border-color: #00529E !important;
+  color: #ffffff !important;
+  transform: translateY(0);
+}
 .sector-env[data-sector] .text-link, .sector-env[data-sector] .work-more a { color: var(--accent-ink); }
 
 /* ---- Hero: LEFT = heading, subtitle, framed media · RIGHT = orbit ---- */
