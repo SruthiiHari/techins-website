@@ -19,10 +19,10 @@ const HERO_RINGS: { id: string; size: number; dur: number; reverse: boolean; sec
 ];
 
 const SECTOR_LOGOS: Record<string, string> = {
-  EDUTINS: '/images/sectors/orbit-edutins-mark.png',
-  SYSTINS: '/images/sectors/orbit-systins-mark.png',
-  INNOVINS: '/images/sectors/orbit-innovins-mark.png',
-  RESINS: '/images/sectors/orbit-resins-mark.png',
+  EDUTINS: '/images/sectors/orbit-edutins-mark.webp',
+  SYSTINS: '/images/sectors/orbit-systins-mark.webp',
+  INNOVINS: '/images/sectors/orbit-innovins-mark.webp',
+  RESINS: '/images/sectors/orbit-resins-mark.webp',
 };
 
 export default function HomePage() {
@@ -70,7 +70,7 @@ export default function HomePage() {
                         height="58"
                         decoding="async"
                       />
-                      <span className="h-marker__label" aria-hidden="true">{id}</span>
+                      <span className="h-marker__label" aria-hidden="true">{id.charAt(0) + id.slice(1).toLowerCase()}</span>
                     </span>
                   </Link>
                 </div>

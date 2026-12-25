@@ -10,7 +10,7 @@ export const homeCounters: Stat[] = [
 
 export const glanceStats: Stat[] = [
   { value: 250, suffix: '+', label: 'Student Community Members' },
-  { value: 12, suffix: '+', label: 'Internship Opportunities Facilitated' },
+  { value: 50, suffix: '+', label: 'Internship Opportunities Facilitated' },
   { value: 5, suffix: '+', label: 'Projects Supported / Developed' },
   { value: 25, prefix: '₹', suffix: 'K+', label: 'Documented Initiative Revenue' },
   { value: 5, suffix: '+', label: 'Flagship Innovation Projects' },

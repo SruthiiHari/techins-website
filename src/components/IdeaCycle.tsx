@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap, prefersReducedMotion, whenStageClear } from '@/lib/gsap';
 
 const WORDS = ['IDEA', 'INNOVATION', 'INVENTION'] as const;
-const BULB_SRC = '/images/techins-bulb.png';
+const BULB_SRC = '/images/techins-bulb.webp';
 
 const HOLD = 2.0;       // Phase 1 & 5: Exact 2.0s hold
 const CONCEAL = 1.25;   // Phase 2: Disappearance Right to Left

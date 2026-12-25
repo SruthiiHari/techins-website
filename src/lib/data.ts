@@ -190,7 +190,7 @@ export const sectors: Sector[] = [
       { name: 'TECHINS School Program', status: 'Program architecture' },
       { name: 'TECHINS Curriculum Research', text: 'Research and development of curriculum for Classes 6–12, including Class 6–12 books under development.', status: 'Active research' },
       { name: 'Online Courses', status: 'Planned / in development' },
-      { name: 'TECHINS Internship Ecosystem', text: 'Internship opportunities connecting students with practical work. 12 internship opportunities facilitated.', status: 'Active' },
+      { name: 'TECHINS Internship Ecosystem', text: 'Internship opportunities connecting students with practical work. 50+ internship opportunities facilitated.', status: 'Active' },
     ] },
     approachBoxTitle: 'EDUTINS Approach',
     ctaLabel: 'Collaborate with EDUTINS',
@@ -283,6 +283,11 @@ export const footerColumns: { heading: string; links: { label: string; to: strin
   ] },
 ];
 export const legalLabels = ['Privacy Policy', 'Terms of Use', 'Disclaimer'];
+export const legalLinks: { label: string; to: string }[] = [
+  { label: 'Privacy Policy', to: '/privacy' },
+  { label: 'Terms of Use', to: '/terms' },
+  { label: 'Disclaimer', to: '/disclaimer' },
+];
 
 /* ---------- About ---------- */
 export const founder = {

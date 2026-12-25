@@ -10,74 +10,22 @@ export default function AboutPage() {
     const q = ctx.selector!;
     const small = window.matchMedia('(max-width: 800px)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const moveX = small ? 20 : 36;
+
+    // These nodes used to fade in from opacity 0 on a paused timeline that waited
+    // for the intro curtain. That left the two boxes and the circular portrait
+    // blank after the curtain cleared. Keep them painted immediately; only a
+    // short settle runs once the stage is clear.
+    const visible = q('.about-intro__visual, .about-intro__box, .about-intro__box-bg, .about-intro__portrait-bg, .about-intro__img, .about-intro__heading, .about-intro__statement');
+    gsap.set(visible, { opacity: 1 });
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-
-    // Stage 1 (0.0s - 0.9s): Initial outlines & outer glow appearance
-    tl.fromTo(
-      q('.about-intro__visual'),
-      { opacity: 0, scale: 0.94 },
-      { opacity: 1, scale: 1, duration: 0.9, clearProps: 'transform' },
-      0
-    )
-    .fromTo(
-      q('.about-intro__box--why'),
-      { opacity: 0, scale: 0.97 },
-      { opacity: 1, scale: 1, duration: 0.85, clearProps: 'transform' },
-      0.08
-    )
-    .fromTo(
-      q('.about-intro__box--who'),
-      { opacity: 0, scale: 0.97 },
-      { opacity: 1, scale: 1, duration: 0.85, clearProps: 'transform' },
-      0.08
-    );
-
-    // Stage 2 (0.95s - 1.85s): Background reveal inside circle and both boxes simultaneously
-    tl.fromTo(
-      [q('.about-intro__portrait-bg'), q('.about-intro__box-bg')],
-      { opacity: 0 },
-      { opacity: 1, duration: 0.88, ease: 'power2.out' },
-      0.95
-    );
-
-    // Stage 3 (1.9s - 2.8s): Founder photograph reveal inside the circle
-    tl.fromTo(
-      q('.about-intro__img'),
-      { opacity: 0, scale: 0.93 },
-      { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform' },
-      1.9
-    );
-
-    // Stage 4 (2.85s - 4.0s): Coordinated text reveal inside both rectangular boxes
-    tl.fromTo(
-      q('.about-intro__box--why .about-intro__heading'),
-      { opacity: 0, x: -moveX },
-      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
-      2.85
-    )
-    .fromTo(
-      q('.about-intro__box--who .about-intro__heading'),
-      { opacity: 0, x: moveX },
-      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
-      2.85
-    )
-    .fromTo(
-      q('.about-intro__box--why .about-intro__statement'),
-      { opacity: 0, x: -moveX * 0.7 },
-      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
-      3.2
-    )
-    .fromTo(
-      q('.about-intro__box--who .about-intro__statement'),
-      { opacity: 0, x: moveX * 0.7 },
-      { opacity: 1, x: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform' },
-      3.2
-    );
-
-    if (reduced) {
-      tl.progress(1);
+    if (!reduced) {
+      tl.fromTo(
+        q('.about-intro__visual, .about-intro__box'),
+        { y: small ? 8 : 12 },
+        { y: 0, duration: 0.35, clearProps: 'transform' },
+        0
+      );
     }
 
     const cancel = whenStageClear(() => {
@@ -121,7 +69,7 @@ export default function AboutPage() {
             <figure className="about-intro__portrait">
               <div className="about-intro__portrait-bg" aria-hidden="true" />
               <img
-                src="/images/founder-circular.png"
+                src="/images/founder-circular.webp"
                 alt="Siva K K, Founder of TECHINS"
                 className="about-intro__img"
                 width={935}
@@ -172,7 +120,7 @@ export default function AboutPage() {
         {/* Full-section large-scale subtle orange watermark signature */}
         <div className="founder-bg-signature" aria-hidden="true">
           <img
-            src="/images/founder-signature.png"
+            src="/images/founder-signature.webp"
             alt=""
             className="founder-bg-signature__img"
             draggable={false}
@@ -184,7 +132,7 @@ export default function AboutPage() {
         <div className="founder-layout">
           <figure className="founder-photo" data-reveal="up">
             <img
-              src="/images/founder-cutout.png"
+              src="/images/founder-cutout.webp"
               alt="Portrait of Siva K K, Founder and CEO of TECHINS"
               width={1024}
               height={1536}

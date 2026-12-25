@@ -6,6 +6,7 @@ import SectorPage from '@/pages/SectorPage';
 import { CoursesPage, CourseDetailPage } from '@/pages/CoursesPage';
 import JoinPage from '@/pages/JoinPage';
 import ContactPage from '@/pages/ContactPage';
+import { PrivacyPage, TermsPage, DisclaimerPage } from '@/pages/LegalPage';
 
 export default function App() {
   return (
@@ -23,6 +24,9 @@ export default function App() {
           <Route path="/insights" element={<Navigate to="/courses" replace />} />
           <Route path="/join" element={<JoinPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/disclaimer" element={<DisclaimerPage />} />
           {/* Retired routes → their new home under the locked navigation */}
           <Route path="/research" element={<Navigate to="/resins" replace />} />
           <Route path="/technology" element={<Navigate to="/systins" replace />} />

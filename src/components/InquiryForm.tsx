@@ -8,7 +8,6 @@ import {
   enquiryLabel,
   openMailFallback,
   sendEnquiry,
-  type EmailJSExtras,
   type Payload,
 } from '@/lib/submit';
 
@@ -16,9 +15,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error';
 
 /**
  * Audience-specific enquiry form (students / schools / researchers / organisations).
- * Google Apps Script payload is unchanged — all audience field values are serialised into `message`.
- * EmailJS extras are extracted separately from FormData and passed as the third arg to sendEnquiry;
- * they are NOT added to the Google payload.
+ * All audience field values are serialised into `message` for Google Apps Script.
  */
 export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject?: string }) {
   const [status, setStatus] = useState<Status>('idle');
@@ -44,8 +41,9 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
         if (v) lines.push(`${f.label}: ${v}`);
       }),
     );
+    if (data.get('consent')) lines.push('Consent to be contacted: Yes');
 
-    // ── Build the Google Apps Script payload (contract with backend/Code.gs — unchanged) ──
+    // ── Build the Google Apps Script payload ───────────────────────────────────────────────
     const who = get(spec.keys.org) || get(spec.keys.name);
     const payload: Payload = {
       name:         get(spec.keys.name),
@@ -55,42 +53,7 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
       enquiryType:  enquiryLabel(spec.enquiry),
       subject:      `${spec.categoryLabel}${subject ? ` — ${subject}` : ''} — ${who}`.slice(0, 200),
       message:      lines.join('\n').slice(0, 5000),
-    };
-
-    // ── Build EmailJS-only extras (NOT sent to Google) ───────────────────────────────────────
-    //
-    // Field name mapping from inquiryForms.ts:
-    //   class_year   ← classYear        (students)
-    //   location     ← location         (all audiences)
-    //   website      ← website          (schools / researchers / organisations)
-    //   interest     ← interestedIn     (students/schools/organisations checkboxes)
-    //                  interests        (students secondary checkboxes)
-    //                  expertise        (researchers checkboxes)
-    //                  collabOn         (researchers checkboxes)
-    //                  topics           (organisations checkboxes)
-    //   experience   ← experience       (students radio)
-    //   participation← participation    (students radio) / format (schools radio)
-    //   source_page  ← window.location
-    //
-    // Values for checkbox groups are joined with ", " via getAll().
-    // For `interest` we collect from every possible checkbox field name and concatenate non-empty ones.
-    // Empty strings are fine — the EmailJS template renders them as blank.
-    const interestParts = [
-      getAll('interestedIn'),
-      getAll('interests'),
-      getAll('expertise'),
-      getAll('collabOn'),
-      getAll('topics'),
-    ].filter(Boolean).join('; ');
-
-    const extras: EmailJSExtras = {
-      class_year:    get('classYear'),
-      location:      get('location'),
-      website:       get('website'),
-      interest:      interestParts,
-      experience:    get('experience'),
-      participation: get('participation') || get('format'),   // students use 'participation', schools use 'format'
-      source_page:   window.location.pathname + window.location.search,
+      company_fax:  get('company_fax'),
     };
 
     // ── Fallback: no endpoint configured ────────────────────────────────────────────────────
@@ -106,7 +69,7 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
     setError('');
     setStatus('sending');
     try {
-      await sendEnquiry(payload, file, extras);
+      await sendEnquiry(payload, file);
       setStatus('sent');
       form.reset();
       setFileName('');
@@ -176,6 +139,12 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
           </div>
         </fieldset>
       ))}
+      <div className="hp-field" aria-hidden="true">
+        <label>
+          Company Fax
+          <input name="company_fax" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        </label>
+      </div>
       <div className="pf pf--wide">
         <span className="pf__label">Attachment <em>(Optional)</em></span>
         <span className="file-drop">
@@ -195,7 +164,7 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
       </div>
       <div id="portal-status" className="form-status" aria-live="polite">
         {status === 'mailto' && (
-          <p>Your email app should have opened with this enquiry ready to send to {CONTACT_EMAIL}. If nothing opened, write to us directly at that address.</p>
+          <p>Your email app should have opened with this enquiry ready to send to {CONTACT_EMAIL}.{fileName ? ` Please attach "${fileName}" to the email manually — attachments cannot be sent through the email-app fallback.` : ''} If nothing opened, write to us directly at that address.</p>
         )}
         {status === 'error' && (
           <p className="form-status--error">{error || `Your enquiry could not be sent. Please try again, or email ${CONTACT_EMAIL}.`}</p>

@@ -18,6 +18,7 @@ function doPost(e) {
   try {
     lock.waitLock(20000);
     var data = parseSubmission_(e);
+    if (data.company_fax) return json_({ ok: true });
     validate_(data);
 
     // 1. Attachment first: if it fails we stop and report an error (no row, no false success).
@@ -56,6 +57,7 @@ function parseSubmission_(e) {
   ['name', 'email', 'phone', 'organisation', 'enquiryType', 'subject', 'message'].forEach(function (k) {
     out[k] = String(raw[k] == null ? '' : raw[k]).trim();
   });
+  out.company_fax = String(raw.company_fax == null ? '' : raw.company_fax).trim();
   out.attachment = raw.attachment && raw.attachment.data ? raw.attachment : null;
   return out;
 }

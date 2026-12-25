@@ -19,9 +19,8 @@ import {
  * Contact page — generic enquiry form (no ?audience= param).
  *
  * Submission flow (shared with InquiryForm via submit.ts):
- *  1. POST JSON to Google Apps Script (VITE_CONTACT_ENDPOINT) — primary data store.
- *  2. On confirmed { ok: true }: EmailJS notification fires (non-blocking; failure is logged only).
- *  3. On Google failure: error state shown; EmailJS is NOT called.
+ *  - POST JSON to Google Apps Script (VITE_CONTACT_ENDPOINT), which saves the enquiry,
+ *    stores any attachment in Drive, and sends email notification.
  *
  * When VITE_CONTACT_ENDPOINT is empty the form falls back to opening the visitor's email app.
  * Audience-specific forms (?audience=…) are rendered by <InquiryForm> and never reach this handler.
@@ -80,16 +79,11 @@ export default function ContactPage() {
       enquiryType:  typeLabel,
       subject:      String(data.get('subject')      ?? ''),
       message:      String(data.get('message')      ?? ''),
-    };
-
-    // EmailJS extras available from the generic form fields.
-    // source_page is passed so the template knows this came from the generic contact form.
-    const extras = {
-      source_page: window.location.pathname + window.location.search,
+      company_fax:  String(data.get('company_fax')  ?? ''),
     };
 
     try {
-      await sendEnquiry(payload, file, extras);
+      await sendEnquiry(payload, file);
       setStatus('sent');
       form.reset();
       setFileName('');
@@ -141,6 +135,12 @@ export default function ContactPage() {
               </label>
               <label className="field"><span>Subject</span><input name="subject" type="text" defaultValue={initialSubject} required /></label>
               <label className="field"><span>Message</span><textarea name="message" rows={6} required /></label>
+              <div className="hp-field" aria-hidden="true">
+                <label>
+                  Company Fax
+                  <input name="company_fax" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                </label>
+              </div>
               <label className="field field--file">
                 <span>Attachment <em>(Optional)</em></span>
                 <span className="file-drop"><Paperclip size={16} aria-hidden="true" /><span className="file-drop__name">{fileName || 'Choose a file (PDF, Office, image, CSV or text — up to 5 MB)'}</span>
@@ -150,7 +150,7 @@ export default function ContactPage() {
                 <button className="button button--blue" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send Enquiry'}</button>
               </div>
               <div id="form-status" className="form-status" aria-live="polite">
-                {status === 'mailto' && <p>Your email app should have opened with this enquiry ready to send to {CONTACT_EMAIL}.{fileName ? ` Please attach "${fileName}" there — browsers can't attach files to email automatically.` : ''} If nothing opened, write to us directly at that address.</p>}
+                {status === 'mailto' && <p>Your email app should have opened with this enquiry ready to send to {CONTACT_EMAIL}.{fileName ? ` Please attach "${fileName}" to the email manually — attachments cannot be sent through the email-app fallback.` : ''} If nothing opened, write to us directly at that address.</p>}
                 {status === 'error' && <p className="form-status--error">{errorMessage || `Your enquiry could not be sent. Please try again, or email ${CONTACT_EMAIL}.`}</p>}
               </div>
             </form>

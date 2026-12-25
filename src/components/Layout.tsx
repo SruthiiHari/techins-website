@@ -5,7 +5,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '@/lib/theme';
 import AmbientBackground from '@/components/AmbientBackground';
-import { navItems, footerColumns, legalLabels, CONTACT_EMAIL, WEBSITE, BRAND_LINE } from '@/lib/data';
+import { navItems, footerColumns, legalLinks, CONTACT_EMAIL, WEBSITE, BRAND_LINE } from '@/lib/data';
 import { useScrollProgress, useScrolled, usePageTop, jumpScroll } from '@/lib/hooks';
 
 const INTRO_KEY = 'techins-intro-seen';
@@ -62,6 +62,19 @@ export default function Layout() {
     document.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
   }, [menuOpen]);
+
+  // Keep canonical URL accurate for each route without changing document.title logic
+  useEffect(() => {
+    const cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+    const href = `https://techins.in${cleanPath}`;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', href);
+  }, [location.pathname]);
 
   // Move focus to the page on navigation for keyboard / screen-reader users
   useEffect(() => {
@@ -144,7 +157,7 @@ export default function Layout() {
             ))}
             <div className="footer-legal">
               <h2>Legal</h2>
-              <ul>{legalLabels.map((l) => <li key={l}><span>{l}</span></li>)}</ul>
+              <ul>{legalLinks.map((l) => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}</ul>
             </div>
           </div>
         </div>

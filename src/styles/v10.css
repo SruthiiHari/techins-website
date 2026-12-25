@@ -653,10 +653,10 @@ body { background: var(--bg); color: var(--text); }
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .hero-robot::before {
-  background: url("/images/robot-light-landscape.png") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
+  background: url("/images/robot-light-landscape.webp") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
   mix-blend-mode: multiply; opacity: .62; position: absolute;
 }
-:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.png"); mix-blend-mode: lighten; opacity: .6; }
+:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.webp"); mix-blend-mode: lighten; opacity: .6; }
 @media (max-width: 860px) {
   .hero-robot {
     height: 52%; left: 0; top: auto; width: 100%;
@@ -664,8 +664,8 @@ body { background: var(--bg); color: var(--text); }
     mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
     -webkit-mask-composite: source-over; mask-composite: add;
   }
-  .hero-robot::before { background: url("/images/robot-light-portrait.png") 100% 18% / cover no-repeat; }
-  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+  .hero-robot::before { background: url("/images/robot-light-portrait.webp") 100% 18% / cover no-repeat; }
+  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.webp"); }
 }
 
 /* ---- 2. About hero: photo left, the two existing boxes right ---- */
@@ -685,7 +685,7 @@ body { background: var(--bg); color: var(--text); }
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
 }
 .contact-hero__robot::before {
-  background: url("/images/robot-dark-landscape.png") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
+  background: url("/images/robot-dark-landscape.webp") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
 }
 @media (max-width: 800px) {
   .contact-hero { padding-bottom: calc(clamp(32px, 4vw, 56px) + 44vw); }
@@ -919,18 +919,18 @@ body { background: var(--bg); color: var(--text); }
 
 /* ---- Contact hero: theme-aware robot image ---- */
 .contact-hero__robot::before {
-  background-image: url("/images/robot-light-landscape.png");
+  background-image: url("/images/robot-light-landscape.webp");
   mix-blend-mode: multiply;
   opacity: .55;
 }
 :root[data-theme="dark"] .contact-hero__robot::before {
-  background-image: url("/images/robot-dark-landscape.png");
+  background-image: url("/images/robot-dark-landscape.webp");
   mix-blend-mode: lighten;
   opacity: .6;
 }
 @media (max-width: 800px) {
-  .contact-hero__robot::before { background-image: url("/images/robot-light-portrait.png"); }
-  :root[data-theme="dark"] .contact-hero__robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+  .contact-hero__robot::before { background-image: url("/images/robot-light-portrait.webp"); }
+  :root[data-theme="dark"] .contact-hero__robot::before { background-image: url("/images/robot-dark-portrait.webp"); }
 }
 
 
@@ -1609,10 +1609,10 @@ body { background: var(--bg); color: var(--text); }
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .hero-robot::before {
-  background: url("/images/robot-light-landscape.png") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
+  background: url("/images/robot-light-landscape.webp") calc(100% + 8vw) 50% / auto 100% no-repeat; content: ""; filter: blur(3px); inset: -12px;
   mix-blend-mode: multiply; opacity: .62; position: absolute;
 }
-:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.png"); mix-blend-mode: lighten; opacity: .6; }
+:root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-landscape.webp"); mix-blend-mode: lighten; opacity: .6; }
 @media (max-width: 860px) {
   .hero-robot {
     height: 52%; left: 0; top: auto; width: 100%;
@@ -1620,8 +1620,8 @@ body { background: var(--bg); color: var(--text); }
     mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 82%, transparent 100%);
     -webkit-mask-composite: source-over; mask-composite: add;
   }
-  .hero-robot::before { background: url("/images/robot-light-portrait.png") 100% 18% / cover no-repeat; }
-  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.png"); }
+  .hero-robot::before { background: url("/images/robot-light-portrait.webp") 100% 18% / cover no-repeat; }
+  :root[data-theme="dark"] .hero-robot::before { background-image: url("/images/robot-dark-portrait.webp"); }
 }
 
 /* ---- 2. About hero: photo left, the two existing boxes right ---- */
@@ -1641,7 +1641,7 @@ body { background: var(--bg); color: var(--text); }
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 52%, #000 100%);
 }
 .contact-hero__robot::before {
-  background: url("/images/robot-dark-landscape.png") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
+  background: url("/images/robot-dark-landscape.webp") right center / cover no-repeat; content: ""; inset: 0; mix-blend-mode: lighten; position: absolute;
 }
 @media (max-width: 800px) {
   .contact-hero { padding-bottom: calc(clamp(32px, 4vw, 56px) + 44vw); }
@@ -2121,7 +2121,7 @@ body { background: var(--bg); color: var(--text); }
 }
 .hero-robot::before,
 :root[data-theme="dark"] .hero-robot::before {
-  background: url("/images/hero-client.jpg") 62% 50% / cover no-repeat;
+  background: url("/images/hero-client.webp") 62% 50% / cover no-repeat;
   filter: none; inset: 0; mix-blend-mode: normal;
 }
 /* Light: lifted into the light palette (lower contrast, slightly desaturated) */
@@ -2140,7 +2140,7 @@ body { background: var(--bg); color: var(--text); }
     -webkit-mask-composite: source-over; mask-composite: add;
   }
   .hero-robot::before,
-  :root[data-theme="dark"] .hero-robot::before { background: url("/images/hero-client.jpg") 72% 50% / cover no-repeat; }
+  :root[data-theme="dark"] .hero-robot::before { background: url("/images/hero-client.webp") 72% 50% / cover no-repeat; }
 }
 
 /* ---- Ecosystem: sector emblems replace the travelling dots ---- */

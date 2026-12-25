@@ -17,7 +17,7 @@ const connectors: Record<string, string> = {
 };
 
 /** Sector emblem artwork (client logos, emblem only — cropped from the supplied files). */
-const markSrc = (id: string) => `/images/sectors/${id}-mark.png`;
+const markSrc = (id: string) => `/images/sectors/${id}-mark.webp`;
 
 /**
  * Per-sector timing (seconds from the scroll trigger firing).

@@ -10,10 +10,10 @@ type Media = { id: SectorId; src: string; position: string };
  * existing /public/media/sectors/*.jpg assets.
  */
 const SEQUENCE: Media[] = [
-  { id: 'edutins', src: '/media/sectors/edutins.jpg', position: '50% 50%' },
-  { id: 'resins', src: '/media/sectors/resins.jpg', position: '50% 45%' },
-  { id: 'systins', src: '/media/sectors/systins.jpg', position: '50% 45%' },
-  { id: 'innovins', src: '/media/sectors/innovins.jpg', position: '50% 40%' },
+  { id: 'edutins', src: '/media/sectors/edutins.webp', position: '50% 50%' },
+  { id: 'resins', src: '/media/sectors/resins.webp', position: '50% 45%' },
+  { id: 'systins', src: '/media/sectors/systins.webp', position: '50% 45%' },
+  { id: 'innovins', src: '/media/sectors/innovins.webp', position: '50% 40%' },
 ];
 
 /**
