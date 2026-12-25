@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +17,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Report dependency audit
+        run: |
+          npm audit --json > npm-audit.json || true
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e 'for (const p of ["npm-audit.json","npm-audit-production.json"]) {const a=require("./"+p); console.log(p, a.metadata?.vulnerabilities); for (const [n,v] of Object.entries(a.vulnerabilities||{})) if (["high","critical"].includes(v.severity)) console.log(n,v.severity, JSON.stringify(v.fixAvailable));}'
       - run: npm run typecheck
       - run: npm run build
         env:
@@ -24,8 +29,9 @@ jobs:
       - run: npm run lint
       - name: Install isolated browser test tooling
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
-          npx playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/techins-qa" --no-save --package-lock=false playwright@1.51.1
+          ln -s "$RUNNER_TEMP/techins-qa/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/techins-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Test routes, responsive navigation and mocked forms
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/techins-preview.log 2>&1 &
@@ -35,6 +41,9 @@ jobs:
         if: always()
         with:
           name: responsive-qa-screenshots
-          path: qa-screenshots/
+          path: |
+            qa-screenshots/
+            npm-audit.json
+            npm-audit-production.json
           if-no-files-found: ignore
           retention-days: 7
