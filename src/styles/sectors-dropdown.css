@@ -1,0 +1,229 @@
+/* ==========================================================================
+   TECHINS — Sectors Dropdown & Mobile Accordion
+   Tokens used: --accent, --accent-orange, --bg, --surface, --text, --muted,
+                --line, --r-card, --ui-font
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESKTOP — wrapper that keeps position:relative for the panel anchor
+   -------------------------------------------------------------------------- */
+.sectors-dropdown-group {
+  display: contents; /* transparent wrapper — doesn't break flex layout */
+}
+
+.sectors-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   2. DESKTOP — trigger button
+   The button shares .nav-link styles (defined in index.css / responsive.css)
+   We only add what a plain <button> needs on top of those.
+   -------------------------------------------------------------------------- */
+.sectors-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* inherit nav-link font/colour/padding from existing rules */
+}
+
+/* Suppress the sliding underline on the trigger — the panel heading takes that role */
+.sectors-trigger::after {
+  display: none !important;
+}
+
+/* When a sector page is active, colour the trigger with the accent */
+.sectors-trigger.nav-link--active {
+  color: var(--accent-orange, #E08000) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DESKTOP — chevron icon
+   -------------------------------------------------------------------------- */
+.sectors-chevron {
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--muted);
+  position: relative;
+  top: 1px;
+}
+
+.sectors-trigger:hover .sectors-chevron,
+.sectors-trigger[aria-expanded="true"] .sectors-chevron {
+  color: var(--accent-orange, #E08000);
+}
+
+.sectors-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   4. DESKTOP — floating panel
+   -------------------------------------------------------------------------- */
+.sectors-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  width: 260px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card, 18px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 18px 18px 14px;
+  z-index: 100;
+
+  /* hidden state */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.2s;
+}
+
+.sectors-panel--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+  transition:
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+/* Dark theme: slightly lighter surface so the panel lifts off the dark bg */
+:root[data-theme="dark"] .sectors-panel {
+  background: #1a241a;
+  border-color: rgba(183, 183, 183, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   5. DESKTOP — panel heading
+   -------------------------------------------------------------------------- */
+.sectors-panel__heading {
+  font-family: var(--ui-font, 'Plus Jakarta Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-orange, #E08000);
+  margin: 0 0 12px 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   6. DESKTOP — 2-column link grid
+   -------------------------------------------------------------------------- */
+.sectors-panel__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.sectors-panel__item {
+  display: block;
+  font-family: var(--ui-font, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  padding: 9px 10px;
+  border-radius: 10px;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.sectors-panel__item:hover,
+.sectors-panel__item:focus-visible {
+  background: rgba(var(--accent-rgb, 224, 128, 0), 0.1);
+  color: var(--accent-orange, #E08000);
+  outline: none;
+}
+
+.sectors-panel__item:focus-visible {
+  outline: 2px solid var(--accent-orange, #E08000);
+  outline-offset: 1px;
+}
+
+.sectors-panel__item--active {
+  color: var(--accent-orange, #E08000);
+  background: rgba(var(--accent-rgb, 224, 128, 0), 0.08);
+}
+
+:root[data-theme="dark"] .sectors-panel__item:hover,
+:root[data-theme="dark"] .sectors-panel__item:focus-visible {
+  background: rgba(var(--accent-rgb, 229, 131, 0), 0.14);
+}
+
+:root[data-theme="dark"] .sectors-panel__item--active {
+  background: rgba(var(--accent-rgb, 229, 131, 0), 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   7. MOBILE — Sectors accordion trigger
+   Inherits .mobile-menu-link base; we add the chevron layout.
+   -------------------------------------------------------------------------- */
+.mobile-sectors-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  /* font/size/padding come from .mobile-menu-link in responsive.css */
+}
+
+.mobile-menu-link--active {
+  color: var(--accent-orange, #E08000) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. MOBILE — accordion panel
+   -------------------------------------------------------------------------- */
+.mobile-sectors-accordion {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-sectors-accordion--open {
+  /* 4 items × ~56px each — generous ceiling so transition feels instant */
+  max-height: 280px;
+}
+
+.mobile-sector-link {
+  display: flex;
+  align-items: center;
+  font-family: var(--ui-font, sans-serif);
+  font-size: clamp(16px, 4.4vw, 21px);
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: clamp(10px, 2.6vw, 13px) 0 clamp(10px, 2.6vw, 13px) clamp(18px, 5vw, 28px);
+  border-top: 1px solid var(--line);
+  transition: color 0.2s ease;
+}
+
+.mobile-sector-link:hover,
+.mobile-sector-link:focus-visible {
+  color: var(--accent-orange, #E08000);
+  outline: none;
+}
+
+.mobile-sector-link:focus-visible {
+  outline: 2px solid var(--accent-orange, #E08000);
+  outline-offset: 2px;
+}
+
+.mobile-sector-link--active {
+  color: var(--accent-orange, #E08000);
+}

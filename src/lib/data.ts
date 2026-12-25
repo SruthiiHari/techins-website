@@ -205,13 +205,18 @@ export function getSector(id: string | undefined): Sector | undefined {
 export const navItems: { label: string; path: string; cta?: boolean }[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  { label: 'Edutins', path: '/edutins' },
-  { label: 'Resins', path: '/resins' },
-  { label: 'Innovins', path: '/innovins' },
-  { label: 'Systins', path: '/systins' },
+  // 'Sectors' dropdown is rendered separately — see sectorNavItems below
   { label: 'Courses', path: '/courses' },
   { label: 'Join TECHINS', path: '/join', cta: true },
   { label: 'Contact', path: '/contact' },
+];
+
+/** The four sector links shown inside the "Sectors" dropdown, in display order. */
+export const sectorNavItems: { label: string; path: string }[] = [
+  { label: 'Edutins',  path: '/edutins'  },
+  { label: 'Resins',   path: '/resins'   },
+  { label: 'Innovins', path: '/innovins' },
+  { label: 'Systins',  path: '/systins'  },
 ];
 
 /** Homepage "What We're Working On" — only initiatives named by the client. Status is shown only once confirmed. */
