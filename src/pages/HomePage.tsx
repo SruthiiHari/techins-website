@@ -1,15 +1,13 @@
 import TechinsMark from '@/components/TechinsMark';
-import IdeaCycle from '@/components/IdeaCycle';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import EcosystemMap from '@/components/EcosystemMap';
 import MagneticButton from '@/components/MagneticButton';
 import ProcessFlow from '@/components/ProcessFlow';
 import Lines from '@/components/Lines';
-import Marquee from '@/components/Marquee';
 import CounterBand from '@/components/Counter';
 import { homeCounters } from '@/lib/content';
-import { useScrollReveal, useGsapContext, gsap, whenStageClear } from '@/lib/gsap';
+import { useScrollReveal } from '@/lib/gsap';
 import { approachFlow, audiences, operatingCycle, workCards } from '@/lib/data';
 
 /** Exactly two orbital rings; the four sectors share them (two per ring, opposite sides) so labels never meet. */
@@ -27,20 +25,9 @@ const SECTOR_LOGOS: Record<string, string> = {
 
 export default function HomePage() {
   const revealRef = useScrollReveal();
-  const heroRef = useGsapContext((ctx) => {
-    const q = ctx.selector!;
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo(q('.hero-title-line__inner'), { yPercent: 135, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.09, delay: 0.1 })
-      .fromTo(q('.hero-brand, .hero-intro, .hero-actions'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, '-=0.65')
-      .fromTo(q('.hero-visual-core'), { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' }, '-=0.9');
-
-    const cancel = whenStageClear(() => { tl.play(); });
-    return cancel;
-  }, []);
-
   return (
     <div ref={revealRef}>
-      <section className="hero-section" ref={heroRef}>
+      <section className="hero-section">
         <div className="hero-robot" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
@@ -48,9 +35,9 @@ export default function HomePage() {
           <h1 className="hero-title">
             <span className="hero-title-line"><span className="hero-title-line__inner">Where Learning</span></span>
             <span className="hero-title-line"><span className="hero-title-line__inner">Becomes</span></span>
-            <span className="hero-title-line hero-title-line--cycle"><span className="hero-title-line__inner"><IdeaCycle /></span></span>
+            <span className="hero-title-line hero-title-line--cycle"><span className="hero-title-line__inner"><em className="idea-display hero-title-static">Innovation.</em></span></span>
           </h1>
-          <p className="hero-intro">We connect education, research, technology and innovation to help people learn, investigate, build and contribute.</p>
+          <p className="hero-intro">Education, research, technology and innovation — connected to help people learn, investigate, build and contribute.</p>
           <div className="hero-actions">
             <MagneticButton className="button button--blue" to="/join">Work With Us</MagneticButton>
           </div>
@@ -81,14 +68,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Marquee />
-
       <section id="what-is-techins" className="statement-section">
         <div className="statement-layout">
           <h2 className="page-h2" data-lines><Lines lines={['What is', <span key="t" className="wordmark wordmark--display">TECHINS?</span>]} /></h2>
           <div data-reveal="left">
             <p className="large-copy">TECHINS is an ecosystem connecting education, research, technology and innovation to develop knowledge, capabilities and practical solutions.</p>
-            <p className="body-copy">We connect education, research, technology and innovation to help people learn, investigate, build and contribute.</p>
           </div>
         </div>
       </section>
@@ -101,9 +85,6 @@ export default function HomePage() {
           <p className="heading-note" data-reveal="right">TECHINS brings together four connected areas of work. Each addresses a different part of the journey—from developing people and knowledge to building technology and creating practical solutions.</p>
         </div>
         <EcosystemMap />
-        <div className="ecosystem-mobile-cta">
-          <MagneticButton className="button button--blue" to="/what-we-do">Explore All Sectors</MagneticButton>
-        </div>
       </section>
 
       <section id="how-it-works" className="how-section">
@@ -124,7 +105,7 @@ export default function HomePage() {
           <p className="heading-note" data-reveal="right">Explore selected programs, research, technology and innovation projects developed through TECHINS.</p>
         </div>
         <div className="work-grid" data-stagger="sides">
-          {workCards.map((card) => (
+          {workCards.filter((card) => card.id !== 'techins-60').map((card) => (
             <Link className="work-card" to={card.to ?? `/${card.sectorId}#${card.id}`} key={card.id}>
               <small>{card.sector}</small>
               <h3>{card.title}</h3>

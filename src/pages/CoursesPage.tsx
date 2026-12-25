@@ -1,6 +1,7 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Lines from '@/components/Lines';
+import NotFoundPage from '@/pages/NotFoundPage';
 import MagneticButton from '@/components/MagneticButton';
 import { useScrollReveal } from '@/lib/gsap';
 import { courses, coursesIntro, getCourse } from '@/lib/courses';
@@ -36,7 +37,7 @@ export function CourseDetailPage() {
   const { slug } = useParams();
   const course = getCourse(slug);
   const ref = useScrollReveal([slug]);
-  if (!course) return <Navigate to="/courses" replace />;
+  if (!course) return <NotFoundPage />;
   return (
     <div className="page-content course-detail" ref={ref} key={course.slug}>
       <section className="page-hero courses-hero">

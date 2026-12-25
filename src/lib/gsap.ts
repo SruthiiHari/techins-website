@@ -10,7 +10,7 @@ export const prefersReducedMotion = () =>
 export function useGsapContext(callback: (ctx: gsap.Context, scope: HTMLDivElement) => void | (() => void), deps: unknown[] = []) {
   const scopeRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!scopeRef.current || prefersReducedMotion()) return;
+    if (!scopeRef.current || typeof window === 'undefined' || prefersReducedMotion() || !window.matchMedia('(min-width: 900px) and (pointer: fine)').matches) return;
     let cleanup: void | (() => void);
     const ctx = gsap.context((self) => { cleanup = callback(self, scopeRef.current!); }, scopeRef);
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh());

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Stat } from '@/lib/content';
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 899px), (pointer: coarse)').matches;
 const fmt = (s: Stat, n: number) => `${s.prefix ?? ''}${Math.round(n)}${s.suffix ?? ''}`;
 
 /** Counts 0 → final once, when scrolled into view (fast ease-out), then stops. Final value is the SSR/no-JS/reduced-motion value. */

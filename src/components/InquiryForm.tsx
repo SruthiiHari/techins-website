@@ -52,9 +52,15 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
       organisation: get(spec.keys.org).slice(0, 200),
       enquiryType:  enquiryLabel(spec.enquiry),
       subject:      `${spec.categoryLabel}${subject ? ` — ${subject}` : ''} — ${who}`.slice(0, 200),
-      message:      lines.join('\n').slice(0, 5000),
+      message:      lines.join('\n'),
       company_fax:  get('company_fax'),
     };
+
+    if (payload.message.length > 5000) {
+      setError('Your combined responses exceed 5,000 characters. Please shorten the longer answers.');
+      setStatus('error');
+      return;
+    }
 
     // ── Fallback: no endpoint configured ────────────────────────────────────────────────────
     if (!ENDPOINT) { openMailFallback(payload); setStatus('mailto'); return; }
@@ -130,7 +136,7 @@ export default function InquiryForm({ spec, subject }: { spec: FormSpec; subject
                         {f.options!.map((o) => <option key={o} value={o}>{o}</option>)}
                       </select>
                     ) : (
-                      <input name={f.name} type={f.type} required={f.required} maxLength={200} />
+                      <input name={f.name} type={f.type} required={f.required} maxLength={f.name === spec.keys.name ? 120 : f.name === spec.keys.phone ? 40 : 200} />
                     )}
                   </label>
                 )}

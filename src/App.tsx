@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import NotFoundPage from '@/pages/NotFoundPage';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import SectorPage from '@/pages/SectorPage';
@@ -34,7 +35,7 @@ export default function App() {
           <Route path="/programs" element={<Navigate to="/edutins" replace />} />
           <Route path="/what-we-do" element={<Navigate to="/#sectors" replace />} />
           <Route path="/partnerships" element={<Navigate to="/join" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

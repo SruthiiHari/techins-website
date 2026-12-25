@@ -1,41 +1,30 @@
 import TechinsMark from '@/components/TechinsMark';
-import CinematicIntro from '@/components/CinematicIntro';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '@/lib/theme';
 import AmbientBackground from '@/components/AmbientBackground';
 import { navItems, sectorNavItems, footerColumns, legalLinks, CONTACT_EMAIL, WEBSITE, BRAND_LINE } from '@/lib/data';
-import { useScrollProgress, useScrolled, usePageTop, jumpScroll } from '@/lib/hooks';
+import { useScrollProgress, useScrolled, usePageTop } from '@/lib/hooks';
 
-const INTRO_KEY = 'techins-intro-seen';
+import { applyRouteMetadata } from '@/lib/seo';
 
 export default function Layout() {
-  const [introVisible, setIntroVisible] = useState(() => {
-    try { return sessionStorage.getItem(INTRO_KEY) !== '1'; } catch { return true; }
-  });
   const [menuOpen, setMenuOpen] = useState(false);
   const [sectorsOpen, setSectorsOpen] = useState(false);
   const [mobileSectorsOpen, setMobileSectorsOpen] = useState(false);
-  const [routeChanging, setRouteChanging] = useState(false);
   const location = useLocation();
-  const firstRender = useRef(true);
+  const previousPath = useRef(location.pathname);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const sectorsRef = useRef<HTMLDivElement>(null);
   const sectorsTriggerRef = useRef<HTMLButtonElement>(null);
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrollProgress = useScrollProgress();
   const scrolled = useScrolled();
   const { theme, toggle } = useTheme();
   usePageTop();
 
   const closeSectors = useCallback(() => setSectorsOpen(false), []);
-
-  const closeIntro = () => {
-    try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* storage unavailable */ }
-    setIntroVisible(false);
-  };
 
   // Close sectors dropdown on outside click or Escape
   useEffect(() => {
@@ -49,22 +38,22 @@ export default function Layout() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onPointer); };
   }, [sectorsOpen, closeSectors]);
 
-  // Page transition curtain + scroll reset (skipped on first load, which has the intro)
+  // Route changes must not cover content or override browser history restoration.
   useEffect(() => {
     setMenuOpen(false);
     setSectorsOpen(false);
-    if (firstRender.current) { firstRender.current = false; return; }
-    // Always scroll the destination page to the top on any route change.
-    // usePageTop (in hooks.ts) handles the same via useLayoutEffect, but this
-    // belt-and-suspenders call ensures it wins even if the browser's own scroll
-    // restoration fires after the layout effect on early navigations.
-    if (!location.hash) {
-      jumpScroll(0);
-    }
-    setRouteChanging(true);
-    const timer = window.setTimeout(() => setRouteChanging(false), 760);
-    return () => window.clearTimeout(timer);
+    setMobileSectorsOpen(false);
   }, [location.pathname, location.hash]);
+
+  // Release the mobile scroll lock if the viewport crosses the desktop breakpoint.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) { setMenuOpen(false); setMobileSectorsOpen(false); }
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
 
   // Mobile menu: scroll lock, Escape, focus containment
   useEffect(() => {
@@ -73,7 +62,7 @@ export default function Layout() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setMenuOpen(false); toggleRef.current?.focus(); return; }
       if (e.key !== 'Tab' || !menuRef.current) return;
-      const focusables = [toggleRef.current, ...Array.from(menuRef.current.querySelectorAll<HTMLElement>('a, button'))].filter(Boolean) as HTMLElement[];
+      const focusables = [toggleRef.current, ...Array.from(menuRef.current.querySelectorAll<HTMLElement>('a, button'))].filter((element): element is HTMLElement => element !== null && element.tabIndex >= 0);
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -83,27 +72,18 @@ export default function Layout() {
     return () => { document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); };
   }, [menuOpen]);
 
-  // Keep canonical URL accurate for each route without changing document.title logic
   useEffect(() => {
-    const cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
-    const href = `https://techins.in${cleanPath}`;
-    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', href);
+    applyRouteMetadata(location.pathname);
   }, [location.pathname]);
 
-  // Move focus to the page on navigation for keyboard / screen-reader users
   useEffect(() => {
-    if (firstRender.current) return;
+    if (previousPath.current === location.pathname) return;
+    previousPath.current = location.pathname;
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [location.pathname]);
 
   const isHome = location.pathname === '/';
-  const isActive = (path: string) => (path === '/' ? isHome : location.pathname === path);
+  const isActive = (path: string) => path === '/courses' ? location.pathname === path || location.pathname.startsWith('/courses/') : location.pathname === path;
   const isSectorActive = ['/edutins', '/resins', '/innovins', '/systins'].includes(location.pathname);
 
   return (
@@ -111,14 +91,6 @@ export default function Layout() {
       <AmbientBackground theme={theme} />
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
-      {introVisible && <CinematicIntro onDone={closeIntro} />}
-      {routeChanging && (
-        <div className="route-wipe" aria-hidden="true">
-          <span />
-          <TechinsMark className="route-wipe__logo" alt="" />
-        </div>
-      )}
-
       <header className={`site-nav ${scrolled || !isHome ? 'site-nav--scrolled' : ''}`}>
         <Link to="/" className="brand-lockup" aria-label="TECHINS home">
           <TechinsMark alt="TECHINS" />
@@ -132,19 +104,13 @@ export default function Layout() {
                 <div
                   ref={sectorsRef}
                   className="sectors-dropdown"
-                  onMouseEnter={() => {
-                    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-                    setSectorsOpen(true);
-                  }}
-                  onMouseLeave={() => {
-                    hoverTimerRef.current = setTimeout(() => setSectorsOpen(false), 150);
-                  }}
+
                 >
                   <button
                     ref={sectorsTriggerRef}
                     className={`nav-link sectors-trigger ${isSectorActive ? 'nav-link--active' : ''}`}
                     aria-expanded={sectorsOpen}
-                    aria-haspopup="true"
+                    aria-controls="desktop-sector-links"
                     onClick={() => setSectorsOpen((o) => !o)}
                   >
                     Sectors
@@ -153,8 +119,8 @@ export default function Layout() {
 
                   <div
                     className={`sectors-panel ${sectorsOpen ? 'sectors-panel--open' : ''}`}
-                    role="menu"
-                    aria-label="Sectors"
+                    id="desktop-sector-links"
+                    aria-hidden={!sectorsOpen}
                   >
                     <p className="sectors-panel__heading" aria-hidden="true">Sectors</p>
                     <div className="sectors-panel__grid">
@@ -162,7 +128,7 @@ export default function Layout() {
                         <NavLink
                           key={s.path}
                           to={s.path}
-                          role="menuitem"
+                          tabIndex={sectorsOpen ? 0 : -1}
                           className={`sectors-panel__item ${location.pathname === s.path ? 'sectors-panel__item--active' : ''}`}
                           onClick={closeSectors}
                         >
@@ -193,13 +159,12 @@ export default function Layout() {
         </button>
       </header>
 
-      <div id="mobile-menu" ref={menuRef} className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
+      <div id="mobile-menu" aria-hidden={!menuOpen} ref={menuRef} className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
       <nav className="mobile-menu__inner" aria-label="Mobile navigation">
           <div className="mobile-menu__meta"><span className="wordmark">TECHINS</span> / Explore the ecosystem</div>
-          {navItems.map((item, i) => {
+          {navItems.map((item) => {
             // Insert Sectors accordion before Courses in mobile menu
             const insertSectors = item.label === 'Courses';
-            const baseDelay = insertSectors ? i * 40 : i * 40;
             return (
               <span key={item.path}>
                 {insertSectors && (
@@ -208,13 +173,13 @@ export default function Layout() {
                       className={`mobile-menu-link mobile-sectors-trigger ${isSectorActive ? 'mobile-menu-link--active' : ''}`}
                       onClick={() => setMobileSectorsOpen((o) => !o)}
                       aria-expanded={mobileSectorsOpen}
-                      style={{ transitionDelay: menuOpen ? `${(i - 1) * 40}ms` : '0ms' }}
+                      aria-controls="mobile-sector-links"
                       tabIndex={menuOpen ? 0 : -1}
                     >
                       Sectors
                       <ChevronDown size={16} className={`sectors-chevron ${mobileSectorsOpen ? 'sectors-chevron--open' : ''}`} aria-hidden="true" />
                     </button>
-                    <div className={`mobile-sectors-accordion ${mobileSectorsOpen ? 'mobile-sectors-accordion--open' : ''}`}>
+                    <div id="mobile-sector-links" aria-hidden={!mobileSectorsOpen} className={`mobile-sectors-accordion ${mobileSectorsOpen ? 'mobile-sectors-accordion--open' : ''}`}>
                       {sectorNavItems.map((s) => (
                         <Link
                           key={s.path}
@@ -234,7 +199,6 @@ export default function Layout() {
                   to={item.path}
                   className={`mobile-menu-link ${item.cta ? 'mobile-menu-link--cta' : ''}`}
                   onClick={() => setMenuOpen(false)}
-                  style={{ transitionDelay: menuOpen ? `${baseDelay}ms` : '0ms' }}
                   tabIndex={menuOpen ? 0 : -1}
                   aria-current={isActive(item.path) ? 'page' : undefined}
                 >

@@ -89,7 +89,6 @@ export function PrivacyPage() {
           ],
           bullets: [
             'localStorage ("techins-theme"): remembers your selected light or dark theme preference.',
-            'sessionStorage ("techins-intro-seen"): remembers that the opening animation has already played during your current browser session.',
           ],
         },
         {

@@ -52,7 +52,7 @@ export default function EcosystemMap() {
     if (!map) return;
 
     /* ── Reduced-motion: reveal everything instantly, no animation ── */
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 899px), (pointer: coarse)').matches;
     if (reduced) {
       map.querySelectorAll<HTMLElement>('.ecosystem-core').forEach((el) => {
         el.style.opacity = '1';
