@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,4 +19,22 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+        env:
+          VITE_CONTACT_ENDPOINT: https://example.invalid/techins-qa
       - run: npm run lint
+      - name: Install isolated browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test routes, responsive navigation and mocked forms
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/techins-preview.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          node scripts/launch-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-qa-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

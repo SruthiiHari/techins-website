@@ -32,7 +32,7 @@ export default function ContactPage() {
   const ref = useScrollReveal();
   const [params] = useSearchParams();
   const audienceParam = params.get('audience') as AudienceId | null;
-  const spec = audienceParam && audienceParam in inquiryForms ? inquiryForms[audienceParam] : null;
+  const spec = audienceParam && Object.prototype.hasOwnProperty.call(inquiryForms, audienceParam) ? inquiryForms[audienceParam] : null;
   const requestedType = params.get('enquiry');
   const initialType = enquiryTypes.some((t) => t.value === requestedType) ? (requestedType as string) : '';
   const initialSubject = params.get('subject') ?? '';
@@ -119,12 +119,12 @@ export default function ContactPage() {
             <>
               <form key={params.toString()} className="contact-form contact-form--modern" onSubmit={onSubmit} aria-describedby="form-status">
               <div className="field-row">
-                <label className="field"><span>Full Name</span><input name="name" type="text" autoComplete="name" required /></label>
-                <label className="field"><span>Email Address</span><input name="email" type="email" autoComplete="email" required /></label>
+                <label className="field"><span>Full Name</span><input name="name" type="text" autoComplete="name" maxLength={120} required /></label>
+                <label className="field"><span>Email Address</span><input name="email" type="email" autoComplete="email" maxLength={200} required /></label>
               </div>
               <div className="field-row">
-                <label className="field"><span>Phone Number <em>(Optional)</em></span><input name="phone" type="tel" autoComplete="tel" /></label>
-                <label className="field"><span>Organisation / Institution <em>(Optional)</em></span><input name="organisation" type="text" autoComplete="organization" /></label>
+                <label className="field"><span>Phone Number <em>(Optional)</em></span><input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
+                <label className="field"><span>Organisation / Institution <em>(Optional)</em></span><input name="organisation" type="text" autoComplete="organization" maxLength={200} /></label>
               </div>
               <label className="field">
                 <span>What is your enquiry about?</span>
@@ -133,8 +133,8 @@ export default function ContactPage() {
                   {enquiryTypes.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                 </select>
               </label>
-              <label className="field"><span>Subject</span><input name="subject" type="text" defaultValue={initialSubject} required /></label>
-              <label className="field"><span>Message</span><textarea name="message" rows={6} required /></label>
+              <label className="field"><span>Subject</span><input name="subject" type="text" defaultValue={initialSubject.slice(0, 200)} maxLength={200} required /></label>
+              <label className="field"><span>Message</span><textarea name="message" rows={6} maxLength={5000} required /></label>
               <div className="hp-field" aria-hidden="true">
                 <label>
                   Company Fax

@@ -30,7 +30,7 @@ function doPost(e) {
     if (!sheet) throw new Error('Sheet "' + CONFIG.SHEET_NAME + '" not found.');
     sheet.appendRow([
       new Date(), safe_(data.name), safe_(data.email), safe_(data.phone), safe_(data.organisation),
-      safe_(data.enquiryType), safe_(data.subject), safe_(data.message), att.name, att.url, 'New'
+      safe_(data.enquiryType), safe_(data.subject), safe_(data.message), safe_(att.name), att.url, 'New'
     ]);
 
     // 3. Notification: a mail failure must not lose an enquiry that is already saved.
@@ -53,6 +53,7 @@ function parseSubmission_(e) {
   if (!e || !e.postData || !e.postData.contents) throw userError_('Empty submission.');
   var raw;
   try { raw = JSON.parse(e.postData.contents); } catch (x) { throw userError_('Invalid submission.'); }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw userError_('Invalid submission.');
   var out = {};
   ['name', 'email', 'phone', 'organisation', 'enquiryType', 'subject', 'message'].forEach(function (k) {
     out[k] = String(raw[k] == null ? '' : raw[k]).trim();
@@ -76,6 +77,7 @@ function saveAttachment_(a, d) {
   var name = String(a.name || 'attachment').replace(/[^\w.\- ]+/g, '_').slice(0, 120);
   var ext = (name.split('.').pop() || '').toLowerCase();
   if (CONFIG.ALLOWED_EXT.indexOf(ext) === -1) throw userError_('This file type is not accepted.');
+  if (typeof a.data !== 'string' || a.data.length > Math.ceil(CONFIG.MAX_FILE_BYTES / 3) * 4) throw userError_('The attachment is larger than 5 MB or invalid.');
   var bytes;
   try { bytes = Utilities.base64Decode(String(a.data)); } catch (x) { throw userError_('The attachment could not be read.'); }
   if (!bytes.length) throw userError_('The attachment is empty.');

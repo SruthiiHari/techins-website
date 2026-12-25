@@ -45,6 +45,16 @@ export default function Layout() {
     setMobileSectorsOpen(false);
   }, [location.pathname, location.hash]);
 
+  // Release the mobile scroll lock if the viewport crosses the desktop breakpoint.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) { setMenuOpen(false); setMobileSectorsOpen(false); }
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  }, []);
+
   // Mobile menu: scroll lock, Escape, focus containment
   useEffect(() => {
     if (!menuOpen) return;

@@ -97,5 +97,14 @@ export async function sendEnquiry(
 }
 
 export function openMailFallback(payload: Payload): void {
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.message)}`;
+  const body = [
+    'Name: ' + payload.name,
+    'Email: ' + payload.email,
+    ...(payload.phone ? ['Phone: ' + payload.phone] : []),
+    ...(payload.organisation ? ['Organisation: ' + payload.organisation] : []),
+    'Enquiry type: ' + payload.enquiryType,
+    '',
+    payload.message,
+  ].join('\n');
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
 }
