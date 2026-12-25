@@ -1,4 +1,5 @@
 import TechinsMark from '@/components/TechinsMark';
+import CinematicIntro from '@/components/CinematicIntro';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
@@ -9,7 +10,12 @@ import { useScrollProgress, useScrolled, usePageTop } from '@/lib/hooks';
 
 import { applyRouteMetadata } from '@/lib/seo';
 
+const INTRO_KEY = 'techins-intro-seen';
+
 export default function Layout() {
+  const [introVisible, setIntroVisible] = useState(() => {
+    try { return sessionStorage.getItem(INTRO_KEY) !== '1'; } catch { return true; }
+  });
   const [menuOpen, setMenuOpen] = useState(false);
   const [sectorsOpen, setSectorsOpen] = useState(false);
   const [mobileSectorsOpen, setMobileSectorsOpen] = useState(false);
@@ -25,6 +31,11 @@ export default function Layout() {
   usePageTop();
 
   const closeSectors = useCallback(() => setSectorsOpen(false), []);
+
+  const closeIntro = useCallback(() => {
+    try { sessionStorage.setItem(INTRO_KEY, '1'); } catch { /* storage unavailable */ }
+    setIntroVisible(false);
+  }, []);
 
   // Close sectors dropdown on outside click or Escape
   useEffect(() => {
@@ -91,6 +102,7 @@ export default function Layout() {
       <AmbientBackground theme={theme} />
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+      {introVisible && <CinematicIntro onDone={closeIntro} />}
       <header className={`site-nav ${scrolled || !isHome ? 'site-nav--scrolled' : ''}`}>
         <Link to="/" className="brand-lockup" aria-label="TECHINS home">
           <TechinsMark alt="TECHINS" />
