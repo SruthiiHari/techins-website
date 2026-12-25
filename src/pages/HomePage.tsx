@@ -79,27 +79,6 @@ export default function HomePage() {
           ))}
           <div className="hero-visual-core" aria-hidden="true"><TechinsMark /><span className="wordmark hero-visual-core__name">TECHINS</span></div>
         </div>
-        <button
-          type="button"
-          className="hero-explore"
-          aria-label="Explore TECHINS"
-          onClick={() => {
-            const target = document.getElementById('what-is-techins');
-            if (!target) return;
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-          }}
-        >
-          <span className="hero-explore__label">Explore</span>
-          <span className="hero-explore__circle" aria-hidden="true">
-            <svg className="hero-explore__arrow" viewBox="0 0 18 10" fill="none">
-              <path d="M2.5 2.5 9 8 15.5 2.5" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <svg className="hero-explore__arrow" viewBox="0 0 18 10" fill="none">
-              <path d="M2.5 2.5 9 8 15.5 2.5" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </button>
       </section>
 
       <Marquee />
