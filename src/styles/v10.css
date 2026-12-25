@@ -3221,13 +3221,26 @@ h1 em, h2 em, h3 em,
 }
 
 .nav-link--cta:hover,
-.nav-link--cta.nav-link--active {
+.nav-link--cta:focus-visible {
   background: var(--accent-orange, #E08000) !important;
-  color: #fff !important;
+  color: #000 !important;
+}
+
+.nav-link--cta:focus-visible {
+  outline: 2px solid var(--accent-orange, #E08000) !important;
+  outline-offset: 3px;
 }
 
 .nav-link.nav-link--active {
   color: var(--accent-orange, #E08000) !important;
+}
+
+.nav-link.nav-link--cta:active,
+.nav-link.nav-link--cta.nav-link--active,
+.nav-link.nav-link--cta.nav-link--active:hover,
+.nav-link.nav-link--cta.nav-link--active:focus-visible {
+  background: var(--accent-orange, #E08000) !important;
+  color: #000 !important;
 }
 
 .nav-link::after {

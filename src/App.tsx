@@ -6,6 +6,7 @@ import AboutPage from '@/pages/AboutPage';
 import SectorPage from '@/pages/SectorPage';
 import { CoursesPage, CourseDetailPage } from '@/pages/CoursesPage';
 import JoinPage from '@/pages/JoinPage';
+import ParticipatePage from '@/pages/ParticipatePage';
 import ContactPage from '@/pages/ContactPage';
 import { PrivacyPage, TermsPage, DisclaimerPage } from '@/pages/LegalPage';
 
@@ -24,6 +25,12 @@ export default function App() {
           <Route path="/courses/:slug" element={<CourseDetailPage />} />
           <Route path="/insights" element={<Navigate to="/courses" replace />} />
           <Route path="/join" element={<JoinPage />} />
+          <Route path="/students" element={<ParticipatePage pageId="students" />} />
+          <Route path="/internships" element={<ParticipatePage pageId="internships" />} />
+          <Route path="/campus-ambassador" element={<ParticipatePage pageId="campus-ambassador" />} />
+          <Route path="/contributors" element={<ParticipatePage pageId="contributors" />} />
+          <Route path="/careers" element={<ParticipatePage pageId="careers" />} />
+          <Route path="/research-collaboration" element={<ParticipatePage pageId="research-collaboration" />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

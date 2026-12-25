@@ -56,20 +56,21 @@ export function PrivacyPage() {
         {
           heading: 'Information Collected Through Forms',
           paragraphs: [
-            'When you submit an enquiry through the general Contact form or one of the audience-specific enquiry forms (Students, Schools and Institutions, Researchers and Professionals, or Organisations and Partners), the site collects the details you enter.',
+            'When you submit an enquiry through the general Contact form, one of the audience-specific enquiry forms (Students, Schools and Institutions, Researchers and Professionals, or Organisations and Partners), or any of the participation forms (/students, /internships, /campus-ambassador, /contributors, /careers, /research-collaboration), the site collects the details you enter.',
           ],
           bullets: [
             'General Contact form: full name, email address, optional phone number, optional organisation or institution, enquiry type, subject, message, and an optional file attachment.',
-            'Audience-specific forms: contact details (name, email, optional/required phone, institution/organisation, role, location, website/profile links as entered), selections describing your interests or expertise, written responses, participation/format preferences, consent confirmation, and an optional file attachment.',
+            'Audience-specific and participation forms: contact details (name, email, optional or required phone, school/college/organisation, class/course/qualification, role/designation, location, and portfolio/GitHub/LinkedIn/publication links as entered), selections describing your interests, contribution areas, or expertise, written responses, availability or participation preferences, consent confirmation, and an optional file attachment (such as a résumé, proposal document, or supporting file).',
+            'Under-18 student enquiries: on the Students participation form, applicants indicate whether they are under 18 ("Yes" or "No"); when an applicant is under 18, parent or guardian name and contact details are required and collected so TECHINS can coordinate safely with a parent or guardian.',
             'Forms also include a hidden anti-spam field (company_fax) that human visitors do not fill in; submissions with that field populated are discarded without being saved or emailed.',
-            'The page URL from which an audience-specific form is submitted is included inside the enquiry message text so the team knows the context of the request.',
+            'The page URL from which a portal or participation form is submitted is included inside the enquiry message text so the team knows the context of the request.',
           ],
         },
         {
-          heading: 'File Attachments',
+          heading: 'File Attachments and Résumés',
           paragraphs: [
-            'Forms allow an optional file attachment up to 5 MB in supported formats (PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, CSV, TXT, PNG, JPG, JPEG).',
-            'When the Google Apps Script backend is active, attachments are uploaded to a Google Drive folder configured for TECHINS enquiries. When the backend endpoint is not configured and the form falls back to opening your email app, browsers cannot attach files automatically, so any selected file stays on your device unless you attach it to the email manually.',
+            'Forms allow an optional file attachment—such as a résumé (on Internships, Campus Ambassador, and Careers), a proposal document (on Research Collaboration), or a supporting attachment—up to 5 MB in supported formats (PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, CSV, TXT, PNG, JPG, JPEG).',
+            'When the Google Apps Script backend is active, attachments and résumés are uploaded to a private Google Drive folder configured for TECHINS enquiries. When the backend endpoint is not configured and the form falls back to opening your email app, browsers cannot attach files automatically, so any selected file stays on your device unless you attach it to the email manually.',
           ],
         },
         {

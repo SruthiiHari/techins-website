@@ -98,13 +98,16 @@ export default function Layout() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
             item.label === 'Courses' ? (
-              // Insert Sectors dropdown immediately before Courses
-              <span key="sectors-group" className="sectors-dropdown-group">
+              // Render Courses first, then Sectors dropdown immediately after Courses
+              <span key="courses-sectors-group" className="sectors-dropdown-group">
+                <NavLink key={item.path} to={item.path} end className={`nav-link ${isActive(item.path) ? 'nav-link--active' : ''} ${item.cta ? 'nav-link--cta' : ''}`} aria-current={isActive(item.path) ? 'page' : undefined}>
+                  {item.label}
+                </NavLink>
+
                 {/* ── Sectors dropdown ── */}
                 <div
                   ref={sectorsRef}
                   className="sectors-dropdown"
-
                 >
                   <button
                     ref={sectorsTriggerRef}
@@ -138,11 +141,6 @@ export default function Layout() {
                     </div>
                   </div>
                 </div>
-
-                {/* ── Courses (original item) ── */}
-                <NavLink key={item.path} to={item.path} end className={`nav-link ${isActive(item.path) ? 'nav-link--active' : ''} ${item.cta ? 'nav-link--cta' : ''}`} aria-current={isActive(item.path) ? 'page' : undefined}>
-                  {item.label}
-                </NavLink>
               </span>
             ) : (
               <NavLink key={item.path} to={item.path} end className={`nav-link ${isActive(item.path) ? 'nav-link--active' : ''} ${item.cta ? 'nav-link--cta' : ''}`} aria-current={isActive(item.path) ? 'page' : undefined}>
@@ -151,9 +149,6 @@ export default function Layout() {
             )
           ))}
         </nav>
-        <button className="theme-toggle" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Light theme' : 'Dark theme'}>
-          {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-        </button>
         <button ref={toggleRef} className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-menu">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -163,11 +158,21 @@ export default function Layout() {
       <nav className="mobile-menu__inner" aria-label="Mobile navigation">
           <div className="mobile-menu__meta"><span className="wordmark">TECHINS</span> / Explore the ecosystem</div>
           {navItems.map((item) => {
-            // Insert Sectors accordion before Courses in mobile menu
-            const insertSectors = item.label === 'Courses';
+            // Render Sectors accordion immediately after Courses in mobile menu
+            const afterCourses = item.label === 'Courses';
             return (
               <span key={item.path}>
-                {insertSectors && (
+                <Link
+                  to={item.path}
+                  className={`mobile-menu-link ${item.cta ? 'mobile-menu-link--cta' : ''}`}
+                  onClick={() => setMenuOpen(false)}
+                  tabIndex={menuOpen ? 0 : -1}
+                  aria-current={isActive(item.path) ? 'page' : undefined}
+                >
+                  {item.label}
+                  <span className="menu-link-dot" aria-hidden="true" />
+                </Link>
+                {afterCourses && (
                   <span className="mobile-sectors-group">
                     <button
                       className={`mobile-menu-link mobile-sectors-trigger ${isSectorActive ? 'mobile-menu-link--active' : ''}`}
@@ -195,16 +200,6 @@ export default function Layout() {
                     </div>
                   </span>
                 )}
-                <Link
-                  to={item.path}
-                  className={`mobile-menu-link ${item.cta ? 'mobile-menu-link--cta' : ''}`}
-                  onClick={() => setMenuOpen(false)}
-                  tabIndex={menuOpen ? 0 : -1}
-                  aria-current={isActive(item.path) ? 'page' : undefined}
-                >
-                  {item.label}
-                  <span className="menu-link-dot" aria-hidden="true" />
-                </Link>
               </span>
             );
           })}
@@ -244,6 +239,16 @@ export default function Layout() {
           <span>© <span className="wordmark">TECHINS</span>. All rights reserved.</span>
         </div>
       </footer>
+
+      <button
+        type="button"
+        className="theme-toggle theme-toggle--floating"
+        onClick={toggle}
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+      >
+        {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+      </button>
     </div>
   );
 }

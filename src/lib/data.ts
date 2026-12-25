@@ -205,8 +205,8 @@ export function getSector(id: string | undefined): Sector | undefined {
 export const navItems: { label: string; path: string; cta?: boolean }[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
-  // 'Sectors' dropdown is rendered separately — see sectorNavItems below
   { label: 'Courses', path: '/courses' },
+  // 'Sectors' dropdown is rendered right after Courses — see sectorNavItems below
   { label: 'Join TECHINS', path: '/join', cta: true },
   { label: 'Contact', path: '/contact' },
 ];
@@ -249,12 +249,12 @@ export type AudienceId = 'students' | 'schools' | 'researchers' | 'organisations
 
 
 export const joinOptions: { id: string; title: string; text: string; cta: string; to: string; note?: string }[] = [
-  { id: 'students', title: 'Students', text: 'Participate in development programs, projects, research and learning opportunities.', cta: 'Explore Student Opportunities', to: '/contact?enquiry=student&subject=Student%20Opportunities' },
-  { id: 'internships', title: 'Internships', text: 'Work on suitable TECHINS projects and develop practical experience.', cta: 'Enquire About Internships', to: '/contact?enquiry=internship&subject=Internship', note: 'No internship applications are currently open. Check back for upcoming opportunities.' },
-  { id: 'campus-ambassador', title: 'Campus Ambassador', text: 'Represent TECHINS within your campus and contribute to student engagement and initiatives.', cta: 'Learn About the Program', to: '/contact?enquiry=internship&subject=Campus%20Ambassador' },
-  { id: 'contributors', title: 'Contributors', text: 'Contribute your skills, knowledge, time or experience to suitable TECHINS work.', cta: 'Become a Contributor', to: '/contact?enquiry=other&subject=Contributor' },
-  { id: 'careers', title: 'Careers', text: 'Explore professional opportunities with TECHINS as positions become available.', cta: 'Enquire About Future Roles', to: '/contact?enquiry=internship&subject=Careers' },
-  { id: 'research-collaboration', title: 'Research Collaboration', text: 'Researchers and professionals can collaborate with TECHINS on suitable research and knowledge projects.', cta: 'Explore Collaboration', to: '/contact?enquiry=research&subject=Research%20Collaboration' },
+  { id: 'students', title: 'Students', text: 'Participate in development programs, projects, research and learning opportunities.', cta: 'Explore Student Opportunities', to: '/students' },
+  { id: 'internships', title: 'Internships', text: 'Work on suitable TECHINS projects and develop practical experience.', cta: 'Enquire About Internships', to: '/internships', note: 'No internship applications are currently open. Check back for upcoming opportunities.' },
+  { id: 'campus-ambassador', title: 'Campus Ambassador', text: 'Represent TECHINS within your campus and contribute to student engagement and initiatives.', cta: 'Learn About the Program', to: '/campus-ambassador' },
+  { id: 'contributors', title: 'Contributors', text: 'Contribute your skills, knowledge, time or experience to suitable TECHINS work.', cta: 'Become a Contributor', to: '/contributors' },
+  { id: 'careers', title: 'Careers', text: 'Explore professional opportunities with TECHINS as positions become available.', cta: 'Enquire About Future Roles', to: '/careers' },
+  { id: 'research-collaboration', title: 'Research Collaboration', text: 'Researchers and professionals can collaborate with TECHINS on suitable research and knowledge projects.', cta: 'Explore Collaboration', to: '/research-collaboration' },
 ];
 
 export const enquiryTypes: { value: string; label: string }[] = [
@@ -278,12 +278,12 @@ export const footerColumns: { heading: string; links: { label: string; to: strin
     { label: 'Innovins', to: '/innovins' }, { label: 'Systins', to: '/systins' }, { label: 'Courses', to: '/courses' },
   ] },
   { heading: 'Participate', links: [
-    { label: 'Students', to: '/join#students' }, { label: 'Internships', to: '/join#internships' },
-    { label: 'Campus Ambassador', to: '/join#campus-ambassador' }, { label: 'Contributors', to: '/join#contributors' },
-    { label: 'Careers', to: '/join#careers' },
+    { label: 'Students', to: '/students' }, { label: 'Internships', to: '/internships' },
+    { label: 'Campus Ambassador', to: '/campus-ambassador' }, { label: 'Contributors', to: '/contributors' },
+    { label: 'Careers', to: '/careers' },
   ] },
   { heading: 'Connect', links: [
-    { label: 'Contact', to: '/contact' }, { label: 'Research Collaboration', to: '/join#research-collaboration' },
+    { label: 'Contact', to: '/contact' }, { label: 'Research Collaboration', to: '/research-collaboration' },
     { label: 'School Partnerships', to: '/contact?enquiry=school&subject=School%20Partnership' },
   ] },
 ];

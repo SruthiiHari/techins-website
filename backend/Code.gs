@@ -10,7 +10,7 @@ var CONFIG = {
   NOTIFY_EMAIL: 'techins.helpdesk@gmail.com',
   MAX_FILE_BYTES: 5 * 1024 * 1024,
   ALLOWED_EXT: ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'png', 'jpg', 'jpeg'],
-  LIMITS: { name: 120, email: 200, phone: 40, organisation: 200, enquiryType: 100, subject: 200, message: 5000 }
+  LIMITS: { name: 120, email: 200, phone: 40, organisation: 200, enquiryType: 100, subject: 200, message: 10000 }
 };
 
 function doPost(e) {
@@ -110,7 +110,7 @@ function userError_(msg) { var e = new Error(msg); e.userFacing = true; return e
 function json_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
 
 // Run once from the editor to trigger the permission prompts (Sheets, Drive, Mail).
-function authorize_() {
+function authorize() {
   SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID).getName();
   DriveApp.getFolderById(CONFIG.DRIVE_FOLDER_ID).getName();
   MailApp.getRemainingDailyQuota();

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Paperclip } from 'lucide-react';
 import Lines from '@/components/Lines';
@@ -39,9 +39,11 @@ export default function ContactPage() {
   const [status, setStatus] = useState<Status>('idle');
   const [fileName, setFileName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const submittingRef = useRef(false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submittingRef.current || status === 'sending') return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const typeLabel = enquiryLabel(String(data.get('enquiryType') ?? ''));
@@ -70,6 +72,7 @@ export default function ContactPage() {
 
     setErrorMessage('');
     setStatus('sending');
+    submittingRef.current = true;
 
     const payload: Payload = {
       name:         String(data.get('name')         ?? ''),
@@ -90,6 +93,8 @@ export default function ContactPage() {
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : '');
       setStatus('error');
+    } finally {
+      submittingRef.current = false;
     }
   };
 
