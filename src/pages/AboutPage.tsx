@@ -182,7 +182,10 @@ export default function AboutPage() {
         <h2 className="page-h2" data-lines><Lines lines={['TECHINS', <em key="e">at a Glance</em>]} /></h2>
         <div className="glance-grid" data-stagger="up">
           {glanceStats.map((st) => (
-            <div className="glance" key={st.label}><strong><CountUp stat={st} /></strong><span>{st.label}</span></div>
+            <div className="glance" key={st.label}>
+              <strong className="glance__value"><CountUp stat={st} /></strong>
+              <span className="glance__label">{st.label}</span>
+            </div>
           ))}
         </div>
         <p className="glance-note" data-reveal>{revenueNote}</p>

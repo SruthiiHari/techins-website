@@ -14,7 +14,8 @@ export default function ParticipatePage({ pageId }: { pageId: ParticipateId }) {
         <div className="participate-hero__grid">
           <div className="participate-hero__copy">
             <Link className="back-link" to="/join">
-              <ArrowLeft size={14} aria-hidden="true" /> All participation pathways
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>All participation pathways</span>
             </Link>
             <p className="participate-eyebrow">{page.eyebrow}</p>
             <h1>{page.heading}</h1>

@@ -41,7 +41,7 @@ export function CourseDetailPage() {
   return (
     <div className="page-content course-detail" ref={ref} key={course.slug}>
       <section className="page-hero courses-hero">
-        <Link className="back-link" to="/courses">← All courses</Link>
+        <Link className="back-link" to="/courses"><span className="back-link__arrow" aria-hidden="true">←</span><span>All courses</span></Link>
         <h1 className="course-detail__name wordmark">{course.name}</h1>
         <p className="course-detail__official">{course.official}</p>
         <p className="course-detail__tag">{course.tagline}</p>
