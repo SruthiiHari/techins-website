@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Paperclip } from 'lucide-react';
 import Lines from '@/components/Lines';
 import { useScrollReveal } from '@/lib/gsap';
@@ -146,6 +146,7 @@ export default function ContactPage() {
                 <span className="file-drop"><Paperclip size={16} aria-hidden="true" /><span className="file-drop__name">{fileName || 'Choose a file (PDF, Office, image, CSV or text — up to 5 MB)'}</span>
                 <input name="attachment" type="file" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} /></span>
               </label>
+              <p className="portal-note">We use your details to respond to this enquiry. Please read our <Link to="/privacy">privacy notice</Link> before submitting.</p>
               <div className="form-actions">
                 <button className="button button--blue" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send Enquiry'}</button>
               </div>

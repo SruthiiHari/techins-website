@@ -1499,3 +1499,12 @@ body {
   min-height: 44px;
   padding: 6px 2px;
 }
+
+
+/* Launch readiness: keep primary content immediately readable and moving links stable. */
+.hero-title-static { color: var(--accent); white-space: normal; overflow-wrap: anywhere; }
+.hero-visual-field .h-ring, .hero-visual-field .h-marker__in { animation: none !important; }
+@media (max-width: 899px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-stagger] > *, .mask-line__inner { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .ambient__light i, .eco-pulse, .sector-node::after, .feature-sheen, .orbit-track, .orbit-label { animation: none !important; }
+}

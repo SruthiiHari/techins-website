@@ -15,7 +15,7 @@ export default function AmbientBackground({ theme }: { theme: 'light' | 'dark' }
     if (!canvas || theme !== 'dark') return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 899px), (pointer: coarse)').matches;
     let w = 0, h = 0, raf = 0, pts: P[] = [];
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
